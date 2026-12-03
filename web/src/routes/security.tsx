@@ -117,7 +117,7 @@ function Security() {
           </div>
           <div aria-hidden className="relative mx-auto hidden size-64 md:block">
             <div className="absolute inset-[-25%] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklch,var(--lime)_22%,transparent),color-mix(in_oklch,var(--mint)_18%,transparent)_55%,transparent)]" />
-            <img src="/3d/lock.webp" alt="" className="relative size-full animate-float object-contain" />
+            <img src="/3d/lock.webp" alt="" className="relative size-full object-contain" />
           </div>
         </div>
 

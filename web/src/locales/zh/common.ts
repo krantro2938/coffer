@@ -91,6 +91,7 @@ const messages: Messages = {
   "Open {icon} “Share” or the browser menu and choose “Add to Home Screen”.": "打开 {icon}“共享”或浏览器菜单，然后选择“添加到主屏幕”。",
   "In the browser menu {icon} find “Install app” or “Add to Home screen”.": "在浏览器菜单 {icon} 中找到“安装应用”或“添加到主屏幕”。",
   "Not now": "暂不",
+  "More about this": "了解更多",
 }
 
 export default messages

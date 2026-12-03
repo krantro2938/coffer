@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { ShareList } from "@/components/drive-dialogs"
 import { useDrive } from "@/lib/drive"
+import { HelpTip } from "@/components/help-tip"
 import { useI18n } from "@/lib/i18n"
 
 export const Route = createFileRoute("/_app/links")({ component: LinksPage })
@@ -17,10 +18,12 @@ function LinksPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-6 sm:px-8 sm:py-8">
       <p className="eyebrow">{t("Active links")}</p>
-      <h1 className="mt-1.5 text-4xl font-semibold tracking-tight">{t("Shared links")}</h1>
-      <p className="mt-2 text-sm text-muted-foreground">
-        {t("Every link that can still be opened. Revoking one destroys its wrapped key on the server immediately.")}
-      </p>
+      <h1 className="mt-1.5 flex items-center gap-2 text-4xl font-semibold tracking-tight">
+        {t("Shared links")}
+        <HelpTip className="mt-1">
+          {t("Every link that can still be opened. Revoking one destroys its wrapped key on the server immediately.")}
+        </HelpTip>
+      </h1>
       <div className="mt-6">
         {isLoading ? (
           <div className="grid gap-2">

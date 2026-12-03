@@ -94,6 +94,7 @@ const messages: Messages = {
   "In the browser menu {icon} find “Install app” or “Add to Home screen”.":
     "En el menú del navegador {icon} busca «Instalar aplicación» o «Añadir a pantalla de inicio».",
   "Not now": "Ahora no",
+  "More about this": "Más información",
 }
 
 export default messages

@@ -406,35 +406,19 @@ function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => 
 }
 
 function MobileTopBar() {
-  const { me, logout } = useSession()
   const { t } = useI18n()
   const install = useInstall()
+  // No account menu here: Settings, one tap away in the tab bar, holds the account.
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b bg-background/80 px-4 backdrop-blur-xl md:hidden">
       <Brand to="/drive" />
       <div className="flex items-center gap-1">
         <PreferencesMenu />
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" aria-label={t("Account")}>
-              <span className="grid size-7 place-items-center rounded-full bg-secondary text-xs font-medium text-secondary-foreground uppercase">
-                {me?.email[0]}
-              </span>
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="min-w-52">
-            <DropdownMenuLabel className="truncate font-normal text-muted-foreground">{me?.email}</DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            {install.canShowHint && (
-              <DropdownMenuItem onClick={install.openInstall}>
-                <SmartphoneIcon /> {t("Install the app")}
-              </DropdownMenuItem>
-            )}
-            <DropdownMenuItem onClick={() => logout()} variant="destructive">
-              <LogOutIcon /> {t("Sign out")}
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        {install.canShowHint && (
+          <Button variant="ghost" size="icon" onClick={install.openInstall} aria-label={t("Install the app")} className="rounded-full">
+            <SmartphoneIcon />
+          </Button>
+        )}
       </div>
     </header>
   )
@@ -578,7 +562,7 @@ function UnlockScreen() {
 
       <main className="flex flex-1 items-center justify-center px-4 pb-16">
         <form onSubmit={submit} className="grid w-full max-w-sm justify-items-center text-center">
-          <div className="relative size-40 animate-rise sm:size-44">
+          <div className="relative size-40 sm:size-44">
             {/* Light pooling behind the lock; it blooms when the lock opens. */}
             <div
               aria-hidden
@@ -588,7 +572,7 @@ function UnlockScreen() {
                 opened ? "scale-110 opacity-100" : "scale-90 opacity-60"
               )}
             />
-            <div className="absolute inset-0 animate-float">
+            <div className="absolute inset-0">
               <img
                 src="/3d/lock.webp"
                 alt=""
@@ -614,12 +598,7 @@ function UnlockScreen() {
             <h1 className="text-4xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-5xl">
               {opened ? t("Unlocked") : t("Your drive is locked")}
             </h1>
-            <p className="mt-3 inline-flex max-w-full items-center gap-2 rounded-full border bg-card py-1 pr-3 pl-1 text-sm text-muted-foreground">
-              <span className="grid size-6 shrink-0 place-items-center rounded-full bg-forest text-xs font-medium text-lime uppercase">
-                {me?.email[0]}
-              </span>
-              <span className="truncate">{me?.email}</span>
-            </p>
+            <p className="mt-3 truncate text-sm text-muted-foreground">{me?.email}</p>
           </div>
 
           <div className="mt-8 grid w-full animate-rise gap-4 text-left [animation-delay:160ms]">

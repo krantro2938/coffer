@@ -402,8 +402,8 @@ function DrivePage() {
           <div className="grid gap-8">
             {folders.length > 0 && (
               <section>
-                <h2 className="mb-3 px-1 font-sans text-sm font-medium text-muted-foreground">{t("Folders")}</h2>
-                <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                <h2 className="mb-2 px-3 font-sans text-sm font-medium text-muted-foreground">{t("Folders")}</h2>
+                <ul className="grid gap-1 sm:grid-cols-2 sm:gap-x-3 lg:grid-cols-3">
                   {folders.map((f) => {
                     const links = data?.sharesByFolder.get(f.id)?.length ?? 0
                     const n = counts.get(f.id) ?? 0
@@ -427,15 +427,15 @@ function DrivePage() {
             )}
             {items.length > 0 && (
               <section>
-                {folders.length > 0 && <h2 className="mb-3 px-1 font-sans text-sm font-medium text-muted-foreground">{t("Files")}</h2>}
-                <div className="overflow-hidden rounded-3xl border bg-card">
-                  <div className="hidden grid-cols-[minmax(0,1fr)_7rem_8rem_4.5rem] gap-4 border-b px-6 py-3 text-xs text-muted-foreground md:grid">
+                {folders.length > 0 && <h2 className="mb-2 px-3 font-sans text-sm font-medium text-muted-foreground">{t("Files")}</h2>}
+                <div>
+                  <div className="hidden grid-cols-[minmax(0,1fr)_7rem_8rem_4.5rem] gap-4 px-6 pb-2 text-xs text-muted-foreground md:grid">
                     <span>{t("Name")}</span>
                     <span>{t("Size")}</span>
                     <span>{t("Added")}</span>
                     <span />
                   </div>
-                  <ul className="divide-y">
+                  <ul className="grid gap-0.5">
                     {items.map((i) => {
                       const links = data?.sharesByItem.get(i.id)?.length ?? 0
                       return (
@@ -676,7 +676,7 @@ function Row({
 }) {
   const { t } = useI18n()
   return (
-    <li className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-3 transition-colors hover:bg-muted/50 md:grid-cols-[minmax(0,1fr)_7rem_8rem_4.5rem] md:gap-4 md:px-4">
+    <li className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-2xl px-3 transition-colors hover:bg-muted/60 md:grid-cols-[minmax(0,1fr)_7rem_8rem_4.5rem] md:gap-4 md:px-4">
       <button onClick={onOpen} title={title} className="flex h-[4.25rem] min-w-0 items-center gap-3.5 rounded-xl px-2 text-left">
         {glyph}
         <span className="min-w-0">
@@ -743,7 +743,7 @@ function FolderCard({
 }) {
   const { t } = useI18n()
   return (
-    <li className="group relative flex items-center gap-3.5 rounded-3xl border bg-card p-3 pr-2 transition-colors hover:bg-muted/50">
+    <li className="group relative flex items-center gap-3.5 rounded-3xl p-3 pr-2 transition-colors hover:bg-muted/60">
       <button onClick={onOpen} className="flex min-w-0 flex-1 items-center gap-3.5 rounded-2xl text-left">
         <FileGlyph kind="folder" className="size-12" />
         <span className="min-w-0">

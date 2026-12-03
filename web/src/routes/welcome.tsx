@@ -70,7 +70,7 @@ function WelcomeFlow({ wrapped, onDone }: { wrapped: string; onDone: (picks: Pic
     <div className="relative flex min-h-svh flex-col overflow-hidden">
       <div aria-hidden className="pointer-events-none absolute top-1/2 right-[6%] hidden size-[30rem] -translate-y-1/2 lg:block">
         <div className="absolute inset-[-20%] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklch,var(--lime)_22%,transparent),color-mix(in_oklch,var(--mint)_18%,transparent)_55%,transparent)]" />
-        <img src="/3d/lock.webp" alt="" className="relative size-full animate-float object-contain" />
+        <img src="/3d/lock.webp" alt="" className="relative size-full object-contain" />
       </div>
       <header className="flex items-center justify-between px-4 py-5 sm:px-8">
         <Brand />

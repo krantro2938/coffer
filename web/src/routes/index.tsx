@@ -24,7 +24,7 @@ import { SiteFooter, SiteHeader } from "@/components/site-header"
 import { formatBytes } from "@/lib/format"
 import { api } from "@/lib/api"
 import { useI18n } from "@/lib/i18n"
-import { GITHUB_URL, OPERATOR, SITE_HOST, SUPPORT_EMAIL } from "@/lib/contact"
+import { GITHUB_URL, SITE_HOST } from "@/lib/contact"
 
 export const Route = createFileRoute("/")({ component: Home })
 
@@ -63,7 +63,7 @@ function Hero() {
         <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-5 py-12 sm:px-10 sm:py-14 lg:grid-cols-[1.2fr_1fr] lg:gap-10 lg:px-14">
           <div>
             <h1 className="text-[2.25rem] leading-[1.02] font-semibold tracking-tight text-balance sm:text-5xl lg:text-[3rem] xl:text-[3.5rem]">
-              {t("Collect documents from clients.")} <span className="text-lime">{t("Encrypted on their device, before upload.")}</span>
+              {t("Collect documents from clients.")}
             </h1>
             <p className="mt-6 max-w-lg text-base text-pretty text-hero-foreground/80 sm:text-lg">
               {t(
@@ -76,13 +76,6 @@ function Hero() {
                   {t("Create a request link")} <ArrowRightIcon data-icon="inline-end" />
                 </Link>
               </Button>
-              <a
-                href="#send"
-                onClick={() => track("hero-send")}
-                className="text-sm font-medium text-hero-foreground/85 underline-offset-4 hover:underline"
-              >
-                {t("Just need to send a file?")}
-              </a>
             </div>
           </div>
 
@@ -445,12 +438,6 @@ function SecurityBand() {
               </a>
             </Button>
           </div>
-          <p className="mt-8 max-w-xl text-sm text-pretty text-forest-foreground/70">
-            {t("Built and run by {name}. Questions go straight to the person who built it:", { name: OPERATOR })}{" "}
-            <a href={`mailto:${SUPPORT_EMAIL}`} className="underline underline-offset-4 hover:text-forest-foreground">
-              {SUPPORT_EMAIL}
-            </a>
-          </p>
         </div>
         <WhoCanOpen />
       </div>

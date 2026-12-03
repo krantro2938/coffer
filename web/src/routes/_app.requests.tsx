@@ -31,6 +31,7 @@ import { api, canWrite } from "@/lib/api"
 import { useDrive } from "@/lib/drive"
 import { EXPIRY_OPTIONS, formatBytes, relativeTime } from "@/lib/format"
 import { track } from "@/lib/analytics"
+import { HelpTip } from "@/components/help-tip"
 import { useI18n } from "@/lib/i18n"
 import { createRequest, requestStatus, type DRequest, type RequestStatus } from "@/lib/requests"
 import { useSession } from "@/lib/session"
@@ -81,7 +82,14 @@ function RequestsPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <p className="eyebrow">{t("Upload links")}</p>
-          <h1 className="mt-1.5 text-4xl font-semibold tracking-tight">{t("File requests")}</h1>
+          <h1 className="mt-1.5 flex items-center gap-2 text-4xl font-semibold tracking-tight">
+            {t("File requests")}
+            <HelpTip className="mt-1">
+              {t(
+                "Need someone to send you a file? Give them an upload link. They need no account, their files are encrypted in their browser, and only you can open them."
+              )}
+            </HelpTip>
+          </h1>
         </div>
         <Button onClick={() => setCreating(true)} disabled={!canWrite(me) || full}>
           <PlusIcon /> {t("New request")}
@@ -103,11 +111,6 @@ function RequestsPage() {
           )}
         </p>
       )}
-      <p className="mt-2 text-sm text-muted-foreground">
-        {t(
-          "Need someone to send you a file? Give them an upload link. They need no account, their files are encrypted in their browser, and only you can open them."
-        )}
-      </p>
 
       <div className="mt-6">
         {isLoading ? (

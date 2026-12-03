@@ -205,20 +205,6 @@
   background-size: 48px 48px;
 }
 
-@keyframes float-y {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-@utility animate-float {
-  animation: float-y 6s ease-in-out infinite;
-}
-
 /* A render arriving once and coming to rest: for in-app pages, where a render that keeps floating would pull at the eye. */
 @keyframes settle-in {
   from {

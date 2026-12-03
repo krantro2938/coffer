@@ -311,7 +311,8 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
                   onClick={() => inputRef.current?.click()}
                   {...dropZone}
                   className={cn(
-                    "group mx-2 mt-1 grid cursor-pointer place-items-center gap-3 rounded-2xl border-2 border-dashed px-4 py-10 text-center transition-colors",
+                    // The same height as the text box, so switching between File and Text moves nothing.
+                    "group mx-2 mt-1 grid h-48 cursor-pointer place-content-center place-items-center gap-3 rounded-2xl border-2 border-dashed px-4 text-center transition-colors",
                     dragging ? "border-primary bg-secondary/60" : "border-border hover:border-primary/40 hover:bg-muted/50"
                   )}
                 >
@@ -334,12 +335,12 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
                 </button>
               )
             ) : (
-              <div className="mx-2 mt-1 overflow-hidden rounded-2xl border border-input bg-background/60 transition-[box-shadow,border-color] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50">
+              <div className="mx-2 mt-1 h-48 overflow-hidden rounded-2xl border border-input bg-background/60 transition-[box-shadow,border-color] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50">
                 <Textarea
                   value={text}
                   onChange={(e) => setText(e.target.value)}
                   placeholder={t("Paste a password, an API key, a private note…")}
-                  className="max-h-80 min-h-40 resize-none [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent] rounded-none border-0 bg-transparent font-mono text-sm [overflow-wrap:anywhere] focus-visible:ring-0 dark:bg-transparent"
+                  className="[field-sizing:fixed] h-full min-h-0 resize-none [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent] rounded-none border-0 bg-transparent font-mono text-sm [overflow-wrap:anywhere] focus-visible:ring-0 dark:bg-transparent"
                   disabled={busy}
                   spellCheck={false}
                 />

@@ -93,7 +93,7 @@ export function Unbox({ welcome, onDone }: { welcome: Welcome; onDone: () => voi
                 open ? "scale-100 opacity-100" : "scale-75 opacity-30"
               )}
             />
-            <div className="absolute inset-0 animate-float">
+            <div className="absolute inset-0">
               {/* Closed lock: fades away as the open one arrives. */}
               <img
                 src="/3d/lock.webp"

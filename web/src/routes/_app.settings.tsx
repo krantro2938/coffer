@@ -29,6 +29,7 @@ import { changePlan, formatAmount, openPortal, previewPlan, priceFor, resumePlan
 import { PasswordStrength, strength } from "@/components/auth-layout"
 import { ResponsiveDialog } from "@/components/responsive-dialog"
 import { SlidingTabs } from "@/components/sliding-tabs"
+import { HelpTip } from "@/components/help-tip"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { Input } from "@/components/ui/input"
@@ -83,8 +84,10 @@ function Section({
         )}
       >
         <div>
-          <h2 className="font-medium">{t(title)}</h2>
-          {description && <p className="mt-1 text-sm text-muted-foreground">{t(description)}</p>}
+          <h2 className="flex items-center gap-1 font-medium">
+            {t(title)}
+            {description && <HelpTip>{t(description)}</HelpTip>}
+          </h2>
         </div>
         <div className="min-w-0">{children}</div>
       </section>
@@ -96,8 +99,10 @@ function Section({
           <Icon className="size-[1.125rem]" />
         </span>
         <div className="min-w-0">
-          <h2 className="font-medium">{t(title)}</h2>
-          {description && <p className="mt-0.5 text-sm text-pretty text-muted-foreground">{t(description)}</p>}
+          <h2 className="flex items-center gap-1 font-medium">
+            {t(title)}
+            {description && <HelpTip>{t(description)}</HelpTip>}
+          </h2>
         </div>
       </div>
       <div className="min-w-0 px-5 pb-5 sm:px-6 sm:pb-6">{children}</div>
@@ -190,6 +195,8 @@ function SettingsPage() {
           value={tab}
           onChange={(v) => navigate({ to: "/settings", search: { tab: v }, replace: true })}
           tabs={tabs.map((v) => ({ value: v, label: t(TAB_LABELS[v]) }))}
+          // Phones: the bar spans the screen and the tabs share it.
+          className="max-sm:flex max-sm:w-full max-sm:[&>button]:flex-1 max-sm:[&>button]:justify-center max-sm:[&>button]:px-2"
         />
       </div>
 
