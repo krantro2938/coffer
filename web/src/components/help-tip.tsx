@@ -36,11 +36,11 @@ export function HelpTip({ children, className }: { children: React.ReactNode; cl
       </PopoverTrigger>
       <PopoverContent
         side="bottom"
-        align="start"
+        align="center"
         onOpenAutoFocus={(e) => e.preventDefault()}
         onPointerEnter={hover(true)}
         onPointerLeave={hover(false)}
-        className="w-auto max-w-72 rounded-xl px-3 py-2.5 text-[0.8125rem] leading-snug text-pretty text-muted-foreground"
+        className="w-auto max-w-72 rounded-xl px-3 py-2.5 text-center text-[0.8125rem] leading-snug text-pretty text-muted-foreground"
       >
         {children}
       </PopoverContent>

@@ -92,6 +92,11 @@ const messages: Messages = {
   "In the browser menu {icon} find “Install app” or “Add to Home screen”.": "在浏览器菜单 {icon} 中找到“安装应用”或“添加到主屏幕”。",
   "Not now": "暂不",
   "More about this": "了解更多",
+  "Move here": "移到这里",
+  "No folders in here": "这里没有文件夹",
+  "Sign out everywhere else?": "在其他所有地方退出？",
+  "Every other browser signed in to this account is signed out. Enter your password to confirm.":
+    "登录此帐户的其他所有浏览器都将退出。请输入密码以确认。",
 }
 
 export default messages

@@ -264,15 +264,11 @@ function SettingsPage() {
         )}
         {tab === "security" && (
           <>
-            <Section
-              title="Password"
-              icon={KeyRoundIcon}
-              description="Your files aren't re-encrypted — only the key that unlocks them is re-sealed."
-            >
+            <Section title="Password" icon={KeyRoundIcon}>
               <ChangePassword />
             </Section>
 
-            <Section title="Encryption" icon={ShieldCheckIcon} description="What protects your data.">
+            <Section title="Encryption" icon={ShieldCheckIcon}>
               <dl className="grid gap-px overflow-hidden rounded-2xl border bg-border text-sm sm:grid-cols-2">
                 {[
                   ["Content", "AES-256-GCM, 4 MB chunks"],
@@ -291,21 +287,14 @@ function SettingsPage() {
         )}
         {tab === "billing" && (
           <>
-            <Section
-              flat
-              wide
-              id="plan"
-              icon={CreditCardIcon}
-              title="Plan"
-              description="Change the size of your drive, update your card or cancel."
-            >
+            <Section flat wide id="plan" icon={CreditCardIcon} title="Plan">
               <PlanSettings />
             </Section>
           </>
         )}
         {tab === "appearance" && (
           <>
-            <Section title="Appearance" icon={PaletteIcon} description="Light by default. Dark and system are one click away.">
+            <Section title="Appearance" icon={PaletteIcon}>
               <ToggleGroup
                 type="single"
                 value={theme}
@@ -325,11 +314,7 @@ function SettingsPage() {
               </ToggleGroup>
             </Section>
 
-            <Section
-              title="Language"
-              icon={LanguagesIcon}
-              description="Detected from your browser; your choice is remembered on this device."
-            >
+            <Section title="Language" icon={LanguagesIcon}>
               <ToggleGroup
                 type="single"
                 value={lang}
@@ -410,6 +395,7 @@ function Sessions() {
   const { t } = useI18n()
   const qc = useQueryClient()
   const [busy, setBusy] = useState<string | null>(null)
+  const [confirming, setConfirming] = useState(false)
   const { data: sessions, isLoading } = useQuery({ queryKey: ["sessions"], queryFn: () => api<SessionRow[]>("/api/auth/sessions") })
 
   const run = async (key: string, fn: () => Promise<unknown>, done: string) => {
@@ -430,10 +416,10 @@ function Sessions() {
 
   return (
     <div className="grid gap-3">
-      <ul className="divide-y overflow-hidden rounded-2xl border bg-muted/30">
+      <ul className="divide-y divide-background overflow-hidden rounded-2xl bg-muted">
         {sessions.map((s) => (
           <li key={s.id} className="flex min-w-0 items-center gap-3 px-4 py-3">
-            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-muted text-muted-foreground">
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-background text-muted-foreground">
               <MonitorIcon className="size-4" />
             </span>
             <div className="min-w-0 flex-1">
@@ -464,19 +450,22 @@ function Sessions() {
           </li>
         ))}
       </ul>
-      {others.length > 0 && (
-        <div>
-          <Button
-            variant="ghost"
-            size="sm"
-            disabled={busy !== null}
-            onClick={() => run("others", () => api("/api/auth/sessions/end-others", { method: "POST" }), t("Signed out everywhere else"))}
-          >
-            <LogOutIcon /> {t("Sign out everywhere else")}
+      <div className="flex items-center justify-between gap-4">
+        <p className="text-xs text-muted-foreground">{t("We keep the browser's name and when it was used, not its IP address.")}</p>
+        {others.length > 0 && (
+          <Button variant="outline" size="sm" className="shrink-0" disabled={busy !== null} onClick={() => setConfirming(true)}>
+            {busy === "others" ? <Loader2Icon className="animate-spin" /> : <LogOutIcon />} {t("Sign out everywhere else")}
           </Button>
-        </div>
-      )}
-      <p className="text-xs text-muted-foreground">{t("We keep the browser's name and when it was used, not its IP address.")}</p>
+        )}
+      </div>
+      <PasswordConfirm
+        open={confirming}
+        onOpenChange={setConfirming}
+        title={t("Sign out everywhere else?")}
+        description={t("Every other browser signed in to this account is signed out. Enter your password to confirm.")}
+        confirmLabel={t("Sign out everywhere else")}
+        onConfirm={() => run("others", () => api("/api/auth/sessions/end-others", { method: "POST" }), t("Signed out everywhere else"))}
+      />
     </div>
   )
 }
@@ -770,6 +759,83 @@ function ChangePassword() {
         {busy && <Loader2Icon className="animate-spin" />} {t("Update password")}
       </Button>
     </form>
+  )
+}
+
+/** Asks for the account's password again before a step that is hard to take back. */
+function PasswordConfirm({
+  open,
+  onOpenChange,
+  title,
+  description,
+  confirmLabel,
+  onConfirm,
+}: {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  title: string
+  description: string
+  confirmLabel: string
+  onConfirm: () => Promise<void>
+}) {
+  const { verifyPassword } = useSession()
+  const { t } = useI18n()
+  const [password, setPassword] = useState("")
+  const [error, setError] = useState("")
+  const [busy, setBusy] = useState(false)
+
+  useEffect(() => {
+    if (!open) {
+      setPassword("")
+      setError("")
+    }
+  }, [open])
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setBusy(true)
+    setError("")
+    try {
+      await verifyPassword(password)
+      onOpenChange(false)
+      await onConfirm()
+    } catch (err) {
+      setError((err as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <ResponsiveDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={title}
+      description={description}
+      footer={
+        <>
+          <Button type="button" variant="secondary" onClick={() => onOpenChange(false)}>
+            {t("Cancel")}
+          </Button>
+          <Button type="submit" form="password-confirm" variant="destructive" disabled={busy || !password}>
+            {busy && <Loader2Icon className="animate-spin" />} {confirmLabel}
+          </Button>
+        </>
+      }
+    >
+      <form id="password-confirm" onSubmit={submit} className="grid gap-2">
+        <Input
+          type="password"
+          autoComplete="current-password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder={t("Password")}
+          aria-invalid={!!error}
+          autoFocus
+        />
+        {error && <p className="px-1 text-sm text-destructive">{error}</p>}
+      </form>
+    </ResponsiveDialog>
   )
 }
 

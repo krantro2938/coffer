@@ -8,8 +8,6 @@ import {
   CopyIcon,
   DownloadIcon,
   FlameIcon,
-  FolderIcon,
-  HardDriveIcon,
   KeyRoundIcon,
   Loader2Icon,
   PencilIcon,
@@ -136,6 +134,7 @@ export function MoveDialog({
   onOpenChange,
   folders,
   exclude,
+  from,
   onMove,
 }: {
   open: boolean
@@ -143,29 +142,29 @@ export function MoveDialog({
   folders: DFolder[]
   /** A folder being moved: it and its descendants are not valid targets. */
   exclude?: string
+  /** Where the thing is now: browsing starts there, and moving there would change nothing. */
+  from: string | null
   onMove: (folderId: string | null) => Promise<void>
 }) {
-  const [busy, setBusy] = useState(false)
   const { t } = useI18n()
-  const tree = useMemo(() => {
-    const children = new Map<string | null, DFolder[]>()
-    for (const f of folders) children.set(f.parentId, [...(children.get(f.parentId) ?? []), f])
-    const out: { f: DFolder; depth: number }[] = []
-    const walk = (parent: string | null, depth: number) => {
-      for (const f of (children.get(parent) ?? []).sort((a, b) => a.name.localeCompare(b.name))) {
-        if (f.id === exclude) continue
-        out.push({ f, depth })
-        walk(f.id, depth + 1)
-      }
-    }
-    walk(null, 0)
+  const [busy, setBusy] = useState(false)
+  // Browse like the drive: a row opens its folder, and the button moves into the one that is open.
+  const [at, setAt] = useState<string | null>(from)
+  const byId = useMemo(() => new Map(folders.map((f) => [f.id, f])), [folders])
+  const rows = useMemo(
+    () => folders.filter((f) => f.parentId === at && f.id !== exclude).sort((a, b) => a.name.localeCompare(b.name)),
+    [folders, at, exclude]
+  )
+  const path = useMemo(() => {
+    const out: DFolder[] = []
+    for (let f = at ? byId.get(at) : undefined; f; f = f.parentId ? byId.get(f.parentId) : undefined) out.unshift(f)
     return out
-  }, [folders, exclude])
+  }, [at, byId])
 
-  const move = async (id: string | null) => {
+  const move = async () => {
     setBusy(true)
     try {
-      await onMove(id)
+      await onMove(at)
       onOpenChange(false)
     } catch (e) {
       toast.error((e as Error).message)
@@ -174,26 +173,56 @@ export function MoveDialog({
     }
   }
 
-  const row = (id: string | null, name: string, depth: number, Icon: typeof FolderIcon) => (
-    <button
-      key={id ?? "root"}
-      type="button"
-      disabled={busy}
-      onClick={() => move(id)}
-      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm transition-colors hover:bg-muted"
-      style={{ paddingLeft: `${0.75 + depth * 1.1}rem` }}
-    >
-      <Icon className="size-4 text-muted-foreground" />
-      <span className="flex-1 truncate">{name}</span>
-      <ChevronRightIcon className="size-4 text-muted-foreground/50" />
-    </button>
-  )
-
   return (
-    <ResponsiveDialog open={open} onOpenChange={onOpenChange} title={t("Move to…")}>
-      <div className="-mx-2 grid max-h-[50vh] gap-0.5 overflow-y-auto">
-        {row(null, t("My drive"), 0, HardDriveIcon)}
-        {tree.map(({ f, depth }) => row(f.id, f.name, depth + 1, FolderIcon))}
+    <ResponsiveDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={t("Move to…")}
+      footer={
+        <>
+          <Button variant="secondary" onClick={() => onOpenChange(false)}>
+            {t("Cancel")}
+          </Button>
+          <Button onClick={move} disabled={busy || at === from}>
+            {busy && <Loader2Icon className="animate-spin" />} {t("Move here")}
+          </Button>
+        </>
+      }
+    >
+      <div className="grid gap-3">
+        <nav aria-label={t("Folders")} className="flex min-h-5 flex-wrap items-center gap-1 text-sm text-muted-foreground">
+          {[null, ...path].map((f, i, all) => (
+            <span key={f?.id ?? "root"} className="flex min-w-0 items-center gap-1">
+              {i > 0 && <ChevronRightIcon className="size-3.5 shrink-0" />}
+              <button
+                type="button"
+                onClick={() => setAt(f?.id ?? null)}
+                className={cn(
+                  "truncate rounded-sm outline-none hover:text-foreground focus-visible:underline",
+                  i === all.length - 1 && "font-semibold text-foreground"
+                )}
+              >
+                {f ? f.name : t("My drive")}
+              </button>
+            </span>
+          ))}
+        </nav>
+        <ul className="-mx-3 flex h-[min(22rem,calc(100dvh-20rem))] [scrollbar-width:thin] flex-col gap-0.5 overflow-y-auto">
+          {rows.length === 0 && <li className="px-3 py-10 text-center text-sm text-muted-foreground">{t("No folders in here")}</li>}
+          {rows.map((f) => (
+            <li key={f.id}>
+              <button
+                type="button"
+                onClick={() => setAt(f.id)}
+                className="group flex h-13 w-full items-center gap-3.5 rounded-xl px-3 text-left transition-colors hover:bg-muted"
+              >
+                <FileGlyph kind="folder" className="size-8" />
+                <span className="min-w-0 flex-1 truncate">{f.name}</span>
+                <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground/60 transition-transform group-hover:translate-x-0.5" />
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
     </ResponsiveDialog>
   )
@@ -574,7 +603,7 @@ export function ShareList({ shares, names }: { shares: DShare[]; names?: Map<str
 
   return (
     <>
-      <ul className="grid gap-3">
+      <ul className="grid gap-2">
         {shares.map((s) => {
           const item = names?.get(s.itemId)
           const views =
@@ -584,7 +613,7 @@ export function ShareList({ shares, names }: { shares: DShare[]; names?: Map<str
                 ? t("{n} / {max} views", { n: s.views, max: s.maxViews })
                 : tn(s.views, "{n} view", "{n} views")
           return (
-            <li key={s.id} className="flex items-center gap-4 rounded-3xl border bg-card px-4 py-4 sm:px-5">
+            <li key={s.id} className="flex items-center gap-4 rounded-2xl bg-muted px-4 py-3.5 sm:px-5">
               {item && <FileGlyph kind={item.kind} type={item.type} name={item.name} className="size-11" />}
               <div className="min-w-0 flex-1">
                 {item ? (

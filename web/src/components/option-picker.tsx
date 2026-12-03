@@ -32,9 +32,9 @@ export function OptionPicker({
       <PopoverTrigger asChild>
         <button
           type="button"
-          className="group flex h-12 w-full min-w-0 items-center gap-2.5 rounded-xl border border-input bg-card px-3 text-left transition-colors outline-none hover:bg-muted/50 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-[state=open]:border-ring dark:bg-input/30"
+          className="group flex h-12 w-full min-w-0 items-center gap-2.5 rounded-xl bg-muted px-3 text-left transition-colors outline-none hover:bg-[color-mix(in_oklch,var(--muted),var(--foreground)_5%)] focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
         >
-          <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-muted text-muted-foreground">
+          <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-background text-muted-foreground">
             <Icon className="size-3.5" />
           </span>
           <span className="min-w-0 flex-1">

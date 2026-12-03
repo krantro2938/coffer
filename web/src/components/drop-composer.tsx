@@ -208,7 +208,7 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
 
   return (
     <div className="grid gap-14">
-      <div className="relative rounded-[2rem] border bg-card p-2 shadow-[0_30px_60px_-20px_oklch(0.2_0.05_158/45%)]">
+      <div className="relative rounded-[2rem] bg-card p-2 shadow-[0_30px_60px_-20px_oklch(0.2_0.05_158/45%)]">
         {phase.step === "done" ? (
           <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5 p-4 sm:p-5">
             <div className="flex items-start justify-between gap-3">
@@ -266,7 +266,7 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
                 <div
                   {...dropZone}
                   className={cn(
-                    "mx-2 mt-1 grid gap-1 rounded-2xl border bg-background/60 p-1.5 transition-colors",
+                    "mx-2 mt-1 grid gap-1 rounded-2xl border border-transparent bg-muted p-1.5 transition-colors",
                     dragging && "border-primary bg-secondary/60"
                   )}
                 >
@@ -289,7 +289,7 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
                     </div>
                   ))}
                   {maxFiles > 1 && (
-                    <div className="flex items-center justify-between gap-3 border-t px-1.5 pt-1.5 pb-0.5">
+                    <div className="flex items-center justify-between gap-3 px-1.5 pt-1.5 pb-0.5">
                       <Button
                         variant="ghost"
                         size="sm"
@@ -335,7 +335,7 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
                 </button>
               )
             ) : (
-              <div className="mx-2 mt-1 h-48 overflow-hidden rounded-2xl border border-input bg-background/60 transition-[box-shadow,border-color] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50">
+              <div className="mx-2 mt-1 h-48 overflow-hidden rounded-2xl border border-transparent bg-muted transition-[box-shadow,border-color] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50">
                 <Textarea
                   value={text}
                   onChange={(e) => setText(e.target.value)}
@@ -363,7 +363,7 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
 
             <div className="grid gap-2 p-2 pt-0">
               {busy ? (
-                <div className="grid gap-2 rounded-full border bg-muted/40 px-5 py-3">
+                <div className="grid gap-2 rounded-full bg-muted px-5 py-3">
                   <div className="flex items-center justify-between text-sm">
                     <span className="flex items-center gap-2">
                       <LockIcon className="size-3.5 animate-pulse" /> {t(phase.label)}
@@ -402,7 +402,7 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
       )}
 
       {drops.length > 0 && !toDrive && (
-        <div className="rounded-2xl border bg-card/70 p-4 text-left">
+        <div className="rounded-2xl bg-muted p-4 text-left">
           <p className="mb-3 eyebrow">{t("Your recent drops · this device only")}</p>
           <ul className="grid gap-2">
             {drops.slice(0, 5).map((d) => (

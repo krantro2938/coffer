@@ -95,6 +95,11 @@ const messages: Messages = {
     "En el menú del navegador {icon} busca «Instalar aplicación» o «Añadir a pantalla de inicio».",
   "Not now": "Ahora no",
   "More about this": "Más información",
+  "Move here": "Mover aquí",
+  "No folders in here": "Aquí no hay carpetas",
+  "Sign out everywhere else?": "¿Cerrar sesión en todos los demás sitios?",
+  "Every other browser signed in to this account is signed out. Enter your password to confirm.":
+    "Se cerrará la sesión en todos los demás navegadores con esta cuenta. Introduce tu contraseña para confirmar.",
 }
 
 export default messages

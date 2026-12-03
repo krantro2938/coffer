@@ -95,6 +95,11 @@ const messages: Messages = {
     "Zoek in het browsermenu {icon} naar ‘App installeren’ of ‘Toevoegen aan startscherm’.",
   "Not now": "Niet nu",
   "More about this": "Meer hierover",
+  "Move here": "Hierheen verplaatsen",
+  "No folders in here": "Hier staan geen mappen",
+  "Sign out everywhere else?": "Overal anders afmelden?",
+  "Every other browser signed in to this account is signed out. Enter your password to confirm.":
+    "Alle andere browsers die met dit account zijn aangemeld, worden afgemeld. Voer je wachtwoord in om te bevestigen.",
 }
 
 export default messages

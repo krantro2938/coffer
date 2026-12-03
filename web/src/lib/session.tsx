@@ -51,6 +51,8 @@ type Session = {
   changePassword: (current: string, next: string) => Promise<void>
   recover: (email: string, recoveryKey: string, password: string) => Promise<void>
   deleteAccount: (password: string) => Promise<void>
+  /** Throws "Incorrect password" unless this is the account's password; nothing else happens. */
+  verifyPassword: (password: string) => Promise<void>
   refresh: () => Promise<void>
   /** Adopts account details the server just returned (e.g. after a plan change). */
   updateMe: (me: Me) => void
@@ -264,6 +266,15 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     [me, qc]
   )
 
+  const verifyPassword = useCallback(
+    async (password: string) => {
+      if (!me) throw new ApiError(401, "Not signed in")
+      const { raw } = await unwrapWithPassword(me, password)
+      raw.fill(0)
+    },
+    [me]
+  )
+
   const value = useMemo(
     () => ({
       status,
@@ -277,11 +288,12 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
       changePassword,
       recover,
       deleteAccount,
+      verifyPassword,
       refresh,
       updateMe: setMe,
       holdKey,
     }),
-    [holdKey, status, me, masterKey, register, login, unlock, lock, logout, changePassword, recover, deleteAccount, refresh]
+    [holdKey, status, me, masterKey, register, login, unlock, lock, logout, changePassword, recover, deleteAccount, verifyPassword, refresh]
   )
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>
 }

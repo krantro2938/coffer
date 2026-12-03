@@ -565,9 +565,18 @@ function DrivePage() {
         />
       )}
       {dialog?.t === "moveFolder" && (
-        <MoveDialog open onOpenChange={closeDialog} folders={data?.folders ?? []} exclude={dialog.f.id} onMove={moveFolder(dialog.f)} />
+        <MoveDialog
+          open
+          onOpenChange={closeDialog}
+          folders={data?.folders ?? []}
+          exclude={dialog.f.id}
+          from={dialog.f.parentId}
+          onMove={moveFolder(dialog.f)}
+        />
       )}
-      {dialog?.t === "moveItem" && <MoveDialog open onOpenChange={closeDialog} folders={data?.folders ?? []} onMove={moveItem(dialog.i)} />}
+      {dialog?.t === "moveItem" && (
+        <MoveDialog open onOpenChange={closeDialog} folders={data?.folders ?? []} from={dialog.i.folderId} onMove={moveItem(dialog.i)} />
+      )}
       <ConfirmDialog
         open={dialog?.t === "deleteFolder"}
         onOpenChange={closeDialog}

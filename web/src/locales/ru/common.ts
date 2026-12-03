@@ -95,6 +95,11 @@ const messages: Messages = {
     "В меню браузера {icon} найдите «Установить приложение» или «Добавить на главный экран».",
   "Not now": "Не сейчас",
   "More about this": "Подробнее",
+  "Move here": "Переместить сюда",
+  "No folders in here": "Здесь нет папок",
+  "Sign out everywhere else?": "Выйти на всех остальных устройствах?",
+  "Every other browser signed in to this account is signed out. Enter your password to confirm.":
+    "Все остальные браузеры, где выполнен вход в этот аккаунт, выйдут из него. Введите пароль для подтверждения.",
 }
 
 export default messages

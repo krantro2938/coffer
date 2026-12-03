@@ -45,7 +45,7 @@ export function ShareOptionsFields({
         <OptionPicker label="Expires" icon={TimerIcon} value={value.expiresIn} options={expiries} onChange={(v) => set({ expiresIn: v })} />
         <OptionPicker label="Views" icon={FlameIcon} value={value.maxViews} options={VIEW_OPTIONS} onChange={(v) => set({ maxViews: v })} />
       </div>
-      <div className="divide-y rounded-xl border bg-muted/40">
+      <div className="divide-y divide-background rounded-xl bg-muted">
         <div className="p-3">
           <label className="flex cursor-pointer items-center justify-between gap-3">
             <span className="flex items-center gap-2 text-sm">

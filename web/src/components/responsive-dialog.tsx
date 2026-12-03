@@ -25,14 +25,18 @@ export function ResponsiveDialog({
   if (desktop) {
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className={cn("grid-cols-[minmax(0,1fr)] gap-5 rounded-2xl p-6 sm:max-w-md", className)}>
-          <DialogHeader>
-            <DialogTitle className="min-w-0 text-lg font-medium tracking-tight break-words">{title}</DialogTitle>
-            {description && <DialogDescription>{description}</DialogDescription>}
+        <DialogContent
+          className={cn(
+            "grid-cols-[minmax(0,1fr)] gap-6 rounded-3xl p-6 shadow-soft ring-foreground/[0.06] duration-300 sm:max-w-[30rem] sm:p-8 data-open:slide-in-from-bottom-2 data-open:zoom-in-[0.98]",
+            className
+          )}
+        >
+          <DialogHeader className="pr-10">
+            <DialogTitle className="min-w-0 text-xl font-semibold tracking-tight break-words">{title}</DialogTitle>
+            {description && <DialogDescription className="text-pretty">{description}</DialogDescription>}
           </DialogHeader>
           {children}
-          {/* The footer's own margins assume the default padding and radius; match this dialog's. */}
-          {footer && <DialogFooter className="-mx-6 -mb-6 rounded-b-2xl px-6">{footer}</DialogFooter>}
+          {footer && <DialogFooter className="mx-0 mb-0 rounded-none border-0 bg-transparent p-0">{footer}</DialogFooter>}
         </DialogContent>
       </Dialog>
     )
