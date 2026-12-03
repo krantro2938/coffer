@@ -1,10 +1,17 @@
 {
+  "id": "/",
   "short_name": "Coffer",
   "name": "Coffer — encrypted document collection",
   "description": "Collect documents from clients. They need no account, and only you can open what they send.",
-  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }],
-  "start_url": "/",
+  "start_url": "/drive",
+  "scope": "/",
   "display": "standalone",
-  "theme_color": "#1f4d36",
-  "background_color": "#f7f6f1"
+  "theme_color": "#fbfbf9",
+  "background_color": "#f7f6f1",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
 }

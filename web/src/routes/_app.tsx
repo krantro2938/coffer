@@ -14,6 +14,8 @@ import {
   LanguagesIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
+  MonitorDownIcon,
+  SmartphoneIcon,
 } from "lucide-react"
 import { Brand, LogoMark } from "@/components/brand"
 import { DriveIcon, LinksIcon, QuickShareIcon, RequestsIcon, SettingsIcon } from "@/components/nav-icons"
@@ -37,6 +39,8 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { PlanCheckout, PlanFinePrint, usePlans } from "@/components/plans"
 import { Unbox } from "@/components/unbox"
+import { InstallPrompt } from "@/components/install-prompt"
+import { useInstall } from "@/lib/install"
 import { VerifyEmail } from "@/components/verify-email"
 import { readWelcome, saveWelcome } from "@/lib/welcome"
 import { shortDate } from "@/lib/format"
@@ -201,6 +205,7 @@ function AppLayout() {
         </main>
       </div>
       <MobileTabBar />
+      <InstallPrompt />
     </div>
   )
 }
@@ -251,6 +256,7 @@ function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => 
   const { me, logout } = useSession()
   const { theme, setTheme } = useTheme()
   const { t, lang, setLang } = useI18n()
+  const install = useInstall()
   const { data } = useDrive()
   const usage = data?.usage ?? (me ? { used: me.used, quota: me.quota } : null)
   const toggleLabel = collapsed ? t("Expand sidebar") : t("Collapse sidebar")
@@ -374,6 +380,11 @@ function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => 
                 </DropdownMenuSubContent>
               </DropdownMenuSub>
               <DropdownMenuSeparator />
+              {install.available && (
+                <DropdownMenuItem onClick={install.openInstall}>
+                  <MonitorDownIcon /> {t("Install the app")}
+                </DropdownMenuItem>
+              )}
               <DropdownMenuItem onClick={() => logout()} variant="destructive">
                 <LogOutIcon /> {t("Sign out")}
               </DropdownMenuItem>
@@ -397,6 +408,7 @@ function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => 
 function MobileTopBar() {
   const { me, logout } = useSession()
   const { t } = useI18n()
+  const install = useInstall()
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b bg-background/80 px-4 backdrop-blur-xl md:hidden">
       <Brand to="/drive" />
@@ -413,6 +425,11 @@ function MobileTopBar() {
           <DropdownMenuContent align="end" className="min-w-52">
             <DropdownMenuLabel className="truncate font-normal text-muted-foreground">{me?.email}</DropdownMenuLabel>
             <DropdownMenuSeparator />
+            {install.canShowHint && (
+              <DropdownMenuItem onClick={install.openInstall}>
+                <SmartphoneIcon /> {t("Install the app")}
+              </DropdownMenuItem>
+            )}
             <DropdownMenuItem onClick={() => logout()} variant="destructive">
               <LogOutIcon /> {t("Sign out")}
             </DropdownMenuItem>

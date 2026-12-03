@@ -85,6 +85,12 @@ const messages: Messages = {
   "Use cases": "使用场景",
   Folders: "文件夹",
   "No preview available for this file": "此文件无法预览",
+  "Install the app": "安装应用",
+  "Its own icon on your home screen, and it opens without the address bar.": "在主屏幕上拥有自己的图标，打开时没有地址栏。",
+  Install: "安装",
+  "Open {icon} “Share” or the browser menu and choose “Add to Home Screen”.": "打开 {icon}“共享”或浏览器菜单，然后选择“添加到主屏幕”。",
+  "In the browser menu {icon} find “Install app” or “Add to Home screen”.": "在浏览器菜单 {icon} 中找到“安装应用”或“添加到主屏幕”。",
+  "Not now": "暂不",
 }
 
 export default messages

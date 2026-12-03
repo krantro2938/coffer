@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { Button } from "@/components/ui/button"
+import "@/lib/install" // catches the browser's install offer before React starts
 import { getConfig } from "@/lib/api"
 import { configureAnalytics, routePattern, setPage } from "@/lib/analytics"
 import { SessionProvider } from "@/lib/session"
@@ -26,11 +27,16 @@ export const Route = createRootRoute({
       },
       { name: "referrer", content: "no-referrer" },
       { name: "theme-color", content: "#fbfbf9" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-title", content: "Coffer" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "default" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "manifest", href: "/manifest.json" },
+      { rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png" },
     ],
     scripts: [{ children: themeInitScript }],
   }),

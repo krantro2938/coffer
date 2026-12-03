@@ -4,7 +4,7 @@ import { Link } from "@tanstack/react-router"
 import { toast } from "sonner"
 import { FileUpIcon, LockIcon, PlusIcon, SparklesIcon, TextIcon, Trash2Icon, UploadIcon, XIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Progress } from "@/components/ui/progress"
+import { Progress, ProgressPercent } from "@/components/ui/progress"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { FileGlyph } from "@/components/file-glyph"
@@ -367,7 +367,7 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
                     <span className="flex items-center gap-2">
                       <LockIcon className="size-3.5 animate-pulse" /> {t(phase.label)}
                     </span>
-                    <span className="font-mono text-xs text-muted-foreground">{Math.round(phase.progress * 100)}%</span>
+                    <ProgressPercent value={phase.progress} className="font-mono text-xs text-muted-foreground" />
                   </div>
                   <Progress value={phase.progress * 100} className="h-1" />
                 </div>

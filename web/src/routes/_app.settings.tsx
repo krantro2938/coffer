@@ -12,6 +12,8 @@ import {
   Loader2Icon,
   LockIcon,
   LogOutIcon,
+  MonitorDownIcon,
+  SmartphoneIcon,
   MonitorIcon,
   MoonIcon,
   PaletteIcon,
@@ -37,6 +39,7 @@ import { useDrive } from "@/lib/drive"
 import { SegmentedUsage, percentOf } from "@/components/usage-bar"
 import { formatBytes, relativeTime, shortDate } from "@/lib/format"
 import { useSession } from "@/lib/session"
+import { useInstall } from "@/lib/install"
 import { useTheme, type Theme } from "@/lib/theme"
 import { cn } from "@/lib/utils"
 import { LANGS, useI18n } from "@/lib/i18n"
@@ -168,6 +171,7 @@ function SettingsPage() {
   const { me, lock, logout } = useSession()
   const { theme, setTheme } = useTheme()
   const { t, lang, setLang } = useI18n()
+  const install = useInstall()
   const { data } = useDrive()
   const navigate = useNavigate()
   const search = Route.useSearch()
@@ -237,6 +241,12 @@ function SettingsPage() {
                 <Button variant="outline" onClick={() => logout()}>
                   <LogOutIcon /> {t("Sign out")}
                 </Button>
+                {install.canShowHint && (
+                  <Button variant="outline" onClick={install.openInstall} className={cn(!install.available && "md:hidden")}>
+                    <SmartphoneIcon className="md:hidden" />
+                    <MonitorDownIcon className="max-md:hidden" /> {t("Install the app")}
+                  </Button>
+                )}
               </div>
             </Section>
 

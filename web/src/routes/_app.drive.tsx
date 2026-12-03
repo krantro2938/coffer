@@ -26,7 +26,7 @@ import {
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Progress } from "@/components/ui/progress"
+import { Progress, ProgressPercent } from "@/components/ui/progress"
 import { Skeleton } from "@/components/ui/skeleton"
 import {
   DropdownMenu,
@@ -853,7 +853,7 @@ function UploadTray({ uploads, onClear }: { uploads: Upload[]; onClear: () => vo
               )}
               <span className="min-w-0 flex-1 truncate">{u.name}</span>
               {u.state === "uploading" && (
-                <span className="shrink-0 font-mono text-xs text-muted-foreground">{Math.round(u.progress * 100)}%</span>
+                <ProgressPercent value={u.progress} className="shrink-0 font-mono text-xs text-muted-foreground" />
               )}
             </div>
             {u.state === "uploading" && <Progress value={u.progress * 100} className="h-1" />}

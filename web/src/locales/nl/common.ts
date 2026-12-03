@@ -85,6 +85,15 @@ const messages: Messages = {
   "Use cases": "Toepassingen",
   Folders: "Mappen",
   "No preview available for this file": "Geen voorbeeld beschikbaar voor dit bestand",
+  "Install the app": "App installeren",
+  "Its own icon on your home screen, and it opens without the address bar.":
+    "Een eigen icoon op je beginscherm, en het opent zonder adresbalk.",
+  Install: "Installeren",
+  "Open {icon} “Share” or the browser menu and choose “Add to Home Screen”.":
+    "Open {icon} ‘Deel’ of het browsermenu en kies ‘Zet op beginscherm’.",
+  "In the browser menu {icon} find “Install app” or “Add to Home screen”.":
+    "Zoek in het browsermenu {icon} naar ‘App installeren’ of ‘Toevoegen aan startscherm’.",
+  "Not now": "Niet nu",
 }
 
 export default messages

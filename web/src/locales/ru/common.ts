@@ -85,6 +85,15 @@ const messages: Messages = {
   "Use cases": "Сценарии",
   Folders: "Папки",
   "No preview available for this file": "Для этого файла предпросмотр недоступен",
+  "Install the app": "Установить приложение",
+  "Its own icon on your home screen, and it opens without the address bar.":
+    "Своя иконка на главном экране, открывается без адресной строки.",
+  Install: "Установить",
+  "Open {icon} “Share” or the browser menu and choose “Add to Home Screen”.":
+    "Откройте {icon} «Поделиться» или меню браузера и выберите «На экран „Домой“».",
+  "In the browser menu {icon} find “Install app” or “Add to Home screen”.":
+    "В меню браузера {icon} найдите «Установить приложение» или «Добавить на главный экран».",
+  "Not now": "Не сейчас",
 }
 
 export default messages

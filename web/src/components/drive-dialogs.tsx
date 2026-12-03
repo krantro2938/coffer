@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react"
+import { ProgressPercent } from "@/components/ui/progress"
 import { useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
 import {
@@ -391,7 +392,7 @@ export function PreviewDialog({
         ) : !state || (state.url === undefined && state.text === undefined) ? (
           <div className="grid h-64 place-items-center rounded-2xl bg-muted/50">
             <span className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Loader2Icon className="size-4 animate-spin" /> {t("Decrypting…")} {Math.round((state?.progress ?? 0) * 100)}%
+              <Loader2Icon className="size-4 animate-spin" /> {t("Decrypting…")} <ProgressPercent value={state?.progress ?? 0} />
             </span>
           </div>
         ) : state.text !== undefined ? (

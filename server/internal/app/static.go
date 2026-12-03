@@ -97,6 +97,9 @@ func (s *staticHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		if st, err := os.Stat(filepath.Join(s.dir, filepath.FromSlash(p))); err == nil && !st.IsDir() {
 			if strings.HasPrefix(p, "/assets/") {
 				w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+			} else if p == "/sw.js" {
+				// Browsers look for a new service worker on every visit; a cached one would hold it back.
+				w.Header().Set("Cache-Control", "no-cache")
 			} else {
 				w.Header().Set("Cache-Control", "public, max-age=3600")
 			}

@@ -106,16 +106,63 @@ export async function storeItem(opts: {
   const manageToken = created.manageToken ?? (opts.masterKey ? undefined : opts.manageToken)
   const headers: Record<string, string> = manageToken ? { "X-Manage-Token": manageToken } : {}
 
+  // Progress counts bytes on the wire, so it moves while a chunk is in flight; a retry never moves it back.
+  let shown = 0
+  const report = (f: number) => {
+    if (f <= shown) return
+    shown = Math.min(f, 1)
+    opts.onProgress?.(shown)
+  }
   opts.onProgress?.(0)
+  let sent = 0
   for (let i = 0; i < chunkCount; i++) {
     const slice = opts.blob.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE)
     const plain = new Uint8Array(await slice.arrayBuffer())
     const sealed = await sealChunk(keys.content, i, i === chunkCount - 1, plain)
-    await withRetry(() => api(`/api/items/${id}/chunks/${i}`, { method: "PUT", body: sealed, headers, signal: opts.signal }))
-    opts.onProgress?.((i + 1) / chunkCount)
+    await withRetry(() =>
+      putChunk(`/api/items/${id}/chunks/${i}`, sealed, headers, opts.signal, (loaded) => report((sent + loaded) / cipherSize))
+    )
+    sent += sealed.length
+    report(sent / cipherSize)
   }
   await api(`/api/items/${id}/complete`, { method: "POST", headers, signal: opts.signal })
   return { id, fileKey, meta, chunkCount, cipherSize, manageToken, expiresAt: created.expiresAt }
+}
+
+/** PUTs one sealed chunk, reporting bytes sent as they go (fetch can't report upload progress). */
+function putChunk(
+  url: string,
+  body: Uint8Array<ArrayBuffer>,
+  headers: Record<string, string>,
+  signal: AbortSignal | undefined,
+  onBytes: (loaded: number) => void
+): Promise<unknown> {
+  if (typeof XMLHttpRequest === "undefined") return api(url, { method: "PUT", body, headers, signal })
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) return reject(new DOMException("Aborted", "AbortError"))
+    const xhr = new XMLHttpRequest()
+    const abort = () => xhr.abort()
+    xhr.open("PUT", url)
+    xhr.setRequestHeader("X-Coffer", "1")
+    xhr.setRequestHeader("Content-Type", "application/octet-stream")
+    for (const [k, v] of Object.entries(headers)) xhr.setRequestHeader(k, v)
+    xhr.upload.onprogress = (e) => onBytes(e.loaded)
+    xhr.onload = () => {
+      if (xhr.status >= 200 && xhr.status < 300) return resolve(undefined)
+      let msg = xhr.statusText || "Request failed"
+      try {
+        msg = JSON.parse(xhr.responseText).error ?? msg
+      } catch {
+        /* not JSON */
+      }
+      reject(new ApiError(xhr.status, msg))
+    }
+    xhr.onerror = () => reject(new ApiError(0, "Network error — check your connection"))
+    xhr.onabort = () => reject(new DOMException("Aborted", "AbortError"))
+    xhr.onloadend = () => signal?.removeEventListener("abort", abort)
+    signal?.addEventListener("abort", abort, { once: true })
+    xhr.send(body)
+  })
 }
 
 async function withRetry<T>(fn: () => Promise<T>, attempts = 3): Promise<T> {

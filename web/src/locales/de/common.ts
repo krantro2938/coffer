@@ -85,6 +85,15 @@ const messages: Messages = {
   "Use cases": "Anwendungsfälle",
   Folders: "Ordner",
   "No preview available for this file": "Für diese Datei ist keine Vorschau verfügbar",
+  "Install the app": "App installieren",
+  "Its own icon on your home screen, and it opens without the address bar.":
+    "Ein eigenes Symbol auf dem Startbildschirm, und es öffnet sich ohne Adressleiste.",
+  Install: "Installieren",
+  "Open {icon} “Share” or the browser menu and choose “Add to Home Screen”.":
+    "Öffnen Sie {icon} „Teilen“ oder das Browsermenü und wählen Sie „Zum Home-Bildschirm“.",
+  "In the browser menu {icon} find “Install app” or “Add to Home screen”.":
+    "Suchen Sie im Browsermenü {icon} nach „App installieren“ oder „Zum Startbildschirm hinzufügen“.",
+  "Not now": "Nicht jetzt",
 }
 
 export default messages
