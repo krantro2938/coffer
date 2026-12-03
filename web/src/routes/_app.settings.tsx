@@ -93,9 +93,9 @@ function Section({
       </section>
     )
   return (
-    <section id={id} className="mb-4 scroll-mt-20 overflow-hidden rounded-3xl border bg-card">
+    <section id={id} className="mb-4 scroll-mt-20 overflow-hidden rounded-3xl bg-muted">
       <div className="flex items-center gap-3.5 p-5 pb-5 sm:p-6 sm:pb-5">
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl border bg-muted/60 text-muted-foreground">
+        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-background text-muted-foreground">
           <Icon className="size-[1.125rem]" />
         </span>
         <div className="min-w-0">
@@ -106,7 +106,9 @@ function Section({
         </div>
       </div>
       <div className="min-w-0 px-5 pb-5 sm:px-6 sm:pb-6">{children}</div>
-      {footer && <div className="flex flex-wrap items-center justify-end gap-2 border-t bg-muted/30 px-5 py-3.5 sm:px-6">{footer}</div>}
+      {footer && (
+        <div className="flex flex-wrap items-center justify-end gap-2 border-t border-background px-5 py-3.5 sm:px-6">{footer}</div>
+      )}
     </section>
   )
 }
@@ -269,14 +271,14 @@ function SettingsPage() {
             </Section>
 
             <Section title="Encryption" icon={ShieldCheckIcon}>
-              <dl className="grid gap-px overflow-hidden rounded-2xl border bg-border text-sm sm:grid-cols-2">
+              <dl className="grid gap-px overflow-hidden rounded-2xl bg-muted text-sm sm:grid-cols-2">
                 {[
                   ["Content", "AES-256-GCM, 4 MB chunks"],
                   ["Password", "Argon2id · 64 MiB · 3 passes"],
                   ["Key hierarchy", "Master key → per-file keys"],
                   ["Names & folders", "Encrypted with your master key"],
                 ].map(([k, v]) => (
-                  <div key={k} className="bg-card p-4">
+                  <div key={k} className="bg-background/60 p-4">
                     <dt className="text-xs text-muted-foreground">{t(k)}</dt>
                     <dd className="mt-1 font-medium">{t(v)}</dd>
                   </div>
@@ -299,16 +301,25 @@ function SettingsPage() {
                 type="single"
                 value={theme}
                 onValueChange={(v) => v && setTheme(v as Theme)}
-                variant="outline"
+                variant="default"
                 className="w-full sm:w-auto"
               >
-                <ToggleGroupItem value="light" className="flex-1 gap-2 px-4">
+                <ToggleGroupItem
+                  value="light"
+                  className="flex-1 gap-2 bg-background/50 px-4 hover:bg-background data-[state=on]:bg-background data-[state=on]:shadow-sm"
+                >
                   <SunIcon /> {t("Light")}
                 </ToggleGroupItem>
-                <ToggleGroupItem value="dark" className="flex-1 gap-2 px-4">
+                <ToggleGroupItem
+                  value="dark"
+                  className="flex-1 gap-2 bg-background/50 px-4 hover:bg-background data-[state=on]:bg-background data-[state=on]:shadow-sm"
+                >
                   <MoonIcon /> {t("Dark")}
                 </ToggleGroupItem>
-                <ToggleGroupItem value="system" className="flex-1 gap-2 px-4">
+                <ToggleGroupItem
+                  value="system"
+                  className="flex-1 gap-2 bg-background/50 px-4 hover:bg-background data-[state=on]:bg-background data-[state=on]:shadow-sm"
+                >
                   <MonitorIcon /> {t("System")}
                 </ToggleGroupItem>
               </ToggleGroup>
@@ -319,12 +330,16 @@ function SettingsPage() {
                 type="single"
                 value={lang}
                 onValueChange={(v) => v && setLang(v as Lang)}
-                variant="outline"
+                variant="default"
                 spacing={2}
                 className="w-full flex-wrap sm:w-auto"
               >
                 {LANGS.map((l) => (
-                  <ToggleGroupItem key={l.value} value={l.value} className="gap-2 px-4">
+                  <ToggleGroupItem
+                    key={l.value}
+                    value={l.value}
+                    className="gap-2 bg-background/50 px-4 hover:bg-background data-[state=on]:bg-background data-[state=on]:shadow-sm"
+                  >
                     {l.label}
                   </ToggleGroupItem>
                 ))}
@@ -566,7 +581,7 @@ function PlanSettings() {
   return (
     <div className="grid gap-4">
       {billing.comp && (
-        <div className="rounded-2xl border bg-muted/30 p-5">
+        <div className="rounded-2xl bg-muted p-5">
           <p className="font-medium">
             {t("Complimentary")} · {formatBytes(billing.comp.quota)}
           </p>
@@ -578,7 +593,7 @@ function PlanSettings() {
         </div>
       )}
       {billing.free && (
-        <div className="rounded-2xl border bg-muted/30 p-5">
+        <div className="rounded-2xl bg-muted p-5">
           <p className="font-medium">
             {t("Free account")} · {formatBytes(me.quota)}
           </p>
@@ -598,7 +613,7 @@ function PlanSettings() {
         />
       )}
       {billing.plan && (
-        <div className="flex flex-col gap-4 rounded-2xl border bg-muted/30 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 rounded-2xl bg-muted p-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <p className="font-medium">
               {current

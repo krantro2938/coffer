@@ -288,8 +288,8 @@ function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => 
             <div
               title={collapsed ? used : undefined}
               className={cn(
-                "mb-2 grid h-[4.75rem] content-center overflow-hidden rounded-xl border transition-colors duration-300",
-                collapsed ? "border-transparent px-0" : "bg-muted/40 px-3"
+                "mb-2 grid h-[4.75rem] content-center overflow-hidden rounded-xl transition-colors duration-300",
+                collapsed ? "px-0" : "bg-muted px-3"
               )}
             >
               {collapsed ? (

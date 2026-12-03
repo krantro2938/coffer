@@ -120,7 +120,7 @@ function RequestsPage() {
             ))}
           </div>
         ) : requests.length > 0 ? (
-          <ul className="grid gap-2">
+          <ul className="grid gap-4">
             {requests.map((r) => (
               <RequestCard key={r.id} request={r} />
             ))}
@@ -176,9 +176,9 @@ function RequestCard({ request: r }: { request: DRequest }) {
   }
 
   return (
-    <li className="grid gap-3 rounded-2xl border bg-card p-4 sm:p-5">
+    <li className="grid gap-3 rounded-2xl bg-muted p-4 sm:p-5">
       <div className="flex min-w-0 items-start gap-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-secondary text-secondary-foreground">
+        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-background text-secondary-foreground">
           <InboxIcon className="size-5" />
         </span>
         <div className="min-w-0 flex-1">
@@ -210,7 +210,7 @@ function RequestCard({ request: r }: { request: DRequest }) {
       </div>
 
       {live && r.url && (
-        <div className="flex min-w-0 items-center gap-2 rounded-xl border bg-muted/40 p-1.5 pl-3.5">
+        <div className="flex min-w-0 items-center gap-2 rounded-xl bg-background p-1.5 pl-3.5">
           <code className="min-w-0 flex-1 truncate font-mono text-[0.8125rem]" title={r.url}>
             {r.url}
           </code>
@@ -223,7 +223,7 @@ function RequestCard({ request: r }: { request: DRequest }) {
 
       <div className="flex flex-wrap gap-2">
         {r.folderId && (
-          <Button variant="outline" size="sm" asChild>
+          <Button variant="outline" size="sm" className="border-transparent bg-background hover:bg-background/70" asChild>
             <Link to="/drive" search={{ folder: r.folderId }}>
               <FolderIcon /> {t("Open folder")}
             </Link>
@@ -233,6 +233,7 @@ function RequestCard({ request: r }: { request: DRequest }) {
           <Button
             variant="outline"
             size="sm"
+            className="border-transparent bg-background hover:bg-background/70"
             onClick={() => navigator.share({ title: r.title || t("Send me files securely"), url: r.url! }).catch(() => {})}
           >
             <Share2Icon /> {t("Share")}
@@ -325,7 +326,7 @@ function NewRequestDialog({ open, onOpenChange }: { open: boolean; onOpenChange:
         description={t("Send it to whoever has the files. Anyone with the link can upload; nobody with it can see what was uploaded.")}
         footer={<Button onClick={() => close(false)}>{t("Done")}</Button>}
       >
-        <div className="flex min-w-0 items-center gap-2 rounded-xl border bg-card p-1.5 pl-3.5">
+        <div className="flex min-w-0 items-center gap-2 rounded-xl bg-muted p-1.5 pl-3.5">
           <code className="min-w-0 flex-1 truncate font-mono text-[0.8125rem]" title={url}>
             {url}
           </code>

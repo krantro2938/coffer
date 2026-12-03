@@ -254,3 +254,11 @@
     animation: none;
   }
 }
+
+/* Scrolls without showing a bar; the content's edge says there is more. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

@@ -124,7 +124,7 @@ function Security() {
         {/* The whole idea in one picture, before any of the detail. */}
         <section className="mt-14">
           <div className="grid gap-3 md:grid-cols-2">
-            <div className="rounded-[1.75rem] border bg-card p-5 shadow-soft sm:p-6">
+            <div className="rounded-[1.75rem] bg-card p-5 shadow-soft sm:p-6">
               <h2 className="text-lg font-semibold tracking-tight">{t("What you see")}</h2>
               <ul className="mt-4 grid gap-1">
                 {views.map((v) => (
@@ -162,7 +162,7 @@ function Security() {
 
         <ol className="mt-14 grid gap-3 md:grid-cols-2">
           {shown.map((s) => (
-            <li key={s.title} className="rounded-[1.75rem] border bg-card p-6">
+            <li key={s.title} className="rounded-[1.75rem] bg-card p-6">
               <span className="grid size-10 place-items-center rounded-xl bg-secondary text-secondary-foreground">
                 <s.icon className="size-5" />
               </span>

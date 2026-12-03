@@ -354,7 +354,7 @@ function DrivePage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t("Search your drive")}
-              className="h-10 rounded-full bg-card pl-10"
+              className="h-10 rounded-full border-transparent bg-muted pl-10 dark:bg-muted"
             />
             {query && (
               <button
@@ -399,7 +399,7 @@ function DrivePage() {
         ) : empty ? (
           <EmptyState searching={!!q} onUpload={() => fileInput.current?.click()} onNote={() => setDialog({ t: "note" })} />
         ) : (
-          <div className="grid gap-8">
+          <div className="grid gap-10">
             {folders.length > 0 && (
               <section>
                 <h2 className="mb-2 px-3 font-sans text-sm font-medium text-muted-foreground">{t("Folders")}</h2>

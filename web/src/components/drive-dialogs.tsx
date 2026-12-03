@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { ProgressPercent } from "@/components/ui/progress"
 import { useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
@@ -161,6 +161,18 @@ export function MoveDialog({
     return out
   }, [at, byId])
 
+  // No scrollbar: the list fades at an edge that has more rows beyond it.
+  const list = useRef<HTMLUListElement>(null)
+  const [fade, setFade] = useState({ top: false, bottom: false })
+  const updateFade = () => {
+    const el = list.current
+    if (!el) return
+    const top = el.scrollTop > 1
+    const bottom = el.scrollTop + el.clientHeight < el.scrollHeight - 1
+    setFade((f) => (f.top === top && f.bottom === bottom ? f : { top, bottom }))
+  }
+  useEffect(updateFade, [rows, open])
+
   const move = async () => {
     setBusy(true)
     try {
@@ -207,7 +219,14 @@ export function MoveDialog({
             </span>
           ))}
         </nav>
-        <ul className="-mx-3 flex h-[min(22rem,calc(100dvh-20rem))] [scrollbar-width:thin] flex-col gap-0.5 overflow-y-auto">
+        <ul
+          ref={list}
+          onScroll={updateFade}
+          style={{
+            maskImage: `linear-gradient(to bottom, ${fade.top ? "transparent, #000 2rem" : "#000, #000"}, ${fade.bottom ? "#000 calc(100% - 2rem), transparent" : "#000, #000"})`,
+          }}
+          className="-mx-3 no-scrollbar flex h-[min(22rem,calc(100dvh-20rem))] flex-col gap-0.5 overflow-y-auto"
+        >
           {rows.length === 0 && <li className="px-3 py-10 text-center text-sm text-muted-foreground">{t("No folders in here")}</li>}
           {rows.map((f) => (
             <li key={f.id}>
@@ -331,7 +350,7 @@ export function NoteDialog({
           value={body}
           onChange={(e) => setBody(e.target.value)}
           disabled={loading}
-          className="max-h-[45vh] min-h-48 font-mono text-sm"
+          className="no-scrollbar max-h-[45vh] min-h-48 font-mono text-sm"
           autoFocus
         />
         {editing && shares.some((l) => !canCarryOver(l)) && (

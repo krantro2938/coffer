@@ -8,7 +8,7 @@ export const Route = createFileRoute("/_app/share")({ component: SharePage })
 function SharePage() {
   const { t } = useI18n()
   return (
-    <div className="mx-auto max-w-2xl px-4 pt-6 pb-16 sm:px-8 sm:pt-10 sm:pb-24">
+    <div className="mx-auto max-w-3xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-24">
       <p className="eyebrow">{t("Send a file or a note")}</p>
       <h1 className="mt-1.5 flex items-center gap-2 text-4xl font-semibold tracking-tight">
         {t("Quick share")}

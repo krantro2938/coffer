@@ -157,15 +157,17 @@ function Register() {
       <form onSubmit={submit} className="grid gap-6">
         <div>
           <h1 className="text-3xl font-medium">{t("Create your drive")}</h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            {invited
-              ? t("You're invited. Choose the password that encrypts your drive for {email}. It never leaves this device.", {
-                  email: invited,
-                })
-              : google
-                ? t("Google confirmed {email}. Now choose the password that encrypts your drive. Google never sees it.", { email: google })
-                : t("Just an email and a password. No tracking.")}
-          </p>
+          {(invited || google) && (
+            <p className="mt-2 text-sm text-muted-foreground">
+              {invited
+                ? t("You're invited. Choose the password that encrypts your drive for {email}. It never leaves this device.", {
+                    email: invited,
+                  })
+                : t("Google confirmed {email}. Now choose the password that encrypts your drive. Google never sees it.", {
+                    email: google ?? "",
+                  })}
+            </p>
+          )}
           {invite ? (
             // An invitation has terms of its own; the list prices are not what this person was offered.
             terms?.compQuota ? (

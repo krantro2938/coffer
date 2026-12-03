@@ -46,7 +46,7 @@ export function ShareOptionsFields({
         <OptionPicker label="Views" icon={FlameIcon} value={value.maxViews} options={VIEW_OPTIONS} onChange={(v) => set({ maxViews: v })} />
       </div>
       <div className="divide-y divide-background rounded-xl bg-muted">
-        <div className="p-3">
+        <div className="px-4 py-3.5">
           <label className="flex cursor-pointer items-center justify-between gap-3">
             <span className="flex items-center gap-2 text-sm">
               <KeyRoundIcon className="size-4 text-muted-foreground" />
@@ -55,7 +55,7 @@ export function ShareOptionsFields({
             <Switch checked={value.usePassword} onCheckedChange={(c) => set({ usePassword: c })} />
           </label>
           {value.usePassword && (
-            <div className="mt-3 grid gap-2">
+            <div className="mt-3.5 grid gap-2.5">
               <div className="relative">
                 <Input
                   type={show ? "text" : "password"}
@@ -79,13 +79,13 @@ export function ShareOptionsFields({
                   {show ? <EyeOffIcon className="size-4" /> : <EyeIcon className="size-4" />}
                 </button>
               </div>
-              <p className="text-xs text-muted-foreground">
+              <p className="px-1 text-xs leading-relaxed text-muted-foreground">
                 {t("Mixed into the encryption key. Share it through a different channel than the link.")}
               </p>
             </div>
           )}
         </div>
-        <div className="p-3">
+        <div className="px-4 py-3.5">
           <label className="flex cursor-pointer items-center justify-between gap-3">
             <span className="flex items-center gap-2 text-sm">
               <Link2Icon className="size-4 text-muted-foreground" />
@@ -94,7 +94,7 @@ export function ShareOptionsFields({
             <Switch checked={value.shortLink} onCheckedChange={(c) => set({ shortLink: c })} />
           </label>
           {value.shortLink && (
-            <p className="mt-2 flex gap-2 text-xs text-muted-foreground">
+            <p className="mt-3 flex gap-2 text-xs leading-relaxed text-muted-foreground">
               <ShieldAlertIcon className="mt-px size-3.5 shrink-0 text-coral" />
               <span>
                 {t("Just")} <span className="font-mono text-foreground">/s/k7m3xq2</span>{" "}
