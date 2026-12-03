@@ -11,7 +11,12 @@ let hintOpen = false // the card opened from a menu
 const subscribers = new Set<() => void>()
 const emit = () => subscribers.forEach((f) => f())
 
-if (typeof window !== "undefined") {
+let started = false
+
+/** Called once at startup, before React renders, so the browser's offer isn't missed. */
+export function catchInstallOffer() {
+  if (started || typeof window === "undefined") return
+  started = true
   addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault()
     offer = e as InstallEvent

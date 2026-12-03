@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { Button } from "@/components/ui/button"
-import "@/lib/install" // catches the browser's install offer before React starts
+import { catchInstallOffer } from "@/lib/install"
 import { getConfig } from "@/lib/api"
 import { configureAnalytics, routePattern, setPage } from "@/lib/analytics"
 import { SessionProvider } from "@/lib/session"
@@ -12,6 +12,8 @@ import { ThemeProvider, themeInitScript } from "@/lib/theme"
 import { I18nProvider, useI18n } from "@/lib/i18n"
 
 import appCss from "../styles.css?url"
+
+catchInstallOffer()
 
 export const Route = createRootRoute({
   head: () => ({
