@@ -84,9 +84,10 @@ export function PlanGrid({
           ]}
         />
       )}
+      {/* Each card spans the same five rows (name, price, its note, what you get, the button), so the lines meet across cards. */}
       <div className={cn("grid gap-3", freeLabel ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3")}>
         {freeLabel && (
-          <div className="flex flex-col rounded-3xl border bg-card p-6 text-left">
+          <div className="row-span-5 grid grid-rows-subgrid gap-0 rounded-3xl border bg-card p-6 text-left">
             <div className="flex h-5 items-center">
               <p className="eyebrow">{t("Free")}</p>
             </div>
@@ -98,7 +99,7 @@ export function PlanGrid({
               }).format(0)}
             </p>
             <p className="mt-1 text-sm text-muted-foreground">{t("per month")}</p>
-            <div className="mt-6 flex-1 border-t pt-5">
+            <div className="mt-6 border-t pt-5">
               <p className="text-xl font-medium">{formatBytes(freeQuota)}</p>
               <p className="mt-1 text-sm text-muted-foreground">{t("For occasional requests")}</p>
               <ul className="mt-4 grid gap-2 text-sm">
@@ -109,7 +110,7 @@ export function PlanGrid({
                 ))}
               </ul>
             </div>
-            <Button className="mt-8 w-full" variant="outline" onClick={onPickFree}>
+            <Button className="mt-8 w-full self-end" variant="outline" onClick={onPickFree}>
               {freeLabel}
             </Button>
           </div>
@@ -122,7 +123,7 @@ export function PlanGrid({
             <div
               key={p.id}
               className={cn(
-                "flex flex-col rounded-3xl border p-6 text-left transition-shadow",
+                "row-span-5 grid grid-rows-subgrid gap-0 rounded-3xl border p-6 text-left transition-shadow",
                 on ? "border-transparent bg-forest text-forest-foreground" : "bg-card",
                 // Not on sale yet: still readable, but quieter than the free card beside it.
                 open ? "hover:shadow-soft" : "opacity-50"
@@ -150,7 +151,7 @@ export function PlanGrid({
                   ? `${t("per month")} · ${t("billed yearly, {price}", { price: formatAmount(price, p.currency) })}`
                   : t("per month")}
               </p>
-              <div className={cn("mt-6 flex-1 border-t pt-5", on && "border-white/10")}>
+              <div className={cn("mt-6 border-t pt-5", on && "border-white/10")}>
                 <p className="text-xl font-medium">{formatBytes(p.quota)}</p>
                 <p className={cn("mt-1 text-sm", on ? "text-forest-foreground/70" : "text-muted-foreground")}>
                   {t(blurbs[p.id] ?? "For a whole archive")}
@@ -163,7 +164,7 @@ export function PlanGrid({
               </div>
               <Button
                 // The card is already dimmed while plans are not on sale; the button is not faded a second time.
-                className={cn("mt-8 w-full", !open && "disabled:opacity-100")}
+                className={cn("mt-8 w-full self-end", !open && "disabled:opacity-100")}
                 variant={on ? "secondary" : "outline"}
                 disabled={mine || !open || !!busy || disabled?.(p)}
                 onClick={() => onPick(p, shown)}
