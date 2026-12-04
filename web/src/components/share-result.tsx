@@ -1,13 +1,13 @@
-import { useMemo, useState } from "react";
-import { renderSVG } from "uqr";
-import { CheckIcon, CopyIcon, ExternalLinkIcon, QrCodeIcon, Share2Icon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { formatSecret } from "@/lib/crypto";
-import { relativeTime } from "@/lib/format";
-import { useI18n } from "@/lib/i18n";
-import { useCopy } from "@/hooks/use-copy";
-import type { CreatedShare } from "@/lib/transfer";
-import { cn } from "@/lib/utils";
+import { useMemo, useState } from "react"
+import { renderSVG } from "uqr"
+import { CheckIcon, CopyIcon, ExternalLinkIcon, QrCodeIcon, Share2Icon } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { formatSecret } from "@/lib/crypto"
+import { relativeTime } from "@/lib/format"
+import { useI18n } from "@/lib/i18n"
+import { useCopy } from "@/hooks/use-copy"
+import type { CreatedShare } from "@/lib/transfer"
+import { cn } from "@/lib/utils"
 
 export function ShareResult({
   share,
@@ -15,15 +15,15 @@ export function ShareResult({
   maxViews,
   className,
 }: {
-  share: CreatedShare;
-  hasPassword?: boolean;
-  maxViews?: number | null;
-  className?: string;
+  share: CreatedShare
+  hasPassword?: boolean
+  maxViews?: number | null
+  className?: string
 }) {
-  const { copy, copied } = useCopy();
-  const { t, tn } = useI18n();
-  const [qr, setQr] = useState(false);
-  const code = share.short ? share.id : `${share.id} ${formatSecret(share.secret)}`;
+  const { copy, copied } = useCopy()
+  const { t, tn } = useI18n()
+  const [qr, setQr] = useState(false)
+  const code = share.short ? share.id : `${share.id} ${formatSecret(share.secret)}`
   const svg = useMemo(
     () =>
       qr
@@ -34,9 +34,9 @@ export function ShareResult({
             blackColor: "#13201a",
           })
         : "",
-    [qr, share.url],
-  );
-  const canShare = typeof navigator !== "undefined" && "share" in navigator;
+    [qr, share.url]
+  )
+  const canShare = typeof navigator !== "undefined" && "share" in navigator
 
   return (
     <div className={cn("grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4", className)}>
@@ -62,9 +62,7 @@ export function ShareResult({
         >
           <span className="min-w-0 font-mono text-[0.9375rem] tracking-wide break-all">
             <span className="font-semibold text-primary">{share.id}</span>
-            {!share.short && (
-              <span className="text-muted-foreground"> {formatSecret(share.secret)}</span>
-            )}
+            {!share.short && <span className="text-muted-foreground"> {formatSecret(share.secret)}</span>}
           </span>
           {copied === code ? (
             <CheckIcon className="size-4 text-primary" />
@@ -75,16 +73,8 @@ export function ShareResult({
       </div>
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
-        <span>
-          {share.expiresAt
-            ? t("Expires {when}", { when: relativeTime(share.expiresAt) })
-            : t("Never expires")}
-        </span>
-        {maxViews ? (
-          <span>
-            {maxViews === 1 ? t("Burns after first view") : tn(maxViews, "{n} view", "{n} views")}
-          </span>
-        ) : null}
+        <span>{share.expiresAt ? t("Expires {when}", { when: relativeTime(share.expiresAt) }) : t("Never expires")}</span>
+        {maxViews ? <span>{maxViews === 1 ? t("Burns after first view") : tn(maxViews, "{n} view", "{n} views")}</span> : null}
         {hasPassword ? <span>{t("Password protected")}</span> : null}
       </div>
 
@@ -102,9 +92,7 @@ export function ShareResult({
           <Button
             variant="outline"
             size="sm"
-            onClick={() =>
-              navigator.share({ title: t("Encrypted share"), url: share.url }).catch(() => {})
-            }
+            onClick={() => navigator.share({ title: t("Encrypted share"), url: share.url }).catch(() => {})}
           >
             <Share2Icon /> {t("Share")}
           </Button>
@@ -116,5 +104,5 @@ export function ShareResult({
         </Button>
       </div>
     </div>
-  );
+  )
 }

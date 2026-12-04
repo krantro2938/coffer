@@ -1,4 +1,4 @@
-import type { Messages } from "../types";
+import type { Messages } from "../types"
 
 /** The home page and the quick-share composer on it. */
 const messages: Messages = {
@@ -21,22 +21,17 @@ const messages: Messages = {
   "1.8 MB · 2 links": "1,8 MB · 2 enlaces",
   "Note · burned": "Nota · destruida",
   "That file is larger than {size}": "Ese archivo ocupa más de {size}",
-  "Create a free drive to share bigger files.":
-    "Crea una unidad gratuita para compartir archivos más grandes.",
+  "Create a free drive to share bigger files.": "Crea una unidad gratuita para compartir archivos más grandes.",
   "Unlock your drive first": "Desbloquea primero tu unidad",
-  "You're signed in, so drops are saved to your drive.":
-    "Has iniciado sesión, así que lo que subas se guarda en tu unidad.",
-  "Enter a password or turn the password option off":
-    "Escribe una contraseña o desactiva la opción de contraseña",
+  "You're signed in, so drops are saved to your drive.": "Has iniciado sesión, así que lo que subas se guarda en tu unidad.",
+  "Enter a password or turn the password option off": "Escribe una contraseña o desactiva la opción de contraseña",
   "Encrypting & uploading": "Cifrando y subiendo",
   "Sealing link": "Sellando el enlace",
   "Deriving password key": "Derivando la clave de la contraseña",
   "Deleted from the server": "Eliminado del servidor",
   "Encrypted and ready to share": "Cifrado y listo para compartir",
-  "Short link — the password is the key; share it separately.":
-    "Enlace corto: la contraseña es la clave; compártela por separado.",
-  "Short link — anyone with the code can open it.":
-    "Enlace corto: cualquiera que tenga el código puede abrirlo.",
+  "Short link — the password is the key; share it separately.": "Enlace corto: la contraseña es la clave; compártela por separado.",
+  "Short link — anyone with the code can open it.": "Enlace corto: cualquiera que tenga el código puede abrirlo.",
   "The key is in the part after": "La clave está en la parte que va después de",
   "— it never reaches our server.": "— nunca llega a nuestro servidor.",
   "Share something else": "Compartir otra cosa",
@@ -46,8 +41,7 @@ const messages: Messages = {
   "Drop a file or tap to browse": "Suelta un archivo o toca para elegirlo",
   "Up to {size}": "Hasta {size}",
   "{size} with a drive": "{size} con una unidad",
-  "Paste a password, an API key, a private note…":
-    "Pega una contraseña, una clave de API, una nota privada…",
+  "Paste a password, an API key, a private note…": "Pega una contraseña, una clave de API, una nota privada…",
   "Encrypt & create link": "Cifrar y crear enlace",
   "Unlock to save to your drive": "Desbloquea para guardarlo en tu drive",
   "Choose a file first": "Primero elige un archivo",
@@ -60,13 +54,11 @@ const messages: Messages = {
   "Up to {n} files · {size} in total": "Hasta {n} archivos · {size} en total",
   "{size} per file with a drive": "{size} por archivo con una unidad",
   "{count} of {max} files": "{count} de {max} archivos",
-  "A share holds up to {n} files":
-    "Un envío admite hasta {n} archivo|Un envío admite hasta {n} archivos",
+  "A share holds up to {n} files": "Un envío admite hasta {n} archivo|Un envío admite hasta {n} archivos",
   "That's more than {size}": "Eso supera {size}",
   "A drive takes files up to {size} each.": "Una unidad admite archivos de hasta {size} cada uno.",
   "Send files": "Enviar archivos",
-  "File requests, no account for your clients":
-    "Solicitudes de archivos, sin cuenta para tus clientes",
+  "File requests, no account for your clients": "Solicitudes de archivos, sin cuenta para tus clientes",
   "Collect documents from clients": "Recoge documentos de tus clientes",
   "Encrypted on their device, before upload.": "Cifrados en su dispositivo, antes de subirlos.",
   "Send a link. Your client uploads from any browser, no account needed. Only you hold the key, so not even we can open what they send.":
@@ -77,8 +69,7 @@ const messages: Messages = {
   "Documents for your tax return": "Documentos para tu declaración de la renta",
   "Only the owner can open what you send.": "Solo el propietario puede abrir lo que envíes.",
   "payslip-march.pdf": "nomina-marzo.pdf",
-  "Three steps. Nothing for your client to install":
-    "Tres pasos. Nada que tu cliente tenga que instalar",
+  "Three steps. Nothing for your client to install": "Tres pasos. Nada que tu cliente tenga que instalar",
   "Make a link": "Crea un enlace",
   "Say what you need and by when. Set how many files, how large, and when the link stops working.":
     "Di qué necesitas y para cuándo. Define cuántos archivos, de qué tamaño y cuándo deja de funcionar el enlace.",
@@ -108,8 +99,7 @@ const messages: Messages = {
   "A drive keeps what clients send, with folders, notes and every link you've shared. You can revoke any link at any time.":
     "Una unidad guarda lo que envían tus clientes, con carpetas, notas y cada enlace que has compartido. Puedes revocar cualquier enlace cuando quieras.",
   "File names stay private too": "Los nombres de archivo también son privados",
-  "A recovery key, so a forgotten password isn't the end":
-    "Una clave de recuperación, para que olvidar la contraseña no sea el final",
+  "A recovery key, so a forgotten password isn't the end": "Una clave de recuperación, para que olvidar la contraseña no sea el final",
   "Tax documents": "Documentos fiscales",
   "Rental application": "Solicitud de alquiler",
   "Trust the code, not us": "Confía en el código, no en nosotros",
@@ -124,23 +114,20 @@ const messages: Messages = {
   "Email was never meant for passports": "El correo nunca se pensó para pasaportes",
   "A scan sent by email stays in your client's sent folder and in your inbox for years, readable by both email providers and by anyone who gets into either account. A Coffer link puts it in one place that only you can open, and you delete it when the job is done.":
     "Un escaneo enviado por correo se queda años en la carpeta de enviados de tu cliente y en tu bandeja de entrada, legible para ambos proveedores de correo y para cualquiera que entre en una de las cuentas. Un enlace de Coffer lo deja en un solo lugar que solo tú puedes abrir, y lo borras cuando terminas el trabajo.",
-  "Servers in Russia, files kept only in encrypted form":
-    "Servidores en Rusia, archivos guardados solo cifrados",
-  "A GDPR data processing agreement, included":
-    "Un acuerdo de tratamiento de datos según el RGPD, incluido",
+  "Servers in Russia, files kept only in encrypted form": "Servidores en Rusia, archivos guardados solo cifrados",
+  "A GDPR data processing agreement, included": "Un acuerdo de tratamiento de datos según el RGPD, incluido",
   "Want more room later?": "¿Necesitarás más espacio?",
   "Leave your email and we'll tell you once, when the paid plans open.":
     "Deja tu correo y te escribiremos una sola vez, cuando abran los planes de pago.",
   "you@example.com": "tu@example.com",
   "Notify me": "Avísame",
-  "Thanks. We'll email you once, when the paid plans open.":
-    "Gracias. Te escribiremos una sola vez, cuando abran los planes de pago.",
+  "Thanks. We'll email you once, when the paid plans open.": "Gracias. Te escribiremos una sola vez, cuando abran los planes de pago.",
   "Who can open what your clients send": "Quién puede abrir lo que envían tus clientes",
   "On our server": "En nuestro servidor",
   "In your browser": "En tu navegador",
   "Only you have the key": "Solo tú tienes la clave",
   "lease-2026.docx": "contrato-alquiler-2026.docx",
   "One email, then the address is deleted.": "Un solo correo y después se borra la dirección.",
-};
+}
 
-export default messages;
+export default messages

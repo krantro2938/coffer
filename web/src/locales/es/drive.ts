@@ -1,4 +1,4 @@
-import type { Messages } from "../types";
+import type { Messages } from "../types"
 
 /** The drive, its dialogs and the settings page. */
 const messages: Messages = {
@@ -32,8 +32,7 @@ const messages: Messages = {
   Video: "Vídeo",
   Audio: "Audio",
   "No matches": "Sin resultados",
-  "Names are decrypted locally, so search stays private too.":
-    "Los nombres se descifran en local, así que la búsqueda también es privada.",
+  "Names are decrypted locally, so search stays private too.": "Los nombres se descifran en local, así que la búsqueda también es privada.",
   "Nothing here yet": "Aún no hay nada",
   "Drag files anywhere on this page, or start with a note. Everything is encrypted before it leaves your device.":
     "Arrastra archivos a cualquier parte de esta página o empieza con una nota. Todo se cifra antes de salir de tu dispositivo.",
@@ -79,8 +78,7 @@ const messages: Messages = {
   "Member since {date}": "Miembro desde {date}",
   Profile: "Perfil",
   Appearance: "Apariencia",
-  "Light by default. Dark and system are one click away.":
-    "Claro por defecto. Oscuro y sistema están a un clic.",
+  "Light by default. Dark and system are one click away.": "Claro por defecto. Oscuro y sistema están a un clic.",
   "Detected from your browser; your choice is remembered on this device.":
     "Detectado por tu navegador; tu elección se recuerda en este dispositivo.",
   "Your files aren't re-encrypted — only the key that unlocks them is re-sealed.":
@@ -99,19 +97,15 @@ const messages: Messages = {
   "Names & folders": "Nombres y carpetas",
   "Encrypted with your master key": "Cifrados con tu clave maestra",
   "Danger zone": "Zona de peligro",
-  "Password changed — other devices were signed out":
-    "Contraseña cambiada — se cerró la sesión en los demás dispositivos",
+  "Password changed — other devices were signed out": "Contraseña cambiada — se cerró la sesión en los demás dispositivos",
   "Current password": "Contraseña actual",
   "Confirm new password": "Confirma la contraseña nueva",
   "Update password": "Actualizar contraseña",
-  "Your account and all data have been destroyed":
-    "Tu cuenta y todos tus datos han sido destruidos",
+  "Your account and all data have been destroyed": "Tu cuenta y todos tus datos han sido destruidos",
   "Delete account": "Eliminar cuenta",
-  "Permanently destroys every file, note, folder and link.":
-    "Destruye para siempre todos los archivos, notas, carpetas y enlaces.",
+  "Permanently destroys every file, note, folder and link.": "Destruye para siempre todos los archivos, notas, carpetas y enlaces.",
   "Delete your account?": "¿Eliminar tu cuenta?",
-  "This can't be undone. Enter your password to confirm.":
-    "Esto no se puede deshacer. Escribe tu contraseña para confirmar.",
+  "This can't be undone. Enter your password to confirm.": "Esto no se puede deshacer. Escribe tu contraseña para confirmar.",
   "Permanently delete everything": "Eliminarlo todo para siempre",
   Billing: "Facturación",
   "Signed-in browsers": "Navegadores con sesión iniciada",
@@ -129,8 +123,7 @@ const messages: Messages = {
   Email: "Correo",
   "We only ever say how many files arrived. Their names are encrypted, so we can't say which.":
     "Solo decimos cuántos archivos llegaron. Sus nombres están cifrados, así que no podemos decir cuáles.",
-  "Email me when someone sends files through my links":
-    "Avisarme por correo cuando alguien envíe archivos por mis enlaces",
-};
+  "Email me when someone sends files through my links": "Avisarme por correo cuando alguien envíe archivos por mis enlaces",
+}
 
-export default messages;
+export default messages

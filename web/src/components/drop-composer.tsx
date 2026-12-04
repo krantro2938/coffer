@@ -1,123 +1,102 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
-import { toast } from "sonner";
-import {
-  FileUpIcon,
-  LockIcon,
-  PlusIcon,
-  SparklesIcon,
-  TextIcon,
-  TimerIcon,
-  Trash2Icon,
-  UploadIcon,
-  XIcon,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Progress, ProgressPercent } from "@/components/ui/progress";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Textarea } from "@/components/ui/textarea";
-import { FileGlyph } from "@/components/file-glyph";
-import { ShareList } from "@/components/drive-dialogs";
-import {
-  ShareOptionsFields,
-  defaultShareOptions,
-  toShareOptions,
-} from "@/components/share-options";
-import { ShareResult } from "@/components/share-result";
-import { track } from "@/lib/analytics";
-import { canWrite, getConfig } from "@/lib/api";
-import { shareFiles } from "@/lib/bundle";
-import { loadDrops, pruneDrops, revokeDrop, saveDrops, type Drop } from "@/lib/drops";
-import { formatBytes, relativeTime, noteStamp } from "@/lib/format";
-import { useDrive } from "@/lib/drive";
-import { useI18n } from "@/lib/i18n";
-import { useSession } from "@/lib/session";
-import { createShare, storeItem, type CreatedShare } from "@/lib/transfer";
-import { cn } from "@/lib/utils";
+import { useEffect, useMemo, useRef, useState } from "react"
+import { useQuery, useQueryClient } from "@tanstack/react-query"
+import { Link } from "@tanstack/react-router"
+import { toast } from "sonner"
+import { FileUpIcon, LockIcon, PlusIcon, SparklesIcon, TextIcon, TimerIcon, Trash2Icon, UploadIcon, XIcon } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Progress, ProgressPercent } from "@/components/ui/progress"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Textarea } from "@/components/ui/textarea"
+import { FileGlyph } from "@/components/file-glyph"
+import { ShareList } from "@/components/drive-dialogs"
+import { ShareOptionsFields, defaultShareOptions, toShareOptions } from "@/components/share-options"
+import { ShareResult } from "@/components/share-result"
+import { track } from "@/lib/analytics"
+import { canWrite, getConfig } from "@/lib/api"
+import { shareFiles } from "@/lib/bundle"
+import { loadDrops, pruneDrops, revokeDrop, saveDrops, type Drop } from "@/lib/drops"
+import { formatBytes, relativeTime, noteStamp } from "@/lib/format"
+import { useDrive } from "@/lib/drive"
+import { useI18n } from "@/lib/i18n"
+import { useSession } from "@/lib/session"
+import { createShare, storeItem, type CreatedShare } from "@/lib/transfer"
+import { cn } from "@/lib/utils"
 
-type Mode = "file" | "text";
-type Phase =
-  | { step: "idle" }
-  | { step: "working"; label: string; progress: number }
-  | { step: "done"; share: CreatedShare };
+type Mode = "file" | "text"
+type Phase = { step: "idle" } | { step: "working"; label: string; progress: number } | { step: "done"; share: CreatedShare }
 
-const QUICK_SHARE_MAX = 7 * 86400;
+const QUICK_SHARE_MAX = 7 * 86400
 
 /** onFilesAdded only says that a file was added: nothing about it. */
 export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {}) {
-  const { status, masterKey, me } = useSession();
-  const qc = useQueryClient();
-  const { t, tn } = useI18n();
+  const { status, masterKey, me } = useSession()
+  const qc = useQueryClient()
+  const { t, tn } = useI18n()
   const { data: config } = useQuery({
     queryKey: ["config"],
     queryFn: getConfig,
     staleTime: Infinity,
-  });
+  })
   // With a usable drive, shares are saved to it. Everyone else gets a quick
   // share: no account, a few small files, gone when it expires.
-  const toDrive = status === "unlocked" && !!masterKey && canWrite(me);
+  const toDrive = status === "unlocked" && !!masterKey && canWrite(me)
   // A locked drive can't take the share, but nobody needs a drive for a quick one: it goes out as anyone's would.
-  const couldSave = status === "locked" && canWrite(me);
-  const anonMax = config?.anonMaxExpiry ?? 7 * 86400;
+  const couldSave = status === "locked" && canWrite(me)
+  const anonMax = config?.anonMaxExpiry ?? 7 * 86400
   // A quick share is quick whoever makes it: a week at most. Longer-lived links are made from the drive.
-  const maxExpiry = toDrive ? QUICK_SHARE_MAX : Math.min(anonMax, QUICK_SHARE_MAX);
-  const maxFiles = toDrive ? 1 : (config?.anonMaxFiles ?? 5);
-  const limit = toDrive ? config?.maxFileSize : config?.anonMaxShareSize;
+  const maxExpiry = toDrive ? QUICK_SHARE_MAX : Math.min(anonMax, QUICK_SHARE_MAX)
+  const maxFiles = toDrive ? 1 : (config?.anonMaxFiles ?? 5)
+  const limit = toDrive ? config?.maxFileSize : config?.anonMaxShareSize
 
-  const [mode, setMode] = useState<Mode>("file");
-  const [files, setFiles] = useState<File[]>([]);
-  const [text, setText] = useState("");
-  const [opts, setOpts] = useState(defaultShareOptions());
-  const [phase, setPhase] = useState<Phase>({ step: "idle" });
-  const [dragging, setDragging] = useState(false);
-  const [drops, setDrops] = useState<Drop[]>([]);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const [mode, setMode] = useState<Mode>("file")
+  const [files, setFiles] = useState<File[]>([])
+  const [text, setText] = useState("")
+  const [opts, setOpts] = useState(defaultShareOptions())
+  const [phase, setPhase] = useState<Phase>({ step: "idle" })
+  const [dragging, setDragging] = useState(false)
+  const [drops, setDrops] = useState<Drop[]>([])
+  const inputRef = useRef<HTMLInputElement>(null)
 
   // A drive keeps what was shared: show the latest here, so a link made a minute ago is not lost
   // the moment "Share something else" clears the form.
-  const { data: drive } = useDrive();
+  const { data: drive } = useDrive()
   const recent = useMemo(() => {
-    if (!toDrive || !drive) return [];
-    return [...drive.shares].sort((a, b) => b.createdAt - a.createdAt).slice(0, 4);
-  }, [toDrive, drive]);
-  const names = useMemo(
-    () => new Map([...(drive?.items ?? []), ...(drive?.bundles ?? [])].map((i) => [i.id, i])),
-    [drive],
-  );
+    if (!toDrive || !drive) return []
+    return [...drive.shares].sort((a, b) => b.createdAt - a.createdAt).slice(0, 4)
+  }, [toDrive, drive])
+  const names = useMemo(() => new Map([...(drive?.items ?? []), ...(drive?.bundles ?? [])].map((i) => [i.id, i])), [drive])
 
   useEffect(() => {
-    let live = true;
-    (async () => {
-      const stored = await loadDrops();
-      if (!live) return;
-      setDrops(stored);
-      const current = await pruneDrops(stored);
-      if (!live || current.length === stored.length) return;
-      setDrops(current);
-      void saveDrops(current);
-    })();
+    let live = true
+    ;(async () => {
+      const stored = await loadDrops()
+      if (!live) return
+      setDrops(stored)
+      const current = await pruneDrops(stored)
+      if (!live || current.length === stored.length) return
+      setDrops(current)
+      void saveDrops(current)
+    })()
     return () => {
-      live = false;
-    };
-  }, []);
+      live = false
+    }
+  }, [])
 
   // Quick shares always expire; clamp the choice to the server maximum.
   useEffect(() => {
-    if (opts.expiresIn === 0 || opts.expiresIn > maxExpiry)
-      setOpts((o) => ({ ...o, expiresIn: 86400 }));
-  }, [maxExpiry, opts.expiresIn]);
+    if (opts.expiresIn === 0 || opts.expiresIn > maxExpiry) setOpts((o) => ({ ...o, expiresIn: 86400 }))
+  }, [maxExpiry, opts.expiresIn])
 
-  const total = files.reduce((n, f) => n + f.size, 0);
-  const ready = mode === "file" ? files.length > 0 : text.trim().length > 0;
-  const busy = phase.step === "working";
+  const total = files.reduce((n, f) => n + f.size, 0)
+  const ready = mode === "file" ? files.length > 0 : text.trim().length > 0
+  const busy = phase.step === "working"
 
   const add = (incoming: FileList | null | undefined) => {
-    if (!incoming?.length) return;
-    const next = maxFiles === 1 ? [incoming[0]] : [...files, ...incoming];
+    if (!incoming?.length) return
+    const next = maxFiles === 1 ? [incoming[0]] : [...files, ...incoming]
     if (next.length > maxFiles) {
-      toast.error(tn(maxFiles, "A share holds {n} file", "A share holds up to {n} files"));
-      return;
+      toast.error(tn(maxFiles, "A share holds {n} file", "A share holds up to {n} files"))
+      return
     }
     if (limit && next.reduce((n, f) => n + f.size, 0) > limit) {
       toast.error(t("That's more than {size}", { size: formatBytes(limit) }), {
@@ -127,38 +106,38 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
             : t("A drive takes files up to {size} each.", {
                 size: formatBytes(config.maxFileSize),
               }),
-      });
-      return;
+      })
+      return
     }
-    setFiles(next);
-    onFilesAdded?.();
-  };
+    setFiles(next)
+    onFilesAdded?.()
+  }
 
   const remember = (d: Drop) => {
-    const next = [d, ...drops];
-    setDrops(next);
-    void saveDrops(next);
-  };
+    const next = [d, ...drops]
+    setDrops(next)
+    void saveDrops(next)
+  }
 
   const submit = async () => {
-    if (!ready || busy) return;
-    const o = toShareOptions(opts);
+    if (!ready || busy) return
+    const o = toShareOptions(opts)
     if (opts.usePassword && !o.password) {
-      toast.error(t("Enter a password or turn the password option off"));
-      return;
+      toast.error(t("Enter a password or turn the password option off"))
+      return
     }
     const uploading = (p: number) =>
       setPhase({
         step: "working",
         label: p < 1 ? "Encrypting & uploading" : "Sealing link",
         progress: p,
-      });
+      })
     try {
-      setPhase({ step: "working", label: "Encrypting & uploading", progress: 0 });
-      let share: CreatedShare;
+      setPhase({ step: "working", label: "Encrypting & uploading", progress: 0 })
+      let share: CreatedShare
       if (mode === "file" && files.length > 1) {
-        const made = await shareFiles(files, o, o.expiresIn ?? 86400, uploading);
-        share = made.share;
+        const made = await shareFiles(files, o, o.expiresIn ?? 86400, uploading)
+        share = made.share
         remember({
           itemId: made.itemId,
           manageToken: made.manageToken,
@@ -167,10 +146,10 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
           kind: "bundle",
           files: files.length,
           expiresAt: made.expiresAt,
-        });
+        })
       } else {
-        const file = files[0];
-        const name = mode === "file" ? file.name : t("Note {date}", { date: noteStamp() });
+        const file = files[0]
+        const name = mode === "file" ? file.name : t("Note {date}", { date: noteStamp() })
         const stored = await storeItem({
           kind: mode,
           name,
@@ -179,17 +158,17 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
           masterKey: toDrive ? masterKey : undefined,
           expiresIn: toDrive ? undefined : (o.expiresIn ?? 86400),
           onProgress: uploading,
-        });
+        })
         setPhase({
           step: "working",
           label: o.password ? "Deriving password key" : "Sealing link",
           progress: 1,
-        });
+        })
         share = await createShare(stored.id, stored.fileKey, o, {
           manageToken: stored.manageToken,
           masterKey: toDrive ? masterKey : null,
-        });
-        stored.fileKey.fill(0);
+        })
+        stored.fileKey.fill(0)
         if (stored.manageToken && stored.expiresAt) {
           remember({
             itemId: stored.id,
@@ -199,50 +178,50 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
             kind: mode,
             files: 1,
             expiresAt: stored.expiresAt,
-          });
+          })
         }
       }
-      if (toDrive) qc.invalidateQueries({ queryKey: ["drive"] });
-      track("share-created");
-      setPhase({ step: "done", share });
+      if (toDrive) qc.invalidateQueries({ queryKey: ["drive"] })
+      track("share-created")
+      setPhase({ step: "done", share })
     } catch (e) {
-      setPhase({ step: "idle" });
-      toast.error((e as Error).message || t("Something went wrong"));
+      setPhase({ step: "idle" })
+      toast.error((e as Error).message || t("Something went wrong"))
     }
-  };
+  }
 
   const reset = () => {
-    setFiles([]);
-    setText("");
-    setOpts((o) => ({ ...o, password: "", usePassword: false }));
-    setPhase({ step: "idle" });
-  };
+    setFiles([])
+    setText("")
+    setOpts((o) => ({ ...o, password: "", usePassword: false }))
+    setPhase({ step: "idle" })
+  }
 
   const revoke = async (d: Drop) => {
     try {
-      await revokeDrop(d);
+      await revokeDrop(d)
     } catch (e) {
-      toast.error((e as Error).message || t("Something went wrong"));
-      return;
+      toast.error((e as Error).message || t("Something went wrong"))
+      return
     }
-    const next = drops.filter((x) => x.itemId !== d.itemId);
-    setDrops(next);
-    void saveDrops(next);
-    toast.success(t("Deleted from the server"));
-  };
+    const next = drops.filter((x) => x.itemId !== d.itemId)
+    setDrops(next)
+    void saveDrops(next)
+    toast.success(t("Deleted from the server"))
+  }
 
   const dropZone = {
     onDragOver: (e: React.DragEvent) => {
-      e.preventDefault();
-      setDragging(true);
+      e.preventDefault()
+      setDragging(true)
     },
     onDragLeave: () => setDragging(false),
     onDrop: (e: React.DragEvent) => {
-      e.preventDefault();
-      setDragging(false);
-      if (!busy) add(e.dataTransfer.files);
+      e.preventDefault()
+      setDragging(false)
+      if (!busy) add(e.dataTransfer.files)
     },
-  };
+  }
 
   return (
     <div className="grid gap-14">
@@ -266,18 +245,13 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
                     )
                   ) : (
                     <>
-                      {t("The key is in the part after")} <span className="font-mono">#</span>{" "}
-                      {t("— it never reaches our server.")}
+                      {t("The key is in the part after")} <span className="font-mono">#</span> {t("— it never reaches our server.")}
                     </>
                   )}
                 </p>
               </div>
             </div>
-            <ShareResult
-              share={phase.share}
-              hasPassword={opts.usePassword}
-              maxViews={opts.maxViews || null}
-            />
+            <ShareResult share={phase.share} hasPassword={opts.usePassword} maxViews={opts.maxViews || null} />
             <Button variant="secondary" onClick={reset} className="w-full">
               <PlusIcon /> {t("Share something else")}
             </Button>
@@ -296,16 +270,11 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
                 </TabsList>
               </Tabs>
               {couldSave ? (
-                <Link
-                  to="/drive"
-                  className="hidden eyebrow transition-colors hover:text-foreground sm:block"
-                >
+                <Link to="/drive" className="hidden eyebrow transition-colors hover:text-foreground sm:block">
                   {t("Unlock to save to your drive")}
                 </Link>
               ) : (
-                <span className="hidden eyebrow sm:block">
-                  {toDrive ? t("Saved to your drive") : t("No account needed")}
-                </span>
+                <span className="hidden eyebrow sm:block">{toDrive ? t("Saved to your drive") : t("No account needed")}</span>
               )}
             </div>
 
@@ -315,14 +284,11 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
                   {...dropZone}
                   className={cn(
                     "mx-2 mt-1 grid gap-1 rounded-2xl border border-transparent bg-muted p-1.5 transition-colors",
-                    dragging && "border-primary bg-secondary/60",
+                    dragging && "border-primary bg-secondary/60"
                   )}
                 >
                   {files.map((f, i) => (
-                    <div
-                      key={`${f.name}-${i}`}
-                      className="flex items-center gap-3 rounded-xl p-1.5"
-                    >
+                    <div key={`${f.name}-${i}`} className="flex items-center gap-3 rounded-xl p-1.5">
                       <FileGlyph kind="file" type={f.type} name={f.name} />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-medium">{f.name}</p>
@@ -373,9 +339,7 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
                   className={cn(
                     // The same height as the text box, so switching between File and Text moves nothing.
                     "group mx-2 mt-1 grid h-48 cursor-pointer place-content-center place-items-center gap-3 rounded-2xl border-2 border-dashed px-4 text-center transition-colors",
-                    dragging
-                      ? "border-primary bg-secondary/60"
-                      : "border-border hover:border-primary/40 hover:bg-muted/50",
+                    dragging ? "border-primary bg-secondary/60" : "border-border hover:border-primary/40 hover:bg-muted/50"
                   )}
                 >
                   <span className="grid size-12 place-items-center rounded-2xl bg-secondary text-secondary-foreground transition-transform group-hover:-translate-y-0.5">
@@ -383,9 +347,7 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
                   </span>
                   <span>
                     <span className="block font-medium">
-                      {maxFiles > 1
-                        ? t("Drop files or tap to browse")
-                        : t("Drop a file or tap to browse")}
+                      {maxFiles > 1 ? t("Drop files or tap to browse") : t("Drop a file or tap to browse")}
                     </span>
                     <span className="mt-1 block text-sm text-muted-foreground">
                       {maxFiles > 1
@@ -425,8 +387,8 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
               hidden
               multiple={maxFiles > 1}
               onChange={(e) => {
-                add(e.target.files);
-                e.target.value = "";
+                add(e.target.files)
+                e.target.value = ""
               }}
             />
 
@@ -441,10 +403,7 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
                     <span className="flex items-center gap-2">
                       <LockIcon className="size-3.5 animate-pulse" /> {t(phase.label)}
                     </span>
-                    <ProgressPercent
-                      value={phase.progress}
-                      className="font-mono text-xs text-muted-foreground"
-                    />
+                    <ProgressPercent value={phase.progress} className="font-mono text-xs text-muted-foreground" />
                   </div>
                   <Progress value={phase.progress * 100} className="h-1" />
                 </div>
@@ -457,11 +416,7 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
                   className="w-full disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100"
                 >
                   <SparklesIcon />{" "}
-                  {ready
-                    ? t("Encrypt & create link")
-                    : mode === "file"
-                      ? t("Choose a file first")
-                      : t("Write something first")}
+                  {ready ? t("Encrypt & create link") : mode === "file" ? t("Choose a file first") : t("Write something first")}
                 </Button>
               )}
             </div>
@@ -489,26 +444,16 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
               <li key={d.itemId} className="flex items-center gap-3 text-sm">
                 <FileGlyph kind={d.kind} name={d.name} className="size-8 rounded-lg" />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate">
-                    {d.kind === "bundle" ? tn(d.files, "{n} file", "{n} files") : d.name}
-                  </p>
+                  <p className="truncate">{d.kind === "bundle" ? tn(d.files, "{n} file", "{n} files") : d.name}</p>
                   <p className="flex items-center gap-4 text-xs text-muted-foreground">
                     <span className="font-mono">{d.shareId}</span>
-                    <span
-                      className="inline-flex items-center gap-1.5"
-                      title={t("expires {when}", { when: relativeTime(d.expiresAt) })}
-                    >
+                    <span className="inline-flex items-center gap-1.5" title={t("expires {when}", { when: relativeTime(d.expiresAt) })}>
                       <TimerIcon className="size-3.5" />
                       {relativeTime(d.expiresAt)}
                     </span>
                   </p>
                 </div>
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  onClick={() => revoke(d)}
-                  aria-label={t("Delete now")}
-                >
+                <Button variant="ghost" size="icon-sm" onClick={() => revoke(d)} aria-label={t("Delete now")}>
                   <Trash2Icon />
                 </Button>
               </li>
@@ -517,5 +462,5 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
         </div>
       )}
     </div>
-  );
+  )
 }

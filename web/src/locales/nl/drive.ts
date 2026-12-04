@@ -1,12 +1,11 @@
-import type { Messages } from "../types";
+import type { Messages } from "../types"
 
 /** The drive, its dialogs and the settings page. */
 const messages: Messages = {
   "Larger than {size}": "Groter dan {size}",
   "Moved “{name}”": "“{name}” verplaatst",
   "Deleted “{name}”": "“{name}” verwijderd",
-  "This item can't be decrypted with your key":
-    "Dit item kan niet met jouw sleutel worden ontsleuteld",
+  "This item can't be decrypted with your key": "Dit item kan niet met jouw sleutel worden ontsleuteld",
   "Search your drive": "Zoek in je drive",
   "Clear search": "Zoekopdracht wissen",
   Name: "Naam",
@@ -33,8 +32,7 @@ const messages: Messages = {
   Video: "Video",
   Audio: "Audio",
   "No matches": "Geen resultaten",
-  "Names are decrypted locally, so search stays private too.":
-    "Namen worden lokaal ontsleuteld, dus zoeken blijft ook privé.",
+  "Names are decrypted locally, so search stays private too.": "Namen worden lokaal ontsleuteld, dus zoeken blijft ook privé.",
   "Nothing here yet": "Hier is nog niets",
   "Drag files anywhere on this page, or start with a note. Everything is encrypted before it leaves your device.":
     "Sleep bestanden naar een willekeurige plek op deze pagina of begin met een notitie. Alles wordt versleuteld voordat het je apparaat verlaat.",
@@ -67,8 +65,7 @@ const messages: Messages = {
     "Deelt de map met de submappen. De link volgt de map: wat je toevoegt of weghaalt verschijnt zodra je drive in een browser open is geweest.",
   "Create link": "Link maken",
   "New link": "Nieuwe link",
-  "Link revoked — it can no longer be opened":
-    "Link ingetrokken — hij kan niet meer worden geopend",
+  "Link revoked — it can no longer be opened": "Link ingetrokken — hij kan niet meer worden geopend",
   "no expiry": "verloopt niet",
   "one view": "één weergave",
   "{n} / {max} views": "{n} / {max} weergaven",
@@ -81,8 +78,7 @@ const messages: Messages = {
   "Member since {date}": "Lid sinds {date}",
   Profile: "Profiel",
   Appearance: "Uiterlijk",
-  "Light by default. Dark and system are one click away.":
-    "Standaard licht. Donker en systeem zijn één klik verder.",
+  "Light by default. Dark and system are one click away.": "Standaard licht. Donker en systeem zijn één klik verder.",
   "Detected from your browser; your choice is remembered on this device.":
     "Afgeleid van je browser; je keuze wordt op dit apparaat onthouden.",
   "Your files aren't re-encrypted — only the key that unlocks them is re-sealed.":
@@ -101,18 +97,15 @@ const messages: Messages = {
   "Names & folders": "Namen & mappen",
   "Encrypted with your master key": "Versleuteld met je hoofdsleutel",
   "Danger zone": "Gevarenzone",
-  "Password changed — other devices were signed out":
-    "Wachtwoord gewijzigd — andere apparaten zijn uitgelogd",
+  "Password changed — other devices were signed out": "Wachtwoord gewijzigd — andere apparaten zijn uitgelogd",
   "Current password": "Huidig wachtwoord",
   "Confirm new password": "Bevestig nieuw wachtwoord",
   "Update password": "Wachtwoord bijwerken",
   "Your account and all data have been destroyed": "Je account en alle gegevens zijn vernietigd",
   "Delete account": "Account verwijderen",
-  "Permanently destroys every file, note, folder and link.":
-    "Vernietigt definitief elk bestand, elke notitie, map en link.",
+  "Permanently destroys every file, note, folder and link.": "Vernietigt definitief elk bestand, elke notitie, map en link.",
   "Delete your account?": "Je account verwijderen?",
-  "This can't be undone. Enter your password to confirm.":
-    "Dit kan niet ongedaan worden gemaakt. Voer je wachtwoord in om te bevestigen.",
+  "This can't be undone. Enter your password to confirm.": "Dit kan niet ongedaan worden gemaakt. Voer je wachtwoord in om te bevestigen.",
   "Permanently delete everything": "Alles definitief verwijderen",
   Billing: "Betaling",
   "Signed-in browsers": "Ingelogde browsers",
@@ -130,8 +123,7 @@ const messages: Messages = {
   Email: "E-mail",
   "We only ever say how many files arrived. Their names are encrypted, so we can't say which.":
     "We zeggen alleen hoeveel bestanden er binnenkwamen. Hun namen zijn versleuteld, dus welke kunnen we niet zeggen.",
-  "Email me when someone sends files through my links":
-    "Mail me als iemand bestanden via mijn links stuurt",
-};
+  "Email me when someone sends files through my links": "Mail me als iemand bestanden via mijn links stuurt",
+}
 
-export default messages;
+export default messages

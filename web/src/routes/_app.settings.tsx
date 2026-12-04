@@ -1,7 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import { createFileRoute, useNavigate } from "@tanstack/react-router"
+import { useQuery, useQueryClient } from "@tanstack/react-query"
+import { toast } from "sonner"
 import {
   AlertTriangleIcon,
   CreditCardIcon,
@@ -22,44 +22,34 @@ import {
   SunIcon,
   UserRoundIcon,
   MailIcon,
-} from "lucide-react";
-import { OfferCard, PlanFinePrint, PlanGrid, usePlans } from "@/components/plans";
-import { api, type Interval, type Plan } from "@/lib/api";
-import {
-  changePlan,
-  formatAmount,
-  openPortal,
-  previewPlan,
-  priceFor,
-  resumePlan,
-  startCheckout,
-  type ChangePreview,
-} from "@/lib/billing";
-import { PasswordStrength, strength } from "@/components/auth-layout";
-import { ResponsiveDialog } from "@/components/responsive-dialog";
-import { SlidingTabs } from "@/components/sliding-tabs";
-import { HelpTip } from "@/components/help-tip";
-import { Button } from "@/components/ui/button";
-import { Switch } from "@/components/ui/switch";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Skeleton } from "@/components/ui/skeleton";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { useDrive } from "@/lib/drive";
-import { SegmentedUsage, percentOf } from "@/components/usage-bar";
-import { formatBytes, relativeTime, shortDate } from "@/lib/format";
-import { useSession } from "@/lib/session";
-import { useInstall } from "@/lib/install";
-import { useTheme, type Theme } from "@/lib/theme";
-import { cn } from "@/lib/utils";
-import { LANGS, useI18n } from "@/lib/i18n";
-import type { Lang } from "@/lib/i18n";
+} from "lucide-react"
+import { OfferCard, PlanFinePrint, PlanGrid, usePlans } from "@/components/plans"
+import { api, type Interval, type Plan } from "@/lib/api"
+import { changePlan, formatAmount, openPortal, previewPlan, priceFor, resumePlan, startCheckout, type ChangePreview } from "@/lib/billing"
+import { PasswordStrength, strength } from "@/components/auth-layout"
+import { ResponsiveDialog } from "@/components/responsive-dialog"
+import { SlidingTabs } from "@/components/sliding-tabs"
+import { HelpTip } from "@/components/help-tip"
+import { Button } from "@/components/ui/button"
+import { Switch } from "@/components/ui/switch"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Skeleton } from "@/components/ui/skeleton"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { useDrive } from "@/lib/drive"
+import { SegmentedUsage, percentOf } from "@/components/usage-bar"
+import { formatBytes, relativeTime, shortDate } from "@/lib/format"
+import { useSession } from "@/lib/session"
+import { useInstall } from "@/lib/install"
+import { useTheme, type Theme } from "@/lib/theme"
+import { cn } from "@/lib/utils"
+import { LANGS, useI18n } from "@/lib/i18n"
+import type { Lang } from "@/lib/i18n"
 
 export const Route = createFileRoute("/_app/settings")({
-  validateSearch: (s: Record<string, unknown>): { tab?: string } =>
-    typeof s.tab === "string" ? { tab: s.tab } : {},
+  validateSearch: (s: Record<string, unknown>): { tab?: string } => (typeof s.tab === "string" ? { tab: s.tab } : {}),
   component: SettingsPage,
-});
+})
 
 function Section({
   id,
@@ -71,26 +61,26 @@ function Section({
   wide,
   children,
 }: {
-  id?: string;
-  title: string;
-  description?: string;
-  icon: React.ComponentType<{ className?: string }>;
+  id?: string
+  title: string
+  description?: string
+  icon: React.ComponentType<{ className?: string }>
   /** A strip under the content for the section's actions. */
-  footer?: React.ReactNode;
+  footer?: React.ReactNode
   /** No card: the heading on the left, the content on the right, a rule between sections. */
-  flat?: boolean;
+  flat?: boolean
   /** With `flat`: the heading above the content, which gets the full width. */
-  wide?: boolean;
-  children: React.ReactNode;
+  wide?: boolean
+  children: React.ReactNode
 }) {
-  const { t } = useI18n();
+  const { t } = useI18n()
   if (flat)
     return (
       <section
         id={id}
         className={cn(
           "grid scroll-mt-20 border-t py-8 first:border-t-0 first:pt-4",
-          wide ? "gap-6" : "gap-4 md:grid-cols-[14rem_1fr] md:gap-10",
+          wide ? "gap-6" : "gap-4 md:grid-cols-[14rem_1fr] md:gap-10"
         )}
       >
         <div>
@@ -101,7 +91,7 @@ function Section({
         </div>
         <div className="min-w-0">{children}</div>
       </section>
-    );
+    )
   return (
     <section id={id} className="mb-4 scroll-mt-20 overflow-hidden rounded-3xl bg-muted">
       <div className="flex items-center gap-3.5 p-5 pb-5 sm:p-6 sm:pb-5">
@@ -117,23 +107,21 @@ function Section({
       </div>
       <div className="min-w-0 px-5 pb-5 sm:px-6 sm:pb-6">{children}</div>
       {footer && (
-        <div className="flex flex-wrap items-center justify-end gap-2 border-t border-background px-5 py-3.5 sm:px-6">
-          {footer}
-        </div>
+        <div className="flex flex-wrap items-center justify-end gap-2 border-t border-background px-5 py-3.5 sm:px-6">{footer}</div>
       )}
     </section>
-  );
+  )
 }
 
 /** The drive's size as a lit meter: a light card in the light theme, a dark one in the dark theme. */
 function StorageCard({ usage }: { usage: { used: number; quota: number } }) {
-  const { t } = useI18n();
-  const { me } = useSession();
-  const navigate = useNavigate();
-  const plans = usePlans();
-  if (usage.quota <= 0) return null;
-  const pct = percentOf(usage.used, usage.quota);
-  const plan = me?.billing?.free ? t("Free") : plans?.find((p) => p.id === me?.billing?.plan)?.name;
+  const { t } = useI18n()
+  const { me } = useSession()
+  const navigate = useNavigate()
+  const plans = usePlans()
+  if (usage.quota <= 0) return null
+  const pct = percentOf(usage.used, usage.quota)
+  const plan = me?.billing?.free ? t("Free") : plans?.find((p) => p.id === me?.billing?.plan)?.name
   return (
     <section className="relative mb-6 overflow-hidden rounded-[1.75rem] border bg-card shadow-soft">
       <div
@@ -160,14 +148,7 @@ function StorageCard({ usage }: { usage: { used: number; quota: number } }) {
             </span>
           )}
         </div>
-        <SegmentedUsage
-          glow
-          charge
-          used={usage.used}
-          quota={usage.quota}
-          segments={52}
-          className="mt-6 h-7"
-        />
+        <SegmentedUsage glow charge used={usage.used} quota={usage.quota} segments={52} className="mt-6 h-7" />
         <div className="mt-3.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm text-muted-foreground">
           <p className="flex items-center gap-2">
             <span className="tabular-nums">
@@ -176,132 +157,120 @@ function StorageCard({ usage }: { usage: { used: number; quota: number } }) {
                 total: formatBytes(usage.quota),
               })}
             </span>
-            <span className="rounded-full border bg-muted/60 px-2 py-0.5 text-xs font-medium text-foreground tabular-nums">
-              {pct}%
-            </span>
+            <span className="rounded-full border bg-muted/60 px-2 py-0.5 text-xs font-medium text-foreground tabular-nums">{pct}%</span>
           </p>
-          <p className="tabular-nums">
-            {t("{size} free", { size: formatBytes(Math.max(0, usage.quota - usage.used)) })}
-          </p>
+          <p className="tabular-nums">{t("{size} free", { size: formatBytes(Math.max(0, usage.quota - usage.used)) })}</p>
         </div>
       </div>
       {me?.billing && (
         <div className="relative flex justify-end gap-2 border-t bg-muted/40 px-5 py-3.5 sm:px-6">
-          <Button
-            className="rounded-full"
-            onClick={() => navigate({ to: "/settings", search: { tab: "billing" } })}
-          >
+          <Button className="rounded-full" onClick={() => navigate({ to: "/settings", search: { tab: "billing" } })}>
             {me.billing.free ? t("Choose plan") : t("Billing")}
           </Button>
         </div>
       )}
     </section>
-  );
+  )
 }
 
-const TABS = ["account", "security", "billing", "appearance"] as const;
-type Tab = (typeof TABS)[number];
+const TABS = ["account", "security", "billing", "appearance"] as const
+type Tab = (typeof TABS)[number]
 const TAB_LABELS: Record<Tab, string> = {
   account: "Account",
   security: "Security",
   billing: "Billing",
   appearance: "Appearance",
-};
+}
 
 function SettingsPage() {
-  const { me, lock, logout } = useSession();
-  const { theme, setTheme } = useTheme();
-  const { t, lang, setLang } = useI18n();
-  const install = useInstall();
-  const { data } = useDrive();
-  const navigate = useNavigate();
-  const search = Route.useSearch();
-  const usage = data?.usage ?? (me ? { used: me.used, quota: me.quota } : { used: 0, quota: 1 });
+  const { me, lock, logout } = useSession()
+  const { theme, setTheme } = useTheme()
+  const { t, lang, setLang } = useI18n()
+  const install = useInstall()
+  const { data } = useDrive()
+  const navigate = useNavigate()
+  const search = Route.useSearch()
+  const usage = data?.usage ?? (me ? { used: me.used, quota: me.quota } : { used: 0, quota: 1 })
   // Drives are free on a server without billing, and there is nothing to show.
-  const tabs = TABS.filter((tab) => tab !== "billing" || !!me?.billing);
-  const tab = tabs.includes(search.tab as Tab) ? (search.tab as Tab) : "account";
-  const go = (v: Tab) => navigate({ to: "/settings", search: { tab: v }, replace: true });
+  const tabs = TABS.filter((tab) => tab !== "billing" || !!me?.billing)
+  const tab = tabs.includes(search.tab as Tab) ? (search.tab as Tab) : "account"
+  const go = (v: Tab) => navigate({ to: "/settings", search: { tab: v }, replace: true })
 
   // Phones: the tabs sit side by side and follow the finger. The panel on screen is kept here so a
   // finished swipe can show the next tab in the same frame the strip snaps back, before the URL catches up.
-  const [shown, setShown] = useState(tab);
-  const [seen, setSeen] = useState(tab);
-  const [swiped, setSwiped] = useState(false);
+  const [shown, setShown] = useState(tab)
+  const [seen, setSeen] = useState(tab)
+  const [swiped, setSwiped] = useState(false)
   if (seen !== tab) {
-    setSeen(tab);
+    setSeen(tab)
     if (shown !== tab) {
-      setShown(tab);
-      setSwiped(false);
+      setShown(tab)
+      setSwiped(false)
     }
   }
-  const index = Math.max(0, tabs.indexOf(shown));
-  const viewport = useRef<HTMLDivElement>(null);
-  const drag = useRef<{ x: number; y: number; t: number; axis: "x" | "y" | null } | null>(null);
-  const pending = useRef<Tab | null>(null);
-  const [dx, setDx] = useState(0);
-  const [settling, setSettling] = useState(false);
+  const index = Math.max(0, tabs.indexOf(shown))
+  const viewport = useRef<HTMLDivElement>(null)
+  const drag = useRef<{ x: number; y: number; t: number; axis: "x" | "y" | null } | null>(null)
+  const pending = useRef<Tab | null>(null)
+  const [dx, setDx] = useState(0)
+  const [settling, setSettling] = useState(false)
   const onTouchStart = (e: React.TouchEvent) => {
-    const el = e.target as HTMLElement;
-    if (
-      settling ||
-      e.touches.length !== 1 ||
-      el.closest("input, textarea, [role=slider], [data-no-swipe]")
-    )
-      return;
-    drag.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: e.timeStamp, axis: null };
-  };
+    const el = e.target as HTMLElement
+    if (settling || e.touches.length !== 1 || el.closest("input, textarea, [role=slider], [data-no-swipe]")) return
+    drag.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: e.timeStamp, axis: null }
+  }
   const onTouchMove = (e: React.TouchEvent) => {
-    const d = drag.current;
-    if (!d) return;
-    const mx = e.touches[0].clientX - d.x;
-    const my = e.touches[0].clientY - d.y;
+    const d = drag.current
+    if (!d) return
+    const mx = e.touches[0].clientX - d.x
+    const my = e.touches[0].clientY - d.y
     if (!d.axis) {
-      if (Math.abs(mx) < 8 && Math.abs(my) < 8) return;
-      d.axis = Math.abs(mx) > Math.abs(my) ? "x" : "y";
+      if (Math.abs(mx) < 8 && Math.abs(my) < 8) return
+      d.axis = Math.abs(mx) > Math.abs(my) ? "x" : "y"
     }
-    if (d.axis !== "x") return;
+    if (d.axis !== "x") return
     // Past the first or last tab it gives a little, then pulls back.
-    const beyond = !tabs[index + (mx < 0 ? 1 : -1)];
-    setDx(beyond ? mx / 4 : mx);
-  };
+    const beyond = !tabs[index + (mx < 0 ? 1 : -1)]
+    setDx(beyond ? mx / 4 : mx)
+  }
   const onTouchEnd = (e: React.TouchEvent) => {
-    const d = drag.current;
-    drag.current = null;
-    if (!d || d.axis !== "x") return;
-    const mx = e.changedTouches[0].clientX - d.x;
+    const d = drag.current
+    drag.current = null
+    if (!d || d.axis !== "x") return
+    const mx = e.changedTouches[0].clientX - d.x
     // The strip, not the page: a swipe ends exactly one panel over, with nothing to jump back.
-    const width = viewport.current?.clientWidth ?? window.innerWidth;
-    const fast = Math.abs(mx) > 40 && e.timeStamp - d.t < 250;
-    const next = tabs[index + (mx < 0 ? 1 : -1)];
+    const width = viewport.current?.clientWidth ?? window.innerWidth
+    const fast = Math.abs(mx) > 40 && e.timeStamp - d.t < 250
+    const next = tabs[index + (mx < 0 ? 1 : -1)]
     if (next && (Math.abs(mx) > width / 4 || fast)) {
-      pending.current = next;
-      setSettling(true);
-      setDx(mx < 0 ? -width : width);
+      pending.current = next
+      setSettling(true)
+      setDx(mx < 0 ? -width : width)
     } else if (dx !== 0) {
       // Back into place. (Already there, no transition would run to end the settling.)
-      pending.current = null;
-      setSettling(true);
-      setDx(0);
+      pending.current = null
+      setSettling(true)
+      setDx(0)
     }
-  };
+  }
   const onSettled = (e: React.TransitionEvent) => {
-    if (e.target !== e.currentTarget) return;
-    const next = pending.current;
-    pending.current = null;
-    setSettling(false);
-    setDx(0);
+    if (e.target !== e.currentTarget) return
+    const next = pending.current
+    pending.current = null
+    setSettling(false)
+    setDx(0)
     if (next) {
-      setShown(next);
-      setSwiped(true);
-      go(next);
+      setShown(next)
+      setSwiped(true)
+      go(next)
     }
-  };
+  }
 
   // The tabs beside the current one wait at their top, so whichever slides in starts there,
   // not wherever it was left.
   useLayoutEffect(() => {
-    viewport.current?.querySelectorAll<HTMLElement>("[inert]").forEach((el) => (el.scrollTop = 0));
-  }, [shown]);
+    viewport.current?.querySelectorAll<HTMLElement>("[inert]").forEach((el) => (el.scrollTop = 0))
+  }, [shown])
 
   const panel = (which: Tab) => (
     <>
@@ -316,9 +285,7 @@ function SettingsPage() {
               </span>
               <div className="min-w-0">
                 <p className="truncate font-medium">{me?.email}</p>
-                <p className="text-sm text-muted-foreground">
-                  {t("Member since {date}", { date: me ? shortDate(me.createdAt) : "—" })}
-                </p>
+                <p className="text-sm text-muted-foreground">{t("Member since {date}", { date: me ? shortDate(me.createdAt) : "—" })}</p>
               </div>
             </div>
           </Section>
@@ -355,11 +322,7 @@ function SettingsPage() {
                 <LogOutIcon /> {t("Sign out")}
               </Button>
               {install.canShowHint && (
-                <Button
-                  variant="outline"
-                  onClick={install.openInstall}
-                  className={cn(!install.available && "md:hidden")}
-                >
+                <Button variant="outline" onClick={install.openInstall} className={cn(!install.available && "md:hidden")}>
                   <SmartphoneIcon className="md:hidden" />
                   <MonitorDownIcon className="max-md:hidden" /> {t("Install the app")}
                 </Button>
@@ -450,7 +413,7 @@ function SettingsPage() {
         </>
       )}
     </>
-  );
+  )
 
   return (
     <div
@@ -461,11 +424,11 @@ function SettingsPage() {
       onTouchEnd={onTouchEnd}
       onTouchCancel={() => {
         if (drag.current?.axis === "x" && dx !== 0) {
-          pending.current = null;
-          setSettling(true);
-          setDx(0);
+          pending.current = null
+          setSettling(true)
+          setDx(0)
         }
-        drag.current = null;
+        drag.current = null
       }}
     >
       <p className="shrink-0 eyebrow">{t("Account")}</p>
@@ -481,10 +444,7 @@ function SettingsPage() {
         />
       </div>
 
-      <div
-        ref={viewport}
-        className="-mx-4 mt-2 [touch-action:pan-y] overflow-clip max-md:min-h-0 max-md:flex-1"
-      >
+      <div ref={viewport} className="-mx-4 mt-2 [touch-action:pan-y] overflow-clip max-md:min-h-0 max-md:flex-1">
         <div
           className="relative max-md:h-full"
           style={{
@@ -494,9 +454,9 @@ function SettingsPage() {
           onTransitionEnd={onSettled}
         >
           {[index - 1, index, index + 1].map((j) => {
-            const v = tabs[j];
-            if (!v) return null;
-            const here = j === index;
+            const v = tabs[j]
+            if (!v) return null
+            const here = j === index
             return (
               <div
                 key={v}
@@ -506,43 +466,43 @@ function SettingsPage() {
                 className={cn(
                   "no-scrollbar px-4 pt-2 pb-2 max-md:h-full max-md:overflow-y-auto max-md:overscroll-contain max-md:pb-6",
                   !here && "absolute inset-x-0 top-0",
-                  here && !swiped && "animate-tab-in",
+                  here && !swiped && "animate-tab-in"
                 )}
                 style={here ? undefined : { transform: `translateX(${(j - index) * 100}%)` }}
               >
                 {panel(v)}
               </div>
-            );
+            )
           })}
         </div>
       </div>
     </div>
-  );
+  )
 }
 
 /** The email that says files came in through one of the account's links. */
 function ArrivalEmails() {
-  const { t } = useI18n();
-  const { me, updateMe } = useSession();
-  const [busy, setBusy] = useState(false);
-  if (!me) return null;
+  const { t } = useI18n()
+  const { me, updateMe } = useSession()
+  const [busy, setBusy] = useState(false)
+  if (!me) return null
   const set = async (on: boolean) => {
-    setBusy(true);
+    setBusy(true)
     try {
-      await api("/api/auth/notifications", { body: { uploads: on } });
-      updateMe({ ...me, notifyUploads: on });
+      await api("/api/auth/notifications", { body: { uploads: on } })
+      updateMe({ ...me, notifyUploads: on })
     } catch (e) {
-      toast.error((e as Error).message);
+      toast.error((e as Error).message)
     } finally {
-      setBusy(false);
+      setBusy(false)
     }
-  };
+  }
   return (
     <label className="flex cursor-pointer items-center justify-between gap-4">
       <span className="text-sm">{t("Email me when someone sends files through my links")}</span>
       <Switch checked={me.notifyUploads} disabled={busy} onCheckedChange={(on) => void set(on)} />
     </label>
-  );
+  )
 }
 
 /** Turns a browser's user-agent string into something a person recognises. */
@@ -557,7 +517,7 @@ function describeAgent(ua: string): string {
           ? "Chrome"
           : /Safari\//.test(ua)
             ? "Safari"
-            : "";
+            : ""
   const os = /iPhone|iPad|iPod/.test(ua)
     ? "iOS"
     : /Android/.test(ua)
@@ -568,43 +528,43 @@ function describeAgent(ua: string): string {
           ? "macOS"
           : /Linux|X11/.test(ua)
             ? "Linux"
-            : "";
-  return [browser, os].filter(Boolean).join(" · ");
+            : ""
+  return [browser, os].filter(Boolean).join(" · ")
 }
 
 type SessionRow = {
-  id: string;
-  userAgent: string;
-  createdAt: number;
-  lastSeen: number;
-  current: boolean;
-};
+  id: string
+  userAgent: string
+  createdAt: number
+  lastSeen: number
+  current: boolean
+}
 
 function Sessions() {
-  const { t } = useI18n();
-  const qc = useQueryClient();
-  const [busy, setBusy] = useState<string | null>(null);
-  const [confirming, setConfirming] = useState(false);
+  const { t } = useI18n()
+  const qc = useQueryClient()
+  const [busy, setBusy] = useState<string | null>(null)
+  const [confirming, setConfirming] = useState(false)
   const { data: sessions, isLoading } = useQuery({
     queryKey: ["sessions"],
     queryFn: () => api<SessionRow[]>("/api/auth/sessions"),
-  });
+  })
 
   const run = async (key: string, fn: () => Promise<unknown>, done: string) => {
-    setBusy(key);
+    setBusy(key)
     try {
-      await fn();
-      toast.success(done);
-      await qc.invalidateQueries({ queryKey: ["sessions"] });
+      await fn()
+      toast.success(done)
+      await qc.invalidateQueries({ queryKey: ["sessions"] })
     } catch (e) {
-      toast.error((e as Error).message);
+      toast.error((e as Error).message)
     } finally {
-      setBusy(null);
+      setBusy(null)
     }
-  };
+  }
 
-  if (isLoading || !sessions) return <Skeleton className="h-20 rounded-2xl" />;
-  const others = sessions.filter((s) => !s.current);
+  if (isLoading || !sessions) return <Skeleton className="h-20 rounded-2xl" />
+  const others = sessions.filter((s) => !s.current)
 
   return (
     <div className="grid gap-3">
@@ -616,9 +576,7 @@ function Sessions() {
             </span>
             <div className="min-w-0 flex-1">
               <p className="flex items-center gap-2 truncate text-sm font-medium">
-                <span className="truncate">
-                  {describeAgent(s.userAgent) || t("Unknown browser")}
-                </span>
+                <span className="truncate">{describeAgent(s.userAgent) || t("Unknown browser")}</span>
                 {s.current && (
                   <span className="shrink-0 rounded-full bg-secondary px-2 py-0.5 text-[0.6875rem] font-medium text-secondary-foreground">
                     {t("This browser")}
@@ -626,8 +584,7 @@ function Sessions() {
                 )}
               </p>
               <p className="truncate text-xs text-muted-foreground">
-                {t("Signed in {when}", { when: relativeTime(s.createdAt) })} ·{" "}
-                {t("last active {when}", { when: relativeTime(s.lastSeen) })}
+                {t("Signed in {when}", { when: relativeTime(s.createdAt) })} · {t("last active {when}", { when: relativeTime(s.lastSeen) })}
               </p>
             </div>
             {!s.current && (
@@ -636,24 +593,17 @@ function Sessions() {
                 size="sm"
                 disabled={busy !== null}
                 onClick={() =>
-                  run(
-                    s.id,
-                    () => api(`/api/auth/sessions/${s.id}`, { method: "DELETE" }),
-                    t("That browser has been signed out"),
-                  )
+                  run(s.id, () => api(`/api/auth/sessions/${s.id}`, { method: "DELETE" }), t("That browser has been signed out"))
                 }
               >
-                {busy === s.id ? <Loader2Icon className="animate-spin" /> : <LogOutIcon />}{" "}
-                {t("Sign out")}
+                {busy === s.id ? <Loader2Icon className="animate-spin" /> : <LogOutIcon />} {t("Sign out")}
               </Button>
             )}
           </li>
         ))}
       </ul>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-        <p className="text-xs text-muted-foreground">
-          {t("We keep the browser's name and when it was used, not its IP address.")}
-        </p>
+        <p className="text-xs text-muted-foreground">{t("We keep the browser's name and when it was used, not its IP address.")}</p>
         {others.length > 0 && (
           <Button
             variant="outline"
@@ -662,8 +612,7 @@ function Sessions() {
             disabled={busy !== null}
             onClick={() => setConfirming(true)}
           >
-            {busy === "others" ? <Loader2Icon className="animate-spin" /> : <LogOutIcon />}{" "}
-            {t("Sign out everywhere else")}
+            {busy === "others" ? <Loader2Icon className="animate-spin" /> : <LogOutIcon />} {t("Sign out everywhere else")}
           </Button>
         )}
       </div>
@@ -671,121 +620,109 @@ function Sessions() {
         open={confirming}
         onOpenChange={setConfirming}
         title={t("Sign out everywhere else?")}
-        description={t(
-          "Every other browser signed in to this account is signed out. Enter your password to confirm.",
-        )}
+        description={t("Every other browser signed in to this account is signed out. Enter your password to confirm.")}
         confirmLabel={t("Sign out everywhere else")}
-        onConfirm={() =>
-          run(
-            "others",
-            () => api("/api/auth/sessions/end-others", { method: "POST" }),
-            t("Signed out everywhere else"),
-          )
-        }
+        onConfirm={() => run("others", () => api("/api/auth/sessions/end-others", { method: "POST" }), t("Signed out everywhere else"))}
       />
     </div>
-  );
+  )
 }
 
 function PlanSettings() {
-  const { me, updateMe, holdKey, refresh } = useSession();
-  const { t } = useI18n();
-  const qc = useQueryClient();
-  const { data } = useDrive();
-  const plans = usePlans();
-  const [busy, setBusy] = useState<string | null>(null);
+  const { me, updateMe, holdKey, refresh } = useSession()
+  const { t } = useI18n()
+  const qc = useQueryClient()
+  const { data } = useDrive()
+  const plans = usePlans()
+  const [busy, setBusy] = useState<string | null>(null)
   // The billing portal opens in another tab; coming back here, pick up what was changed there.
-  const [inPortal, setInPortal] = useState(false);
+  const [inPortal, setInPortal] = useState(false)
   useEffect(() => {
-    if (!inPortal) return;
+    if (!inPortal) return
     const back = () => {
-      if (document.visibilityState !== "visible") return;
-      setInPortal(false);
-      void refresh();
-    };
-    document.addEventListener("visibilitychange", back);
-    return () => document.removeEventListener("visibilitychange", back);
-  }, [inPortal, refresh]);
+      if (document.visibilityState !== "visible") return
+      setInPortal(false)
+      void refresh()
+    }
+    document.addEventListener("visibilitychange", back)
+    return () => document.removeEventListener("visibilitychange", back)
+  }, [inPortal, refresh])
   // Back from the checkout or the billing portal: see PlanCheckout.
   useEffect(() => {
-    const restored = (e: PageTransitionEvent) => e.persisted && setBusy(null);
-    window.addEventListener("pageshow", restored);
-    return () => window.removeEventListener("pageshow", restored);
-  }, []);
-  const [target, setTarget] = useState<{ plan: Plan; interval: Interval } | null>(null);
+    const restored = (e: PageTransitionEvent) => e.persisted && setBusy(null)
+    window.addEventListener("pageshow", restored)
+    return () => window.removeEventListener("pageshow", restored)
+  }, [])
+  const [target, setTarget] = useState<{ plan: Plan; interval: Interval } | null>(null)
   // What the switch would charge now, asked of Paddle when the dialog opens.
-  const [preview, setPreview] = useState<ChangePreview | "failed" | null>(null);
+  const [preview, setPreview] = useState<ChangePreview | "failed" | null>(null)
   useEffect(() => {
-    setPreview(null);
-    if (!target) return;
-    let live = true;
+    setPreview(null)
+    if (!target) return
+    let live = true
     previewPlan(target.plan.id, target.interval)
       .then((p) => live && setPreview(p))
-      .catch(() => live && setPreview("failed"));
+      .catch(() => live && setPreview("failed"))
     return () => {
-      live = false;
-    };
-  }, [target]);
-  const billing = me?.billing;
-  if (!billing) return null;
-  const used = data?.usage.used ?? me.used;
-  const current = plans?.find((p) => p.id === billing.plan);
+      live = false
+    }
+  }, [target])
+  const billing = me?.billing
+  if (!billing) return null
+  const used = data?.usage.used ?? me.used
+  const current = plans?.find((p) => p.id === billing.plan)
   // A running subscription is switched in place; otherwise a new one is bought.
-  const running = billing.status === "active";
+  const running = billing.status === "active"
 
   const run = async (key: string, fn: () => Promise<void>) => {
-    setBusy(key);
+    setBusy(key)
     try {
-      await fn();
+      await fn()
     } catch (e) {
-      toast.error((e as Error).message || t("Something went wrong"));
+      toast.error((e as Error).message || t("Something went wrong"))
     } finally {
-      setBusy(null);
+      setBusy(null)
     }
-  };
+  }
   const confirmSwitch = () =>
     target &&
     run(target.plan.id, async () => {
-      updateMe(await changePlan(target.plan.id, target.interval));
-      void qc.invalidateQueries({ queryKey: ["drive"] });
-      toast.success(t("You're now on {plan}", { plan: target.plan.name }));
-      setTarget(null);
-    });
-  const interval: Interval = billing.interval ?? "month";
-  const other: Interval = interval === "month" ? "year" : "month";
-  const currentPrice = current ? priceFor(current, interval) : null;
+      updateMe(await changePlan(target.plan.id, target.interval))
+      void qc.invalidateQueries({ queryKey: ["drive"] })
+      toast.success(t("You're now on {plan}", { plan: target.plan.name }))
+      setTarget(null)
+    })
+  const interval: Interval = billing.interval ?? "month"
+  const other: Interval = interval === "month" ? "year" : "month"
+  const currentPrice = current ? priceFor(current, interval) : null
   const rate = (p: Plan, i: Interval) =>
     i === "year"
       ? t("{price} a year", { price: formatAmount(priceFor(p, i) ?? 0, p.currency) })
-      : t("{price} a month", { price: formatAmount(priceFor(p, i) ?? 0, p.currency) });
+      : t("{price} a month", { price: formatAmount(priceFor(p, i) ?? 0, p.currency) })
   // The sentence the dialog gives: what is charged now and what follows.
   const consequence = () => {
-    if (!target) return "";
-    if (preview === null) return t("Working out the price…");
-    if (preview === "failed")
-      return t("We couldn't work out the price just now. Paddle will show it before charging.");
+    if (!target) return ""
+    if (preview === null) return t("Working out the price…")
+    if (preview === "failed") return t("We couldn't work out the price just now. Paddle will show it before charging.")
     const next = {
       rate: rate(target.plan, target.interval),
       date: preview.nextBilledAt ? shortDate(preview.nextBilledAt) : "",
-    };
-    const amount = formatAmount(preview.amount, preview.currency);
+    }
+    const amount = formatAmount(preview.amount, preview.currency)
     if (preview.action === "charge")
       return t(
         "You'll pay {amount} now, which already counts the unused part of your current plan. After that, {rate}, with the next payment on {date}.",
-        { amount, ...next },
-      );
+        { amount, ...next }
+      )
     if (preview.action === "credit")
       return t(
         "Nothing is charged now. The unused part of your current plan, {amount}, is credited to your next payments. After that, {rate}, with the next payment on {date}.",
-        { amount, ...next },
-      );
+        { amount, ...next }
+      )
     if (preview.fromCredit)
-      return t(
-        "Nothing is charged now: credit you already have pays for it. After that, {rate}, with the next payment on {date}.",
-        next,
-      );
-    return t("Nothing is charged now. After that, {rate}, with the next payment on {date}.", next);
-  };
+      return t("Nothing is charged now: credit you already have pays for it. After that, {rate}, with the next payment on {date}.", next)
+    return t("Nothing is charged now. After that, {rate}, with the next payment on {date}.", next)
+  }
 
   return (
     <div className="grid gap-4">
@@ -807,13 +744,10 @@ function PlanSettings() {
             {t("Free account")} · {formatBytes(me.quota)}
           </p>
           <p className="mt-0.5 text-sm text-muted-foreground">
-            {t(
-              "{n} request links open at a time and share links that last up to {days} days. A plan lifts both.",
-              {
-                n: billing.free.requestLinks,
-                days: billing.free.shareDays,
-              },
-            )}
+            {t("{n} request links open at a time and share links that last up to {days} days. A plan lifts both.", {
+              n: billing.free.requestLinks,
+              days: billing.free.shareDays,
+            })}
           </p>
         </div>
       )}
@@ -821,12 +755,7 @@ function PlanSettings() {
         <OfferCard
           offer={billing.offer}
           busy={busy === "offer"}
-          onPick={() =>
-            run(
-              "offer",
-              async () => (await holdKey(), startCheckout("offer", billing.offer!.interval)),
-            )
-          }
+          onPick={() => run("offer", async () => (await holdKey(), startCheckout("offer", billing.offer!.interval)))}
         />
       )}
       {billing.plan && (
@@ -839,10 +768,7 @@ function PlanSettings() {
                   ? `${t("Personal plan")} · ${formatBytes(me.quota)}`
                   : billing.plan}
               {current && billing.entitled && currentPrice !== null && (
-                <span className="font-normal text-muted-foreground">
-                  {" "}
-                  · {rate(current, interval)}
-                </span>
+                <span className="font-normal text-muted-foreground"> · {rate(current, interval)}</span>
               )}
             </p>
             <p className="mt-0.5 text-sm text-muted-foreground">
@@ -866,11 +792,7 @@ function PlanSettings() {
           </div>
           <div className="flex flex-wrap gap-2">
             {running && current && !billing.cancelAt && priceFor(current, other) !== null && (
-              <Button
-                variant="outline"
-                onClick={() => setTarget({ plan: current, interval: other })}
-                disabled={!!busy}
-              >
+              <Button variant="outline" onClick={() => setTarget({ plan: current, interval: other })} disabled={!!busy}>
                 {other === "year" ? t("Switch to yearly billing") : t("Switch to monthly billing")}
               </Button>
             )}
@@ -879,23 +801,17 @@ function PlanSettings() {
                 variant="outline"
                 onClick={() =>
                   run("resume", async () => {
-                    updateMe(await resumePlan());
-                    toast.success(t("Your plan will renew as before"));
+                    updateMe(await resumePlan())
+                    toast.success(t("Your plan will renew as before"))
                   })
                 }
                 disabled={!!busy}
               >
-                {busy === "resume" ? <Loader2Icon className="animate-spin" /> : <RotateCcwIcon />}{" "}
-                {t("Keep my plan")}
+                {busy === "resume" ? <Loader2Icon className="animate-spin" /> : <RotateCcwIcon />} {t("Keep my plan")}
               </Button>
             )}
-            <Button
-              variant="outline"
-              onClick={() => run("portal", async () => (await openPortal(), setInPortal(true)))}
-              disabled={!!busy}
-            >
-              {busy === "portal" ? <Loader2Icon className="animate-spin" /> : <CreditCardIcon />}{" "}
-              {t("Manage billing")}
+            <Button variant="outline" onClick={() => run("portal", async () => (await openPortal(), setInPortal(true)))} disabled={!!busy}>
+              {busy === "portal" ? <Loader2Icon className="animate-spin" /> : <CreditCardIcon />} {t("Manage billing")}
             </Button>
           </div>
         </div>
@@ -903,9 +819,7 @@ function PlanSettings() {
       {billing.status === "past_due" && (
         <p className="flex items-start gap-2 rounded-2xl bg-coral-soft p-4 text-sm">
           <AlertTriangleIcon className="mt-0.5 size-4 shrink-0" />
-          {t(
-            "Your last payment didn't go through. Update your card under Manage billing to keep your drive open.",
-          )}
+          {t("Your last payment didn't go through. Update your card under Manage billing to keep your drive open.")}
         </p>
       )}
       {plans && (billing.status !== "past_due" || !billing.entitled) && (
@@ -916,17 +830,9 @@ function PlanSettings() {
             currentInterval={billing.entitled ? interval : undefined}
             busy={busy}
             disabled={(p) => running && used > p.quota}
-            label={(p) =>
-              !running
-                ? t("Choose plan")
-                : used > p.quota
-                  ? t("Too small for your files")
-                  : t("Switch")
-            }
+            label={(p) => (!running ? t("Choose plan") : used > p.quota ? t("Too small for your files") : t("Switch"))}
             onPick={(p, i) =>
-              running
-                ? setTarget({ plan: p, interval: i })
-                : run(p.id, async () => (await holdKey(), startCheckout(p.id, i)))
+              running ? setTarget({ plan: p, interval: i }) : run(p.id, async () => (await holdKey(), startCheckout(p.id, i)))
             }
           />
           <PlanFinePrint />
@@ -954,34 +860,34 @@ function PlanSettings() {
         </div>
       </ResponsiveDialog>
     </div>
-  );
+  )
 }
 
 function ChangePassword() {
-  const { changePassword } = useSession();
-  const { t } = useI18n();
-  const [current, setCurrent] = useState("");
-  const [next, setNext] = useState("");
-  const [confirm, setConfirm] = useState("");
-  const [busy, setBusy] = useState(false);
+  const { changePassword } = useSession()
+  const { t } = useI18n()
+  const [current, setCurrent] = useState("")
+  const [next, setNext] = useState("")
+  const [confirm, setConfirm] = useState("")
+  const [busy, setBusy] = useState(false)
 
   const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (strength(next) < 1) return toast.error(t("Use at least 10 characters"));
-    if (next !== confirm) return toast.error(t("Passwords don't match"));
-    setBusy(true);
+    e.preventDefault()
+    if (strength(next) < 1) return toast.error(t("Use at least 10 characters"))
+    if (next !== confirm) return toast.error(t("Passwords don't match"))
+    setBusy(true)
     try {
-      await changePassword(current, next);
-      toast.success(t("Password changed — other devices were signed out"));
-      setCurrent("");
-      setNext("");
-      setConfirm("");
+      await changePassword(current, next)
+      toast.success(t("Password changed — other devices were signed out"))
+      setCurrent("")
+      setNext("")
+      setConfirm("")
     } catch (err) {
-      toast.error((err as Error).message);
+      toast.error((err as Error).message)
     } finally {
-      setBusy(false);
+      setBusy(false)
     }
-  };
+  }
 
   return (
     <form onSubmit={submit} className="grid max-w-sm gap-3">
@@ -998,14 +904,7 @@ function ChangePassword() {
       </div>
       <div className="grid gap-1.5">
         <Label htmlFor="new">{t("New password")}</Label>
-        <Input
-          id="new"
-          type="password"
-          autoComplete="new-password"
-          value={next}
-          onChange={(e) => setNext(e.target.value)}
-          required
-        />
+        <Input id="new" type="password" autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} required />
         <PasswordStrength password={next} />
       </div>
       <div className="grid gap-1.5">
@@ -1023,7 +922,7 @@ function ChangePassword() {
         {busy && <Loader2Icon className="animate-spin" />} {t("Update password")}
       </Button>
     </form>
-  );
+  )
 }
 
 /** Asks for the account's password again before a step that is hard to take back. */
@@ -1035,40 +934,40 @@ function PasswordConfirm({
   confirmLabel,
   onConfirm,
 }: {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  title: string;
-  description: string;
-  confirmLabel: string;
-  onConfirm: () => Promise<void>;
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  title: string
+  description: string
+  confirmLabel: string
+  onConfirm: () => Promise<void>
 }) {
-  const { verifyPassword } = useSession();
-  const { t } = useI18n();
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
+  const { verifyPassword } = useSession()
+  const { t } = useI18n()
+  const [password, setPassword] = useState("")
+  const [error, setError] = useState("")
+  const [busy, setBusy] = useState(false)
 
   useEffect(() => {
     if (!open) {
-      setPassword("");
-      setError("");
+      setPassword("")
+      setError("")
     }
-  }, [open]);
+  }, [open])
 
   const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setBusy(true);
-    setError("");
+    e.preventDefault()
+    setBusy(true)
+    setError("")
     try {
-      await verifyPassword(password);
-      onOpenChange(false);
-      await onConfirm();
+      await verifyPassword(password)
+      onOpenChange(false)
+      await onConfirm()
     } catch (err) {
-      setError((err as Error).message);
+      setError((err as Error).message)
     } finally {
-      setBusy(false);
+      setBusy(false)
     }
-  };
+  }
 
   return (
     <ResponsiveDialog
@@ -1081,12 +980,7 @@ function PasswordConfirm({
           <Button type="button" variant="secondary" onClick={() => onOpenChange(false)}>
             {t("Cancel")}
           </Button>
-          <Button
-            type="submit"
-            form="password-confirm"
-            variant="destructive"
-            disabled={busy || !password}
-          >
+          <Button type="submit" form="password-confirm" variant="destructive" disabled={busy || !password}>
             {busy && <Loader2Icon className="animate-spin" />} {confirmLabel}
           </Button>
         </>
@@ -1105,30 +999,30 @@ function PasswordConfirm({
         {error && <p className="px-1 text-sm text-destructive">{error}</p>}
       </form>
     </ResponsiveDialog>
-  );
+  )
 }
 
 function DeleteAccount() {
-  const { deleteAccount, me } = useSession();
-  const { t } = useI18n();
-  const navigate = useNavigate();
-  const [open, setOpen] = useState(false);
-  const [password, setPassword] = useState("");
-  const [busy, setBusy] = useState(false);
+  const { deleteAccount, me } = useSession()
+  const { t } = useI18n()
+  const navigate = useNavigate()
+  const [open, setOpen] = useState(false)
+  const [password, setPassword] = useState("")
+  const [busy, setBusy] = useState(false)
 
   const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setBusy(true);
+    e.preventDefault()
+    setBusy(true)
     try {
-      await deleteAccount(password);
-      toast.success(t("Your account and all data have been destroyed"));
-      navigate({ to: "/" });
+      await deleteAccount(password)
+      toast.success(t("Your account and all data have been destroyed"))
+      navigate({ to: "/" })
     } catch (err) {
-      toast.error((err as Error).message);
+      toast.error((err as Error).message)
     } finally {
-      setBusy(false);
+      setBusy(false)
     }
-  };
+  }
 
   return (
     <div className="flex flex-col gap-4 rounded-2xl border border-destructive/30 p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -1163,5 +1057,5 @@ function DeleteAccount() {
         </form>
       </ResponsiveDialog>
     </div>
-  );
+  )
 }

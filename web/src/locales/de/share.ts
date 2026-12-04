@@ -1,4 +1,4 @@
-import type { Messages } from "../types";
+import type { Messages } from "../types"
 
 /** Making links, and the pages that open them. */
 const messages: Messages = {
@@ -42,8 +42,7 @@ const messages: Messages = {
   "QR code": "QR-Code",
   "Encrypted share": "Verschlüsselte Freigabe",
   "That code doesn't look right": "Dieser Code sieht nicht richtig aus",
-  "Codes look like k7m3xq2 followed by the key.":
-    "Codes sehen aus wie k7m3xq2, gefolgt vom Schlüssel.",
+  "Codes look like k7m3xq2 followed by the key.": "Codes sehen aus wie k7m3xq2, gefolgt vom Schlüssel.",
   "Receive a share": "Freigabe empfangen",
   "Type the short code you were given, or paste the full link. Letters are case-insensitive and look-alikes like O/0 are forgiven.":
     "Geben Sie den Kurzcode ein, den Sie erhalten haben, oder fügen Sie den ganzen Link ein. Groß- und Kleinschreibung ist egal, und Verwechslungen wie O/0 werden verziehen.",
@@ -56,14 +55,12 @@ const messages: Messages = {
     "Teilen Sie eine Datei aus Ihrem Laufwerk, dann erscheint sie hier, bis sie abläuft oder vernichtet wird.",
   "Go to my drive": "Zu meinem Laufwerk",
   "That key doesn't look right": "Dieser Schlüssel sieht nicht richtig aus",
-  "It should be 16 characters, like h4c9-w2pz-8rtf-6mxn.":
-    "Er sollte 16 Zeichen haben, etwa h4c9-w2pz-8rtf-6mxn.",
+  "It should be 16 characters, like h4c9-w2pz-8rtf-6mxn.": "Er sollte 16 Zeichen haben, etwa h4c9-w2pz-8rtf-6mxn.",
   "This link needs a password": "Dieser Link braucht ein Passwort",
   "Deriving key from password": "Schlüssel wird aus dem Passwort abgeleitet",
   Unlocking: "Wird entsperrt",
   Decrypting: "Wird entschlüsselt",
-  "Couldn't decrypt — the link may be damaged":
-    "Entschlüsseln fehlgeschlagen — der Link ist möglicherweise beschädigt",
+  "Couldn't decrypt — the link may be damaged": "Entschlüsseln fehlgeschlagen — der Link ist möglicherweise beschädigt",
   "This link is gone": "Dieser Link ist weg",
   "It may have expired, reached its view limit, or been revoked by its owner. There's nothing left to decrypt — that's by design.":
     "Er ist vielleicht abgelaufen, hat sein Aufruflimit erreicht oder wurde widerrufen. Es gibt nichts mehr zu entschlüsseln — so ist es gedacht.",
@@ -72,8 +69,7 @@ const messages: Messages = {
   "It will be decrypted right here in your browser. Nothing readable ever touches the server.":
     "Es wird direkt hier in Ihrem Browser entschlüsselt. Nichts Lesbares berührt je den Server.",
   "Decryption key": "Schlüssel",
-  "This link arrived without its key. Ask the sender for it.":
-    "Dieser Link kam ohne seinen Schlüssel an. Fragen Sie den Absender danach.",
+  "This link arrived without its key. Ask the sender for it.": "Dieser Link kam ohne seinen Schlüssel an. Fragen Sie den Absender danach.",
   "Password required": "Passwort erforderlich",
   "Enter the password you were given": "Geben Sie das Passwort ein, das Sie erhalten haben",
   Decrypt: "Entschlüsseln",
@@ -88,8 +84,7 @@ const messages: Messages = {
     "Dieser Link hat sich jetzt selbst zerstört. Speichern Sie alles Nötige, bevor Sie die Seite schließen — er lässt sich nicht erneut öffnen.",
   "This link can be opened {n} more times.":
     "Dieser Link kann noch {n} Mal geöffnet werden.|Dieser Link kann noch {n} Mal geöffnet werden.",
-  "{n} files were no longer available":
-    "{n} Datei war nicht mehr verfügbar|{n} Dateien waren nicht mehr verfügbar",
+  "{n} files were no longer available": "{n} Datei war nicht mehr verfügbar|{n} Dateien waren nicht mehr verfügbar",
   "Download {name}": "{name} herunterladen",
   "Decrypting & zipping": "Wird entschlüsselt und gepackt",
   "Download all as .zip": "Alles als .zip herunterladen",
@@ -97,8 +92,7 @@ const messages: Messages = {
   "Can view": "Kann ansehen",
   "Open and download what is in the folder": "Öffnen und herunterladen, was im Ordner liegt",
   "Can view and add files": "Kann ansehen und Dateien hinzufügen",
-  "Also upload into the folder; everyone with the link sees it":
-    "Auch in den Ordner hochladen; alle mit dem Link sehen es",
+  "Also upload into the folder; everyone with the link sees it": "Auch in den Ordner hochladen; alle mit dem Link sehen es",
   "{n} files added": "{n} Datei hinzugefügt|{n} Dateien hinzugefügt",
   "added through this link": "über diesen Link hinzugefügt",
   "Adding {name}…": "{name} wird hinzugefügt…",
@@ -106,6 +100,6 @@ const messages: Messages = {
     "Mit diesem Link können Sie Dateien zum Ordner hinzufügen. Sie werden zuerst hier verschlüsselt, und alle mit dem Link sehen sie.",
   "The key stays in your browser. It decrypts the share here, and never reaches our server.":
     "Der Schlüssel bleibt in Ihrem Browser. Er entschlüsselt die Freigabe hier und erreicht nie unseren Server.",
-};
+}
 
-export default messages;
+export default messages

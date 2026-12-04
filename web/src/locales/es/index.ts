@@ -1,13 +1,13 @@
-import type { Locale } from "../types";
-import common from "./common";
-import landing from "./landing";
-import share from "./share";
-import auth from "./auth";
-import drive from "./drive";
-import security from "./security";
-import requests from "./requests";
-import billing from "./billing";
-import errors from "./errors";
+import type { Locale } from "../types"
+import common from "./common"
+import landing from "./landing"
+import share from "./share"
+import auth from "./auth"
+import drive from "./drive"
+import security from "./security"
+import requests from "./requests"
+import billing from "./billing"
+import errors from "./errors"
 
 /** Spanish. Plural entries hold: one | other. */
 const locale: Locale = {
@@ -23,6 +23,6 @@ const locale: Locale = {
     ...billing,
     ...errors,
   },
-};
+}
 
-export default locale;
+export default locale

@@ -1,13 +1,13 @@
-import { useState } from "react";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { toast } from "sonner";
-import { ArrowRightIcon, InboxIcon, LockKeyholeIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { GrowthNote, RecipientStage } from "@/components/recipient-stage";
-import { SiteHeader } from "@/components/site-header";
-import { normalizeCode } from "@/lib/crypto";
-import { useI18n } from "@/lib/i18n";
+import { useState } from "react"
+import { createFileRoute, useNavigate } from "@tanstack/react-router"
+import { toast } from "sonner"
+import { ArrowRightIcon, InboxIcon, LockKeyholeIcon } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { GrowthNote, RecipientStage } from "@/components/recipient-stage"
+import { SiteHeader } from "@/components/site-header"
+import { normalizeCode } from "@/lib/crypto"
+import { useI18n } from "@/lib/i18n"
 
 // The server sends the same title and description with the page (server/internal/app/seo.go).
 export const Route = createFileRoute("/receive")({
@@ -16,45 +16,44 @@ export const Route = createFileRoute("/receive")({
       { title: "Receive a share — Coffer" },
       {
         name: "description",
-        content:
-          "Open something that was shared with you through Coffer by typing its short code. It is decrypted in your browser.",
+        content: "Open something that was shared with you through Coffer by typing its short code. It is decrypted in your browser.",
       },
     ],
   }),
   component: Receive,
-});
+})
 
 /** Accepts a full link, "id secret", "id#secret" or the two parts separately. */
 function parse(idRaw: string, keyRaw: string): { id: string; secret: string } | null {
-  const m = idRaw.match(/\/s\/([0-9a-z]{7})(?:#([\w-]+))?/i);
-  if (m) return { id: normalizeCode(m[1]), secret: normalizeCode(m[2] ?? keyRaw) };
+  const m = idRaw.match(/\/s\/([0-9a-z]{7})(?:#([\w-]+))?/i)
+  if (m) return { id: normalizeCode(m[1]), secret: normalizeCode(m[2] ?? keyRaw) }
   const parts = idRaw
     .trim()
     .split(/[\s#/]+/)
-    .filter(Boolean);
-  const id = normalizeCode(parts[0] ?? "");
-  const secret = normalizeCode(parts.slice(1).join("") || keyRaw);
-  if (id.length !== 7) return null;
-  return { id, secret };
+    .filter(Boolean)
+  const id = normalizeCode(parts[0] ?? "")
+  const secret = normalizeCode(parts.slice(1).join("") || keyRaw)
+  if (id.length !== 7) return null
+  return { id, secret }
 }
 
 function Receive() {
-  const navigate = useNavigate();
-  const { t } = useI18n();
-  const [id, setId] = useState("");
-  const [key, setKey] = useState("");
+  const navigate = useNavigate()
+  const { t } = useI18n()
+  const [id, setId] = useState("")
+  const [key, setKey] = useState("")
 
   const go = () => {
-    const p = parse(id, key);
+    const p = parse(id, key)
     if (!p) {
       toast.error(t("That code doesn't look right"), {
         description: t("Codes look like k7m3xq2 followed by the key."),
-      });
-      return;
+      })
+      return
     }
     // Navigate with the key in the fragment so it never hits the server.
-    navigate({ to: "/s/$id", params: { id: p.id }, hash: p.secret });
-  };
+    navigate({ to: "/s/$id", params: { id: p.id }, hash: p.secret })
+  }
 
   return (
     <div className="flex min-h-svh flex-col">
@@ -62,8 +61,8 @@ function Receive() {
       <RecipientStage>
         <form
           onSubmit={(e) => {
-            e.preventDefault();
-            go();
+            e.preventDefault()
+            go()
           }}
           className="grid min-w-0 gap-5 overflow-hidden rounded-[2rem] bg-card p-6 text-card-foreground shadow-[0_30px_60px_-20px_oklch(0.2_0.05_158/45%)] sm:p-8"
         >
@@ -75,7 +74,7 @@ function Receive() {
               <h1 className="text-2xl font-medium">{t("Receive a share")}</h1>
               <p className="mt-2 text-sm text-pretty text-muted-foreground">
                 {t(
-                  "Type the short code you were given, or paste the full link. Letters are case-insensitive and look-alikes like O/0 are forgiven.",
+                  "Type the short code you were given, or paste the full link. Letters are case-insensitive and look-alikes like O/0 are forgiven."
                 )}
               </p>
             </div>
@@ -120,17 +119,11 @@ function Receive() {
           </Button>
           <p className="text-center text-xs text-pretty text-muted-foreground">
             <LockKeyholeIcon className="mr-1.5 inline size-3.5 -translate-y-px" />
-            {t(
-              "The key stays in your browser. It decrypts the share here, and never reaches our server.",
-            )}
+            {t("The key stays in your browser. It decrypts the share here, and never reaches our server.")}
           </p>
         </form>
-        <GrowthNote
-          text={t("Send your own files the same way. No account needed.")}
-          label={t("Share something yourself")}
-          to="/"
-        />
+        <GrowthNote text={t("Send your own files the same way. No account needed.")} label={t("Share something yourself")} to="/" />
       </RecipientStage>
     </div>
-  );
+  )
 }

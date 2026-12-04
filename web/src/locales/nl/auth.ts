@@ -1,9 +1,8 @@
-import type { Messages } from "../types";
+import type { Messages } from "../types"
 
 /** Signing up, signing in, recovery and the welcome. */
 const messages: Messages = {
-  "Your password is the only key. We never see it.":
-    "Je wachtwoord is de enige sleutel. Wij zien het nooit.",
+  "Your password is the only key. We never see it.": "Je wachtwoord is de enige sleutel. Wij zien het nooit.",
   "Every file, every name, every folder.": "Elk bestand, elke naam, elke map.",
   "Too short": "Te kort",
   Weak: "Zwak",
@@ -35,8 +34,7 @@ const messages: Messages = {
   "Generating keys…": "Sleutels maken…",
   "Create drive": "Drive maken",
   "Already have one?": "Heb je er al een?",
-  "Password reset — all other devices were signed out":
-    "Wachtwoord opnieuw ingesteld — alle andere apparaten zijn uitgelogd",
+  "Password reset — all other devices were signed out": "Wachtwoord opnieuw ingesteld — alle andere apparaten zijn uitgelogd",
   "Reset with recovery key": "Opnieuw instellen met herstelsleutel",
   "Your recovery key unlocks your master key, which we re-seal with a new password. Your files stay intact.":
     "Je herstelsleutel ontgrendelt je hoofdsleutel, die we opnieuw verzegelen met een nieuw wachtwoord. Je bestanden blijven intact.",
@@ -51,8 +49,7 @@ const messages: Messages = {
     "Inloggen met Google is niet gelukt. Probeer het opnieuw of gebruik je wachtwoord.",
   "Google confirmed {email}. Now choose the password that encrypts your drive. Google never sees it.":
     "Google heeft {email} bevestigd. Kies nu het wachtwoord dat je drive versleutelt. Google ziet het nooit.",
-  "Just an email and a password. No tracking.":
-    "Alleen een e-mailadres en een wachtwoord. Geen tracking.",
+  "Just an email and a password. No tracking.": "Alleen een e-mailadres en een wachtwoord. Geen tracking.",
   "I've saved it": "Ik heb hem bewaard",
   "Check your inbox": "Kijk in je inbox",
   "We sent a six-digit code to {email}. It works for 10 minutes.":
@@ -77,14 +74,11 @@ const messages: Messages = {
   "Open my drive": "Open mijn drive",
   "Sealed before it left your hands.": "Verzegeld voordat het je handen verliet.",
   "Your key was made on this device.": "Je sleutel is op dit apparaat gemaakt.",
-  "256 random bits. It has never left this browser unsealed.":
-    "256 willekeurige bits. Hij heeft deze browser nooit onverzegeld verlaten.",
+  "256 random bits. It has never left this browser unsealed.": "256 willekeurige bits. Hij heeft deze browser nooit onverzegeld verlaten.",
   "Your password seals it.": "Je wachtwoord verzegelt hem.",
-  "Stretched here with Argon2id. We never receive the password.":
-    "Hier opgerekt met Argon2id. Wij ontvangen het wachtwoord nooit.",
+  "Stretched here with Argon2id. We never receive the password.": "Hier opgerekt met Argon2id. Wij ontvangen het wachtwoord nooit.",
   "Your recovery key is the only spare.": "Je herstelsleutel is de enige reserve.",
-  "We hold no copy and no back door, so keep it safe.":
-    "Wij hebben geen kopie en geen achterdeur, dus bewaar hem goed.",
+  "We hold no copy and no back door, so keep it safe.": "Wij hebben geen kopie en geen achterdeur, dus bewaar hem goed.",
   "This is all we hold of your key:": "Dit is alles wat wij van je sleutel hebben:",
   "Setting the combination…": "De combinatie instellen…",
   "Your private drive is ready.": "Je privédrive staat klaar.",
@@ -98,8 +92,7 @@ const messages: Messages = {
   "To share": "Om te delen",
   "Your drive is read-only and its links are paused: you can still download and delete, but not add.":
     "Je drive is alleen-lezen en de links zijn gepauzeerd: downloaden en verwijderen kan nog, toevoegen niet.",
-  "Unless you renew, your files are deleted on {date}.":
-    "Als je niet verlengt, worden je bestanden op {date} verwijderd.",
+  "Unless you renew, your files are deleted on {date}.": "Als je niet verlengt, worden je bestanden op {date} verwijderd.",
   Terms: "Voorwaarden",
   Refunds: "Terugbetalingen",
   Privacy: "Privacy",
@@ -109,10 +102,9 @@ const messages: Messages = {
   "and the": "en het",
   "privacy policy": "privacybeleid",
   "Your password stays on your device": "Je wachtwoord blijft op je apparaat",
-  "It unlocks the key that protects your files":
-    "Hij ontgrendelt de sleutel die je bestanden beschermt",
+  "It unlocks the key that protects your files": "Hij ontgrendelt de sleutel die je bestanden beschermt",
   "Our server only stores what it can't read": "Onze server bewaart alleen wat hij niet kan lezen",
   "Free, with {size} for your files.": "Gratis, met {size} voor je bestanden.",
-};
+}
 
-export default messages;
+export default messages

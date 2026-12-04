@@ -1,15 +1,7 @@
-import { Link } from "@tanstack/react-router";
-import { SUPPORT_EMAIL } from "@/lib/contact";
+import { Link } from "@tanstack/react-router"
+import { SUPPORT_EMAIL } from "@/lib/contact"
 
-export function Clause({
-  id,
-  title,
-  children,
-}: {
-  id?: string;
-  title: string;
-  children: React.ReactNode;
-}) {
+export function Clause({ id, title, children }: { id?: string; title: string; children: React.ReactNode }) {
   return (
     <section id={id} className="scroll-mt-24">
       <h2 className="text-xl font-medium">{title}</h2>
@@ -17,31 +9,22 @@ export function Clause({
         {children}
       </div>
     </section>
-  );
+  )
 }
 
 export function Mail() {
   return (
-    <a
-      href={`mailto:${SUPPORT_EMAIL}`}
-      className="font-medium text-foreground underline underline-offset-4"
-    >
+    <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium text-foreground underline underline-offset-4">
       {SUPPORT_EMAIL}
     </a>
-  );
+  )
 }
 
 /** A link to another page of the site, inside the text. */
-export function To({
-  to,
-  children,
-}: {
-  to: "/terms" | "/privacy" | "/dpa" | "/security";
-  children: React.ReactNode;
-}) {
+export function To({ to, children }: { to: "/terms" | "/privacy" | "/dpa" | "/security"; children: React.ReactNode }) {
   return (
     <Link to={to} className="underline underline-offset-4">
       {children}
     </Link>
-  );
+  )
 }

@@ -1,4 +1,4 @@
-import type { Messages } from "../types";
+import type { Messages } from "../types"
 
 /** Plans and payment, reports and invitations. */
 const messages: Messages = {
@@ -15,8 +15,7 @@ const messages: Messages = {
   "Harassment or private information": "Belästigung oder private Informationen",
   "Something else": "Etwas anderes",
   "What did you find?": "Was haben Sie gefunden?",
-  "Your email, if we may ask you more (optional)":
-    "Ihre E-Mail-Adresse, falls wir nachfragen dürfen (optional)",
+  "Your email, if we may ask you more (optional)": "Ihre E-Mail-Adresse, falls wir nachfragen dürfen (optional)",
   "Let the reviewer open this link": "Dem Prüfer erlauben, diesen Link zu öffnen",
   "Sends the link's key with your report. Without it we can only act on your description.":
     "Sendet den Schlüssel des Links mit Ihrer Meldung. Ohne ihn können wir nur nach Ihrer Beschreibung handeln.",
@@ -57,13 +56,11 @@ const messages: Messages = {
   "Free to start. Plans from {price} a month when you need more space.":
     "Kostenlos starten. Tarife ab {price} im Monat, wenn Sie mehr Platz brauchen.",
   Plan: "Tarif",
-  "Change the size of your drive, update your card or cancel.":
-    "Die Größe Ihres Laufwerks ändern, Ihre Karte aktualisieren oder kündigen.",
+  "Change the size of your drive, update your card or cancel.": "Die Größe Ihres Laufwerks ändern, Ihre Karte aktualisieren oder kündigen.",
   "Manage billing": "Abrechnung verwalten",
   Active: "Aktiv",
   "Renews on {date}": "Verlängert sich am {date}",
-  "Cancelled. Your drive stays open until {date}.":
-    "Gekündigt. Ihr Laufwerk bleibt bis {date} offen.",
+  "Cancelled. Your drive stays open until {date}.": "Gekündigt. Ihr Laufwerk bleibt bis {date} offen.",
   "Ended. Your drive is read-only until you pick a plan again.":
     "Beendet. Ihr Laufwerk ist schreibgeschützt, bis Sie wieder einen Tarif wählen.",
   "Your last payment didn't go through. Update your card under Manage billing to keep your drive open.":
@@ -76,8 +73,7 @@ const messages: Messages = {
   "Payments stay away from your files": "Zahlungen bleiben fern von Ihren Dateien",
   "A drive is paid for through Paddle, on a bare checkout page kept apart from the app. Paddle learns the email and card you type there and nothing else: no keys, no file names, no contents. The app itself still makes no third-party requests, and storage is rented from a provider that only ever holds ciphertext.":
     "Ein Laufwerk wird über Paddle bezahlt, auf einer schlichten Kassenseite, die von der App getrennt ist. Paddle erfährt die E-Mail-Adresse und die Karte, die Sie dort eingeben, und sonst nichts: keine Schlüssel, keine Dateinamen, keine Inhalte. Die App selbst stellt weiterhin keine Anfragen an Dritte, und der Speicher wird bei einem Anbieter gemietet, der immer nur Geheimtext erhält.",
-  "Start free. Pay when you need more room":
-    "Kostenlos starten. Zahlen, wenn Sie mehr Platz brauchen",
+  "Start free. Pay when you need more room": "Kostenlos starten. Zahlen, wenn Sie mehr Platz brauchen",
   "The free account is yours to keep, with nothing deleted. Pay only when you need more room.":
     "Das kostenlose Konto gehört Ihnen dauerhaft, nichts wird gelöscht. Bezahlen Sie nur, wenn Sie mehr Platz brauchen.",
   Free: "Kostenlos",
@@ -119,6 +115,6 @@ const messages: Messages = {
   "Coming soon": "Bald verfügbar",
   "Paid plans are not on sale yet. Until they are, every drive is a free drive.":
     "Bezahlte Tarife gibt es noch nicht. Bis dahin ist jedes Laufwerk kostenlos.",
-};
+}
 
-export default messages;
+export default messages

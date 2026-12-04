@@ -1,4 +1,4 @@
-import type { Messages } from "../types";
+import type { Messages } from "../types"
 
 /** The security page. */
 const messages: Messages = {
@@ -9,8 +9,7 @@ const messages: Messages = {
   "Door code for the new flat": "Код от двери новой квартиры",
   Note: "Заметка",
   "Encrypted name and contents": "Имя и содержимое зашифрованы",
-  "The same drive, twice. Only one side holds the key.":
-    "Один и тот же диск дважды. Ключ есть только у одной стороны.",
+  "The same drive, twice. Only one side holds the key.": "Один и тот же диск дважды. Ключ есть только у одной стороны.",
   "Security model": "Модель безопасности",
   "How Coffer keeps your data unreadable.": "Как Coffer делает ваши данные нечитаемыми.",
   "Coffer is built so that someone who takes over the server, with its database and disks, still can't read your files, their names or your notes. Here is how, and where that protection stops.":
@@ -31,8 +30,7 @@ const messages: Messages = {
   "Passwords add a second factor": "Пароль — второй фактор",
   "Password-protected links mix an Argon2id-stretched password (64 MiB, 3 passes) into the key derivation. Someone who intercepts the link still can't open it, and wrong guesses are rate limited and never burn a view.":
     "В ссылках с паролем при выработке ключа подмешивается пароль, обработанный Argon2id (64 МиБ, 3 прохода). Перехватив ссылку, её всё равно не открыть, а число неверных попыток ограничено — и они не расходуют просмотры.",
-  "Your account password never leaves your device":
-    "Пароль от аккаунта не покидает ваше устройство",
+  "Your account password never leaves your device": "Пароль от аккаунта не покидает ваше устройство",
   "Signing in stretches your password with Argon2id locally and splits the result: an authentication key (which the server peppers and hashes) and a key-encryption key that unwraps your random master key. The server never learns your password or your master key. Changing your password only re-seals the master key.":
     "При входе пароль локально обрабатывается Argon2id, а результат делится на две части: ключ аутентификации (сервер хранит его хеш с «перцем») и ключ, открывающий ваш случайный мастер-ключ. Сервер никогда не узнаёт ни пароль, ни мастер-ключ. Смена пароля лишь заново защищает мастер-ключ.",
   "Recovery without a back door": "Восстановление без чёрного хода",
@@ -41,10 +39,9 @@ const messages: Messages = {
   "Hardened server": "Защищённый сервер",
   "Strict Content-Security-Policy with hashed inline scripts, no third-party requests, HttpOnly SameSite=Strict session cookies, CSRF headers, no-referrer policy, rate limits on sign-in and link access, and a janitor that deletes expired and burned data every minute.":
     "Строгая Content-Security-Policy с хешами встроенных скриптов, никаких сторонних запросов, сессионные cookie HttpOnly SameSite=Strict, защита от CSRF, политика no-referrer, ограничение частоты входа и открытия ссылок, а также фоновая очистка, которая каждую минуту удаляет истёкшие и сожжённые данные.",
-  "Upload links can add files, and nothing else":
-    "Ссылки для загрузки позволяют добавлять файлы, и больше ничего",
+  "Upload links can add files, and nothing else": "Ссылки для загрузки позволяют добавлять файлы, и больше ничего",
   "A file request has its own key pair. The uploader's browser encrypts each file under a fresh key and seals that key to the request's public key (ECDH on P-256, then AES-256-GCM), so only the request's owner can open what arrives. The link cannot list, read or delete anything, not even what it sent, and the server holds the private key only in a form sealed by your master key.":
     "У запроса файлов своя пара ключей. Браузер отправителя шифрует каждый файл новым ключом и запечатывает этот ключ открытым ключом запроса (ECDH на P-256, затем AES-256-GCM), поэтому открыть полученное может только владелец запроса. По ссылке нельзя ни посмотреть список, ни прочитать, ни удалить что-либо, даже отправленное самим отправителем, а закрытый ключ хранится на сервере только запечатанным вашим мастер-ключом.",
-};
+}
 
-export default messages;
+export default messages

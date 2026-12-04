@@ -1,4 +1,4 @@
-import type { Messages } from "../types";
+import type { Messages } from "../types"
 
 /** The home page and the quick-share composer on it. */
 const messages: Messages = {
@@ -21,22 +21,17 @@ const messages: Messages = {
   "1.8 MB · 2 links": "1,8 MB · 2 links",
   "Note · burned": "Notitie · vernietigd",
   "That file is larger than {size}": "Dat bestand is groter dan {size}",
-  "Create a free drive to share bigger files.":
-    "Maak een gratis drive om grotere bestanden te delen.",
+  "Create a free drive to share bigger files.": "Maak een gratis drive om grotere bestanden te delen.",
   "Unlock your drive first": "Ontgrendel eerst je drive",
-  "You're signed in, so drops are saved to your drive.":
-    "Je bent ingelogd, dus wat je deelt wordt in je drive bewaard.",
-  "Enter a password or turn the password option off":
-    "Voer een wachtwoord in of zet de wachtwoordoptie uit",
+  "You're signed in, so drops are saved to your drive.": "Je bent ingelogd, dus wat je deelt wordt in je drive bewaard.",
+  "Enter a password or turn the password option off": "Voer een wachtwoord in of zet de wachtwoordoptie uit",
   "Encrypting & uploading": "Versleutelen en uploaden",
   "Sealing link": "Link verzegelen",
   "Deriving password key": "Wachtwoordsleutel afleiden",
   "Deleted from the server": "Van de server verwijderd",
   "Encrypted and ready to share": "Versleuteld en klaar om te delen",
-  "Short link — the password is the key; share it separately.":
-    "Korte link — het wachtwoord is de sleutel; deel het apart.",
-  "Short link — anyone with the code can open it.":
-    "Korte link — iedereen met de code kan hem openen.",
+  "Short link — the password is the key; share it separately.": "Korte link — het wachtwoord is de sleutel; deel het apart.",
+  "Short link — anyone with the code can open it.": "Korte link — iedereen met de code kan hem openen.",
   "The key is in the part after": "De sleutel staat in het deel na",
   "— it never reaches our server.": "— hij bereikt onze server nooit.",
   "Share something else": "Nog iets delen",
@@ -46,8 +41,7 @@ const messages: Messages = {
   "Drop a file or tap to browse": "Sleep een bestand hierheen of tik om te bladeren",
   "Up to {size}": "Tot {size}",
   "{size} with a drive": "{size} met een drive",
-  "Paste a password, an API key, a private note…":
-    "Plak een wachtwoord, een API-sleutel, een privénotitie…",
+  "Paste a password, an API key, a private note…": "Plak een wachtwoord, een API-sleutel, een privénotitie…",
   "Encrypt & create link": "Versleutelen en link maken",
   "Unlock to save to your drive": "Ontgrendel om in je drive te bewaren",
   "Choose a file first": "Kies eerst een bestand",
@@ -60,13 +54,11 @@ const messages: Messages = {
   "Up to {n} files · {size} in total": "Tot {n} bestanden · {size} in totaal",
   "{size} per file with a drive": "{size} per bestand met een drive",
   "{count} of {max} files": "{count} van {max} bestanden",
-  "A share holds up to {n} files":
-    "Een deelactie bevat hooguit {n} bestand|Een deelactie bevat hooguit {n} bestanden",
+  "A share holds up to {n} files": "Een deelactie bevat hooguit {n} bestand|Een deelactie bevat hooguit {n} bestanden",
   "That's more than {size}": "Dat is meer dan {size}",
   "A drive takes files up to {size} each.": "Een drive neemt bestanden aan tot {size} per stuk.",
   "Send files": "Bestanden versturen",
-  "File requests, no account for your clients":
-    "Bestanden opvragen, zonder account voor je klanten",
+  "File requests, no account for your clients": "Bestanden opvragen, zonder account voor je klanten",
   "Collect documents from clients": "Verzamel documenten van klanten",
   "Encrypted on their device, before upload.": "Versleuteld op hun apparaat, nog vóór de upload.",
   "Send a link. Your client uploads from any browser, no account needed. Only you hold the key, so not even we can open what they send.":
@@ -77,8 +69,7 @@ const messages: Messages = {
   "Documents for your tax return": "Documenten voor je belastingaangifte",
   "Only the owner can open what you send.": "Alleen de eigenaar kan openen wat je stuurt.",
   "payslip-march.pdf": "loonstrook-maart.pdf",
-  "Three steps. Nothing for your client to install":
-    "Drie stappen. Niets dat je klant hoeft te installeren",
+  "Three steps. Nothing for your client to install": "Drie stappen. Niets dat je klant hoeft te installeren",
   "Make a link": "Maak een link",
   "Say what you need and by when. Set how many files, how large, and when the link stops working.":
     "Geef aan wat je nodig hebt en tegen wanneer. Bepaal hoeveel bestanden, hoe groot, en wanneer de link niet meer werkt.",
@@ -108,8 +99,7 @@ const messages: Messages = {
   "A drive keeps what clients send, with folders, notes and every link you've shared. You can revoke any link at any time.":
     "Een drive bewaart wat klanten sturen, met mappen, notities en elke link die je hebt gedeeld. Je kunt elke link altijd intrekken.",
   "File names stay private too": "Ook bestandsnamen blijven privé",
-  "A recovery key, so a forgotten password isn't the end":
-    "Een herstelsleutel, zodat een vergeten wachtwoord niet het einde is",
+  "A recovery key, so a forgotten password isn't the end": "Een herstelsleutel, zodat een vergeten wachtwoord niet het einde is",
   "Tax documents": "Belastingdocumenten",
   "Rental application": "Huuraanvraag",
   "Trust the code, not us": "Vertrouw de code, niet ons",
@@ -124,23 +114,20 @@ const messages: Messages = {
   "Email was never meant for passports": "E-mail was nooit bedoeld voor paspoorten",
   "A scan sent by email stays in your client's sent folder and in your inbox for years, readable by both email providers and by anyone who gets into either account. A Coffer link puts it in one place that only you can open, and you delete it when the job is done.":
     "Een scan die per e-mail is verstuurd, blijft jarenlang in de map Verzonden van je klant en in jouw inbox staan, leesbaar voor beide e-mailproviders en voor iedereen die in een van de accounts komt. Een Coffer-link zet hem op één plek die alleen jij kunt openen, en je verwijdert hem als het werk klaar is.",
-  "Servers in Russia, files kept only in encrypted form":
-    "Servers in Rusland, bestanden alleen versleuteld opgeslagen",
-  "A GDPR data processing agreement, included":
-    "Een verwerkersovereenkomst volgens de AVG, inbegrepen",
+  "Servers in Russia, files kept only in encrypted form": "Servers in Rusland, bestanden alleen versleuteld opgeslagen",
+  "A GDPR data processing agreement, included": "Een verwerkersovereenkomst volgens de AVG, inbegrepen",
   "Want more room later?": "Later meer ruimte nodig?",
   "Leave your email and we'll tell you once, when the paid plans open.":
     "Laat je e-mailadres achter, dan mailen we je één keer zodra de betaalde abonnementen opengaan.",
   "you@example.com": "jij@example.com",
   "Notify me": "Laat het me weten",
-  "Thanks. We'll email you once, when the paid plans open.":
-    "Bedankt. We mailen je één keer, zodra de betaalde abonnementen opengaan.",
+  "Thanks. We'll email you once, when the paid plans open.": "Bedankt. We mailen je één keer, zodra de betaalde abonnementen opengaan.",
   "Who can open what your clients send": "Wie kan openen wat je klanten sturen",
   "On our server": "Op onze server",
   "In your browser": "In je browser",
   "Only you have the key": "Alleen jij hebt de sleutel",
   "lease-2026.docx": "huurcontract-2026.docx",
   "One email, then the address is deleted.": "Eén e-mail, daarna wordt het adres verwijderd.",
-};
+}
 
-export default messages;
+export default messages

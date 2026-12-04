@@ -15,10 +15,10 @@
 // What is sent is described in docs/security.md; keep the two in step.
 // /admin is never reported, and /pay is a separate page that does not load this.
 
-export type AnalyticsConfig = { url: string; site: string };
+export type AnalyticsConfig = { url: string; site: string }
 
 /** The marketing pages. They also report the referring site and their real path, which is a fixed word. */
-const PUBLIC_PAGES: ReadonlySet<string> = new Set(["/", "/security", "/terms", "/privacy", "/dpa"]);
+const PUBLIC_PAGES: ReadonlySet<string> = new Set(["/", "/security", "/terms", "/privacy", "/dpa"])
 
 /** The rest of the app, by pattern. A route not listed here (admin, not found) reports nothing. */
 const APP_PAGES: ReadonlySet<string> = new Set([
@@ -34,7 +34,7 @@ const APP_PAGES: ReadonlySet<string> = new Set([
   "/settings",
   "/s/:id",
   "/r/:id",
-]);
+])
 
 /** Every event that exists, in one place. Anything else is dropped. */
 export const EVENTS = [
@@ -55,28 +55,27 @@ export const EVENTS = [
   "request-created", // an upload link was made
   "upload-started", // someone pressed send on an upload link
   "download-started", // a share's file or zip was saved
-] as const;
-export type AnalyticsEvent = (typeof EVENTS)[number];
+] as const
+export type AnalyticsEvent = (typeof EVENTS)[number]
 
-const EVENT_NAMES: ReadonlySet<string> = new Set(EVENTS);
-const PLAN_IDS: ReadonlySet<string> = new Set(["free", "starter", "plus", "pro"]);
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const EVENT_NAMES: ReadonlySet<string> = new Set(EVENTS)
+const PLAN_IDS: ReadonlySet<string> = new Set(["free", "starter", "plus", "pro"])
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
-let config: AnalyticsConfig | null = null;
+let config: AnalyticsConfig | null = null
 // The pattern of the page being shown, or null where nothing is reported.
-let page: string | null = null;
+let page: string | null = null
 // Events that fire once per page view (a pricing section stays in view, a composer takes many files).
-let fired = new Set<string>();
-let first = true;
+let fired = new Set<string>()
+let first = true
 
 /** Turn analytics on with what /api/config says, or off with null. Anything malformed turns it off. */
 export function configureAnalytics(c: AnalyticsConfig | null | undefined) {
-  config = null;
-  if (!c || !UUID.test(c.site)) return;
+  config = null
+  if (!c || !UUID.test(c.site)) return
   try {
-    const u = new URL(c.url);
-    if ((u.protocol === "https:" || u.protocol === "http:") && u.origin === c.url)
-      config = { url: u.origin, site: c.site };
+    const u = new URL(c.url)
+    if ((u.protocol === "https:" || u.protocol === "http:") && u.origin === c.url) config = { url: u.origin, site: c.site }
   } catch {
     // not a URL: stay off
   }
@@ -84,47 +83,44 @@ export function configureAnalytics(c: AnalyticsConfig | null | undefined) {
 
 /** A route's path as the router names it ("/s/$id") to the pattern we report ("/s/:id"), or null if it is not reported. */
 export function routePattern(routePath: string | undefined | null): string | null {
-  if (!routePath) return null;
-  const p = routePath.replace(/\$[A-Za-z_]+/g, (m) => `:${m.slice(1)}`);
-  return PUBLIC_PAGES.has(p) || APP_PAGES.has(p) ? p : null;
+  if (!routePath) return null
+  const p = routePath.replace(/\$[A-Za-z_]+/g, (m) => `:${m.slice(1)}`)
+  return PUBLIC_PAGES.has(p) || APP_PAGES.has(p) ? p : null
 }
 
 function optedOut(): boolean {
-  const nav = globalThis.navigator as
-    | (Navigator & { globalPrivacyControl?: boolean; msDoNotTrack?: string })
-    | undefined;
-  const win = globalThis as { doNotTrack?: string };
-  const dnt = [nav?.doNotTrack, win.doNotTrack, nav?.msDoNotTrack];
-  return dnt.some((v) => v === "1" || v === "yes") || nav?.globalPrivacyControl === true;
+  const nav = globalThis.navigator as (Navigator & { globalPrivacyControl?: boolean; msDoNotTrack?: string }) | undefined
+  const win = globalThis as { doNotTrack?: string }
+  const dnt = [nav?.doNotTrack, win.doNotTrack, nav?.msDoNotTrack]
+  return dnt.some((v) => v === "1" || v === "yes") || nav?.globalPrivacyControl === true
 }
 
 /** The external site that sent the visitor here: its origin and path, never a query or fragment. */
 function referrer(): string | undefined {
   try {
-    const r = globalThis.document?.referrer;
-    if (!r) return;
-    const u = new URL(r);
-    if ((u.protocol !== "https:" && u.protocol !== "http:") || u.origin === globalThis.origin)
-      return;
-    return u.origin + u.pathname;
+    const r = globalThis.document?.referrer
+    if (!r) return
+    const u = new URL(r)
+    if ((u.protocol !== "https:" && u.protocol !== "http:") || u.origin === globalThis.origin) return
+    return u.origin + u.pathname
   } catch {
-    return;
+    return
   }
 }
 
 /** This site's hostname, taken from its origin rather than from location. */
 function hostname(): string | undefined {
   try {
-    return new URL(globalThis.origin).hostname;
+    return new URL(globalThis.origin).hostname
   } catch {
-    return;
+    return
   }
 }
 
 function send(name?: AnalyticsEvent, data?: { plan: string }) {
-  if (!config || !page || optedOut()) return;
-  if (name !== undefined && !EVENT_NAMES.has(name)) return;
-  const nav = globalThis.navigator;
+  if (!config || !page || optedOut()) return
+  if (name !== undefined && !EVENT_NAMES.has(name)) return
+  const nav = globalThis.navigator
   const payload: Record<string, unknown> = {
     website: config.site,
     // The site's own name (coffer.rest), from its origin; without it Umami files every visit under "localhost".
@@ -132,16 +128,15 @@ function send(name?: AnalyticsEvent, data?: { plan: string }) {
     url: page,
     language: nav.language,
     screen: `${globalThis.screen?.width ?? 0}x${globalThis.screen?.height ?? 0}`,
-  };
+  }
   // Only the first page view of a document has a referrer worth sending, and only a public page may read it.
   if (first && PUBLIC_PAGES.has(page)) {
-    const ref = referrer();
-    if (ref) payload.referrer = ref;
+    const ref = referrer()
+    if (ref) payload.referrer = ref
   }
-  if (name) payload.name = name;
-  if (name === "plan-clicked" && data && PLAN_IDS.has(data.plan))
-    payload.data = { plan: data.plan };
-  first = false;
+  if (name) payload.name = name
+  if (name === "plan-clicked" && data && PLAN_IDS.has(data.plan)) payload.data = { plan: data.plan }
+  first = false
   void fetch(`${config.url}/api/send`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -150,35 +145,34 @@ function send(name?: AnalyticsEvent, data?: { plan: string }) {
     credentials: "omit",
     referrerPolicy: "no-referrer",
     keepalive: true,
-  }).catch(() => {});
+  }).catch(() => {})
 }
 
 /** Say which page is showing, by pattern (null: one that is never reported), and count the visit. */
 export function setPage(pattern: string | null) {
-  const next =
-    pattern !== null && (PUBLIC_PAGES.has(pattern) || APP_PAGES.has(pattern)) ? pattern : null;
-  if (next === page) return;
-  page = next;
-  fired = new Set();
-  if (page) send();
+  const next = pattern !== null && (PUBLIC_PAGES.has(pattern) || APP_PAGES.has(pattern)) ? pattern : null
+  if (next === page) return
+  page = next
+  fired = new Set()
+  if (page) send()
 }
 
 /** Count something that happened on the current page. */
 export function track(name: AnalyticsEvent, data?: { plan: string }) {
-  send(name, data);
+  send(name, data)
 }
 
 /** Like track, but at most once per page view. */
 export function trackOnce(name: AnalyticsEvent) {
-  if (fired.has(name)) return;
-  fired.add(name);
-  send(name);
+  if (fired.has(name)) return
+  fired.add(name)
+  send(name)
 }
 
 /** For tests. */
 export function resetAnalytics() {
-  config = null;
-  page = null;
-  fired = new Set();
-  first = true;
+  config = null
+  page = null
+  fired = new Set()
+  first = true
 }

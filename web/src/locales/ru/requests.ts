@@ -1,4 +1,4 @@
-import type { Messages } from "../types";
+import type { Messages } from "../types"
 
 /** File requests: the owner's list and the page behind an upload link. */
 const messages: Messages = {
@@ -36,8 +36,7 @@ const messages: Messages = {
   "The title and note are encrypted with the link's key. What comes in counts against the space in your drive.":
     "Название и пояснение зашифрованы ключом ссылки. Полученные файлы занимают место на вашем диске.",
   "Taking files": "Принимает файлы",
-  "Opening uses up one of this link's views. Save what you need.":
-    "Открытие расходует один из просмотров ссылки. Сохраните нужное.",
+  "Opening uses up one of this link's views. Save what you need.": "Открытие расходует один из просмотров ссылки. Сохраните нужное.",
   Full: "Заполнен",
   Expired: "Истёк",
   Closed: "Закрыт",
@@ -70,8 +69,7 @@ const messages: Messages = {
   "Encrypted in your browser before they leave it. Only the person who gave you this link can open them.":
     "Файлы шифруются в вашем браузере до отправки. Открыть их может только тот, кто дал вам эту ссылку.",
   "{n} files delivered": "Доставлен {n} файл|Доставлено {n} файла|Доставлено {n} файлов",
-  "You can close this page. Nothing was kept in this browser.":
-    "Страницу можно закрыть. В этом браузере ничего не сохранено.",
+  "You can close this page. Nothing was kept in this browser.": "Страницу можно закрыть. В этом браузере ничего не сохранено.",
   "Send more": "Отправить ещё",
   "This link has all the files it asked for.": "Эта ссылка уже получила все запрошенные файлы.",
   "Up to {size} per file": "До {size} на файл",
@@ -89,8 +87,7 @@ const messages: Messages = {
   "No account needed.": "Аккаунт не нужен.",
   "This link closes {when}.": "Ссылка закроется {when}.",
   "How the encryption works": "Как устроено шифрование",
-  "Larger than the {size} this link takes per file":
-    "Больше {size}: столько ссылка принимает на файл",
+  "Larger than the {size} this link takes per file": "Больше {size}: столько ссылка принимает на файл",
   "This upload link doesn't exist": "Такой ссылки для загрузки нет",
   "Check that you copied all of it, or ask whoever sent it for a new one.":
     "Проверьте, что ссылка скопирована целиком, или попросите новую.",
@@ -106,8 +103,7 @@ const messages: Messages = {
   "{n} files were delivered before that.":
     "До этого был доставлен {n} файл.|До этого было доставлено {n} файла.|До этого было доставлено {n} файлов.",
   "Need files from someone yourself?": "Вам тоже нужно получать файлы от других?",
-  "Send your own files the same way. No account needed.":
-    "Отправляйте свои файлы так же. Аккаунт не нужен.",
+  "Send your own files the same way. No account needed.": "Отправляйте свои файлы так же. Аккаунт не нужен.",
   "Your free account has {n} request links open at a time. Close one, or choose a plan for as many as you like.":
     "В бесплатном аккаунте одновременно открыто не больше {n} ссылок для запроса. Закройте одну или выберите тариф, чтобы их было сколько угодно.",
   "Your free account has {n} request links open at a time. Close one to open another.":
@@ -120,6 +116,6 @@ const messages: Messages = {
   "From {email} · address confirmed": "От {email} · адрес подтверждён",
   "Encrypted in your browser before they leave it. Only {email} can open them.":
     "Шифруются в вашем браузере до отправки. Открыть их сможет только {email}.",
-};
+}
 
-export default messages;
+export default messages

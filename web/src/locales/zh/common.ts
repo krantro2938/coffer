@@ -1,4 +1,4 @@
-import type { Messages } from "../types";
+import type { Messages } from "../types"
 
 /** Words used everywhere, the site header and footer, and the app's frame. */
 const messages: Messages = {
@@ -59,8 +59,7 @@ const messages: Messages = {
   "Open source": "开源",
   "Error 404": "错误 404",
   "Nothing to see here.": "这里什么也没有。",
-  "Which, for an encrypted drive, is kind of the point.":
-    "对一个加密云盘来说，这大概正是意义所在。",
+  "Which, for an encrypted drive, is kind of the point.": "对一个加密云盘来说，这大概正是意义所在。",
   "Back home": "返回首页",
   "Shared links": "分享链接",
   Settings: "设置",
@@ -89,13 +88,10 @@ const messages: Messages = {
   Send: "发送",
   Requests: "请求",
   "Install the app": "安装应用",
-  "Its own icon on your home screen, and it opens without the address bar.":
-    "在主屏幕上拥有自己的图标，打开时没有地址栏。",
+  "Its own icon on your home screen, and it opens without the address bar.": "在主屏幕上拥有自己的图标，打开时没有地址栏。",
   Install: "安装",
-  "Open {icon} “Share” or the browser menu and choose “Add to Home Screen”.":
-    "打开 {icon}“共享”或浏览器菜单，然后选择“添加到主屏幕”。",
-  "In the browser menu {icon} find “Install app” or “Add to Home screen”.":
-    "在浏览器菜单 {icon} 中找到“安装应用”或“添加到主屏幕”。",
+  "Open {icon} “Share” or the browser menu and choose “Add to Home Screen”.": "打开 {icon}“共享”或浏览器菜单，然后选择“添加到主屏幕”。",
+  "In the browser menu {icon} find “Install app” or “Add to Home screen”.": "在浏览器菜单 {icon} 中找到“安装应用”或“添加到主屏幕”。",
   "Not now": "暂不",
   "More about this": "了解更多",
   "Move here": "移到这里",
@@ -103,6 +99,6 @@ const messages: Messages = {
   "Sign out everywhere else?": "在其他所有地方退出？",
   "Every other browser signed in to this account is signed out. Enter your password to confirm.":
     "登录此帐户的其他所有浏览器都将退出。请输入密码以确认。",
-};
+}
 
-export default messages;
+export default messages

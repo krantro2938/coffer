@@ -1,4 +1,4 @@
-import type { Messages } from "../types";
+import type { Messages } from "../types"
 
 /** The home page and the quick-share composer on it. */
 const messages: Messages = {
@@ -30,8 +30,7 @@ const messages: Messages = {
   "Deriving password key": "正在派生密码密钥",
   "Deleted from the server": "已从服务器删除",
   "Encrypted and ready to share": "已加密，可以分享了",
-  "Short link — the password is the key; share it separately.":
-    "短链接——密码就是密钥，请分开发送。",
+  "Short link — the password is the key; share it separately.": "短链接——密码就是密钥，请分开发送。",
   "Short link — anyone with the code can open it.": "短链接——任何拿到代码的人都能打开。",
   "The key is in the part after": "密钥就在链接里的",
   "— it never reaches our server.": "之后——它永远不会到达我们的服务器。",
@@ -108,28 +107,24 @@ const messages: Messages = {
     "文件及其名称在上传前就在你的浏览器中加密，所以我们的服务器只保存它打不开的内容。代码是公开的，任何人都可以核实。服务器能看到的只有：文件有多大、何时到达。",
   "How it works in detail": "详细原理",
   "Read the code on GitHub": "在 GitHub 上查看代码",
-  "Start with the free drive today. The paid plans, with more room, open soon.":
-    "今天就从免费云盘开始。空间更大的付费套餐即将推出。",
-  "Built and run by {name}. Questions go straight to the person who built it:":
-    "由 {name} 开发和运营。问题会直接送到开发者手里：",
+  "Start with the free drive today. The paid plans, with more room, open soon.": "今天就从免费云盘开始。空间更大的付费套餐即将推出。",
+  "Built and run by {name}. Questions go straight to the person who built it:": "由 {name} 开发和运营。问题会直接送到开发者手里：",
   "Email was never meant for passports": "电子邮件从来不是用来传护照的",
   "A scan sent by email stays in your client's sent folder and in your inbox for years, readable by both email providers and by anyone who gets into either account. A Coffer link puts it in one place that only you can open, and you delete it when the job is done.":
     "通过邮件发送的扫描件会在客户的已发送文件夹和你的收件箱里躺上好几年，两家邮件服务商都能读取，任何进入其中一个账户的人也能看到。Coffer 链接把它放在只有你能打开的一个地方，事情办完就可以删除。",
   "Servers in Russia, files kept only in encrypted form": "服务器位于俄罗斯，文件仅以加密形式存储",
   "A GDPR data processing agreement, included": "附带符合 GDPR 的数据处理协议",
   "Want more room later?": "以后需要更多空间？",
-  "Leave your email and we'll tell you once, when the paid plans open.":
-    "留下邮箱，付费方案开放时我们只通知你一次。",
+  "Leave your email and we'll tell you once, when the paid plans open.": "留下邮箱，付费方案开放时我们只通知你一次。",
   "you@example.com": "you@example.com",
   "Notify me": "通知我",
-  "Thanks. We'll email you once, when the paid plans open.":
-    "谢谢。付费方案开放时，我们会给你发一封邮件。",
+  "Thanks. We'll email you once, when the paid plans open.": "谢谢。付费方案开放时，我们会给你发一封邮件。",
   "Who can open what your clients send": "谁能打开客户发来的文件",
   "On our server": "在我们的服务器上",
   "In your browser": "在你的浏览器中",
   "Only you have the key": "只有你有密钥",
   "lease-2026.docx": "租约-2026.docx",
   "One email, then the address is deleted.": "只发一封邮件，之后删除地址。",
-};
+}
 
-export default messages;
+export default messages

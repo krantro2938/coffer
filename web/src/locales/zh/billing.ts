@@ -1,4 +1,4 @@
-import type { Messages } from "../types";
+import type { Messages } from "../types"
 
 /** Plans and payment, reports and invitations. */
 const messages: Messages = {
@@ -25,8 +25,7 @@ const messages: Messages = {
     "你已受邀。请为 {email} 设置用于加密云盘的密码。它永远不会离开这台设备。",
   "Arranged for you": "为你专门安排",
   "{price} a year": "每年 {price}",
-  "Free for the first {n} days. Cancel before then and you pay nothing.":
-    "前 {n} 天免费。在此之前取消则无需付费。",
+  "Free for the first {n} days. Cancel before then and you pay nothing.": "前 {n} 天免费。在此之前取消则无需付费。",
   "Start free trial": "开始免费试用",
   Complimentary: "赠送",
   "At no charge until {date}.": "免费使用至 {date}。",
@@ -49,19 +48,16 @@ const messages: Messages = {
   "This takes a few seconds.": "这需要几秒钟。",
   "Your drive is ready": "你的云盘已就绪",
   "Your plan has ended.": "你的套餐已结束。",
-  "Your drive is read-only: you can still download and delete, but not add.":
-    "你的云盘现为只读：仍可下载和删除，但不能添加。",
+  "Your drive is read-only: you can still download and delete, but not add.": "你的云盘现为只读：仍可下载和删除，但不能添加。",
   Renew: "续订",
-  "Free to start. Plans from {price} a month when you need more space.":
-    "免费开始。需要更多空间时，套餐每月 {price} 起。",
+  "Free to start. Plans from {price} a month when you need more space.": "免费开始。需要更多空间时，套餐每月 {price} 起。",
   Plan: "套餐",
   "Change the size of your drive, update your card or cancel.": "更改云盘大小、更新银行卡或取消。",
   "Manage billing": "管理账单",
   Active: "有效",
   "Renews on {date}": "将于 {date} 续订",
   "Cancelled. Your drive stays open until {date}.": "已取消。你的云盘在 {date} 之前保持可用。",
-  "Ended. Your drive is read-only until you pick a plan again.":
-    "已结束。在你重新选择套餐之前，云盘为只读。",
+  "Ended. Your drive is read-only until you pick a plan again.": "已结束。在你重新选择套餐之前，云盘为只读。",
   "Your last payment didn't go through. Update your card under Manage billing to keep your drive open.":
     "你上一次付款未成功。请在“管理账单”中更新银行卡，以保持云盘可用。",
   Switch: "切换",
@@ -96,14 +92,12 @@ const messages: Messages = {
   "Switch to {plan}, billed yearly?": "切换到按年计费的 {plan}？",
   "Switch to {plan}, billed monthly?": "切换到按月计费的 {plan}？",
   "Working out the price…": "正在计算价格…",
-  "We couldn't work out the price just now. Paddle will show it before charging.":
-    "暂时无法计算价格。扣款前 Paddle 会显示金额。",
+  "We couldn't work out the price just now. Paddle will show it before charging.": "暂时无法计算价格。扣款前 Paddle 会显示金额。",
   "You'll pay {amount} now, which already counts the unused part of your current plan. After that, {rate}, with the next payment on {date}.":
     "你现在需支付 {amount}，其中已扣除当前方案未使用的部分。之后为 {rate}，下次付款日期为 {date}。",
   "Nothing is charged now. The unused part of your current plan, {amount}, is credited to your next payments. After that, {rate}, with the next payment on {date}.":
     "现在不会扣款。当前方案未使用的部分 {amount} 将抵扣之后的付款。之后为 {rate}，下次付款日期为 {date}。",
-  "Nothing is charged now. After that, {rate}, with the next payment on {date}.":
-    "现在不会扣款。之后为 {rate}，下次付款日期为 {date}。",
+  "Nothing is charged now. After that, {rate}, with the next payment on {date}.": "现在不会扣款。之后为 {rate}，下次付款日期为 {date}。",
   "Nothing is charged now: credit you already have pays for it. After that, {rate}, with the next payment on {date}.":
     "现在不会扣款：你已有的余额可以支付。之后为 {rate}，下次付款日期为 {date}。",
   "Free account": "免费账户",
@@ -112,8 +106,7 @@ const messages: Messages = {
   "Keep my plan": "保留我的套餐",
   "Your plan will renew as before": "你的套餐将照常续订",
   "Coming soon": "即将推出",
-  "Paid plans are not on sale yet. Until they are, every drive is a free drive.":
-    "付费套餐尚未开售。在此之前，所有云盘都是免费的。",
-};
+  "Paid plans are not on sale yet. Until they are, every drive is a free drive.": "付费套餐尚未开售。在此之前，所有云盘都是免费的。",
+}
 
-export default messages;
+export default messages

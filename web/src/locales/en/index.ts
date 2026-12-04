@@ -1,4 +1,4 @@
-import type { Locale } from "../types";
+import type { Locale } from "../types"
 
 /**
  * English is the language the app is written in: the text in the code is the
@@ -8,6 +8,6 @@ import type { Locale } from "../types";
 const locale: Locale = {
   plural: (n) => (n === 1 ? 0 : 1),
   messages: {},
-};
+}
 
-export default locale;
+export default locale

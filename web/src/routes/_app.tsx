@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from "react";
-import { createFileRoute, Link, Outlet, useLocation, useNavigate } from "@tanstack/react-router";
-import { useQueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
+import { useEffect, useRef, useState } from "react"
+import { createFileRoute, Link, Outlet, useLocation, useNavigate } from "@tanstack/react-router"
+import { useQueryClient } from "@tanstack/react-query"
+import { toast } from "sonner"
 import {
   ChevronsUpDownIcon,
   LockKeyholeOpenIcon,
@@ -15,20 +15,14 @@ import {
   ChevronRightIcon,
   MonitorDownIcon,
   SmartphoneIcon,
-} from "lucide-react";
-import { Brand, LogoMark } from "@/components/brand";
-import {
-  DriveIcon,
-  LinksIcon,
-  QuickShareIcon,
-  RequestsIcon,
-  SettingsIcon,
-} from "@/components/nav-icons";
-import { PreferencesMenu } from "@/components/site-header";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { SegmentedUsage, UsageRing, percentOf } from "@/components/usage-bar";
-import { Switch } from "@/components/ui/switch";
+} from "lucide-react"
+import { Brand, LogoMark } from "@/components/brand"
+import { DriveIcon, LinksIcon, QuickShareIcon, RequestsIcon, SettingsIcon } from "@/components/nav-icons"
+import { PreferencesMenu } from "@/components/site-header"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { SegmentedUsage, UsageRing, percentOf } from "@/components/usage-bar"
+import { Switch } from "@/components/ui/switch"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -41,57 +35,57 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { PlanCheckout, PlanFinePrint, usePlans } from "@/components/plans";
-import { Unbox } from "@/components/unbox";
-import { InstallPrompt } from "@/components/install-prompt";
-import { useInstall } from "@/lib/install";
-import { VerifyEmail } from "@/components/verify-email";
-import { readWelcome, saveWelcome } from "@/lib/welcome";
-import { shortDate } from "@/lib/format";
-import { canWrite } from "@/lib/api";
-import { syncBilling } from "@/lib/billing";
-import { useDrive } from "@/lib/drive";
-import { useDriveSync } from "@/lib/sync";
-import { formatBytes } from "@/lib/format";
-import { LANGS, useI18n } from "@/lib/i18n";
-import type { Lang } from "@/lib/i18n";
-import { useSession } from "@/lib/session";
-import { useTheme, type Theme } from "@/lib/theme";
-import { cn } from "@/lib/utils";
+} from "@/components/ui/dropdown-menu"
+import { PlanCheckout, PlanFinePrint, usePlans } from "@/components/plans"
+import { Unbox } from "@/components/unbox"
+import { InstallPrompt } from "@/components/install-prompt"
+import { useInstall } from "@/lib/install"
+import { VerifyEmail } from "@/components/verify-email"
+import { readWelcome, saveWelcome } from "@/lib/welcome"
+import { shortDate } from "@/lib/format"
+import { canWrite } from "@/lib/api"
+import { syncBilling } from "@/lib/billing"
+import { useDrive } from "@/lib/drive"
+import { useDriveSync } from "@/lib/sync"
+import { formatBytes } from "@/lib/format"
+import { LANGS, useI18n } from "@/lib/i18n"
+import type { Lang } from "@/lib/i18n"
+import { useSession } from "@/lib/session"
+import { useTheme, type Theme } from "@/lib/theme"
+import { cn } from "@/lib/utils"
 
-export const Route = createFileRoute("/_app")({ component: AppLayout });
+export const Route = createFileRoute("/_app")({ component: AppLayout })
 
 const nav = [
   { to: "/drive", label: "My drive", icon: DriveIcon },
   { to: "/share", label: "Quick share", short: "Send", icon: QuickShareIcon },
   { to: "/links", label: "Shared links", icon: LinksIcon },
   { to: "/requests", label: "File requests", short: "Requests", icon: RequestsIcon },
-] as const;
+] as const
 
-const settingsNav = { to: "/settings", label: "Settings", icon: SettingsIcon } as const;
+const settingsNav = { to: "/settings", label: "Settings", icon: SettingsIcon } as const
 
-const COLLAPSED_KEY = "coffer.sidebar.collapsed";
+const COLLAPSED_KEY = "coffer.sidebar.collapsed"
 
 /** Whether the sidebar is folded to its icons. Remembered per browser; the page works without it. */
 function useCollapsed(): [boolean, () => void] {
   const [collapsed, setCollapsed] = useState(() => {
     try {
-      return localStorage.getItem(COLLAPSED_KEY) === "1";
+      return localStorage.getItem(COLLAPSED_KEY) === "1"
     } catch {
-      return false;
+      return false
     }
-  });
+  })
   const toggle = () =>
     setCollapsed((c) => {
       try {
-        localStorage.setItem(COLLAPSED_KEY, c ? "0" : "1");
+        localStorage.setItem(COLLAPSED_KEY, c ? "0" : "1")
       } catch {
         /* not remembered */
       }
-      return !c;
-    });
-  return [collapsed, toggle];
+      return !c
+    })
+  return [collapsed, toggle]
 }
 
 /**
@@ -99,75 +93,75 @@ function useCollapsed(): [boolean, () => void] {
  * redirects, so ask the server until the plan shows up.
  */
 function useCheckoutReturn() {
-  const { status, updateMe } = useSession();
-  const { t } = useI18n();
-  const qc = useQueryClient();
-  const [confirming, setConfirming] = useState(false);
-  const signedIn = status === "locked" || status === "unlocked";
+  const { status, updateMe } = useSession()
+  const { t } = useI18n()
+  const qc = useQueryClient()
+  const [confirming, setConfirming] = useState(false)
+  const signedIn = status === "locked" || status === "unlocked"
 
   useEffect(() => {
-    if (!signedIn) return;
-    const url = new URL(location.href);
-    const outcome = url.searchParams.get("billing");
-    if (!outcome) return;
-    url.searchParams.delete("billing");
-    history.replaceState(history.state, "", url);
-    if (outcome !== "success") return;
-    let live = true;
-    setConfirming(true);
-    (async () => {
+    if (!signedIn) return
+    const url = new URL(location.href)
+    const outcome = url.searchParams.get("billing")
+    if (!outcome) return
+    url.searchParams.delete("billing")
+    history.replaceState(history.state, "", url)
+    if (outcome !== "success") return
+    let live = true
+    setConfirming(true)
+    ;(async () => {
       // oxlint-disable-next-line no-unmodified-loop-condition -- the effect's cleanup clears it
       for (let i = 0; i < 15 && live; i++) {
         try {
-          const me = await syncBilling();
-          if (!live) return;
-          updateMe(me);
+          const me = await syncBilling()
+          if (!live) return
+          updateMe(me)
           if (me.billing?.entitled) {
-            void qc.invalidateQueries({ queryKey: ["drive"] });
-            toast.success(t("Your drive is ready"));
-            break;
+            void qc.invalidateQueries({ queryKey: ["drive"] })
+            toast.success(t("Your drive is ready"))
+            break
           }
         } catch {
           /* try again */
         }
-        await new Promise((r) => setTimeout(r, 2000));
+        await new Promise((r) => setTimeout(r, 2000))
       }
-      if (live) setConfirming(false);
-    })();
+      if (live) setConfirming(false)
+    })()
     return () => {
-      live = false;
-    };
-  }, [signedIn, updateMe, t, qc]);
+      live = false
+    }
+  }, [signedIn, updateMe, t, qc])
 
-  return confirming;
+  return confirming
 }
 
 function AppLayout() {
-  const { status, me } = useSession();
-  const navigate = useNavigate();
-  const { pathname } = useLocation();
-  const confirming = useCheckoutReturn();
-  const [collapsed, toggleCollapsed] = useCollapsed();
-  useDriveSync();
+  const { status, me } = useSession()
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
+  const confirming = useCheckoutReturn()
+  const [collapsed, toggleCollapsed] = useCollapsed()
+  useDriveSync()
   // A new account that has not seen its drive open yet.
-  const [welcome, setWelcome] = useState(() => readWelcome(me?.email));
-  useEffect(() => setWelcome(readWelcome(me?.email)), [me?.email]);
+  const [welcome, setWelcome] = useState(() => readWelcome(me?.email))
+  useEffect(() => setWelcome(readWelcome(me?.email)), [me?.email])
   // They left the welcome early; pick it up where it was.
-  const resumeWelcome = welcome?.stage === "ask" && !!me?.verified;
+  const resumeWelcome = welcome?.stage === "ask" && !!me?.verified
   useEffect(() => {
-    if (resumeWelcome) navigate({ to: "/welcome" });
-  }, [resumeWelcome, navigate]);
+    if (resumeWelcome) navigate({ to: "/welcome" })
+  }, [resumeWelcome, navigate])
 
   useEffect(() => {
-    if (status === "anonymous") navigate({ to: "/login" });
-  }, [status, navigate]);
+    if (status === "anonymous") navigate({ to: "/login" })
+  }, [status, navigate])
 
   if (status === "loading" || status === "anonymous") {
     return (
       <div className="grid min-h-svh place-items-center">
         <Loader2Icon className="size-6 animate-spin text-muted-foreground" />
       </div>
-    );
+    )
   }
   if (me && !me.verified) {
     return (
@@ -176,68 +170,58 @@ function AppLayout() {
           <VerifyEmail />
         </div>
       </div>
-    );
+    )
   }
-  if (resumeWelcome) return null;
-  if (confirming) return <PlanScreen confirming />;
-  if (status === "locked") return <UnlockScreen />;
+  if (resumeWelcome) return null
+  if (confirming) return <PlanScreen confirming />
+  if (status === "locked") return <UnlockScreen />
   if (welcome?.stage === "unbox" && canWrite(me)) {
     return (
       <Unbox
         welcome={welcome}
         onDone={() => {
-          saveWelcome(null);
-          setWelcome(null);
-          navigate({ to: "/drive" });
+          saveWelcome(null)
+          setWelcome(null)
+          navigate({ to: "/drive" })
         }}
       />
-    );
+    )
   }
 
   return (
     <div
       className={cn(
         "min-h-svh md:grid md:transition-[grid-template-columns] md:duration-300 md:ease-[cubic-bezier(0.32,0.72,0,1)]",
-        collapsed ? "md:grid-cols-[6rem_1fr]" : "md:grid-cols-[17.5rem_1fr]",
+        collapsed ? "md:grid-cols-[6rem_1fr]" : "md:grid-cols-[17.5rem_1fr]"
       )}
     >
       <Sidebar collapsed={collapsed} onToggle={toggleCollapsed} />
       <div className="flex min-h-svh min-w-0 flex-col">
         <MobileTopBar />
         <main className="flex-1 pb-[var(--tab-bar-h,6rem)] md:pb-0">
-          {!canWrite(me) &&
-            (me?.billing?.plan || me?.billing?.deleteAt) &&
-            pathname !== "/settings" && <ReadOnlyBanner />}
+          {!canWrite(me) && (me?.billing?.plan || me?.billing?.deleteAt) && pathname !== "/settings" && <ReadOnlyBanner />}
           <Outlet />
         </main>
       </div>
       <MobileTabBar />
       <InstallPrompt />
     </div>
-  );
+  )
 }
 
 /** Text that folds away with the sidebar: it stays in place and is clipped, so nothing jumps. */
-function Fold({
-  collapsed,
-  className,
-  children,
-}: {
-  collapsed: boolean;
-  className?: string;
-  children: React.ReactNode;
-}) {
+function Fold({ collapsed, className, children }: { collapsed: boolean; className?: string; children: React.ReactNode }) {
   return (
     <span
       className={cn(
         "min-w-0 whitespace-nowrap transition-opacity duration-200",
         collapsed ? "opacity-0" : "opacity-100 delay-100",
-        className,
+        className
       )}
     >
       {children}
     </span>
-  );
+  )
 }
 
 function NavItem({
@@ -246,10 +230,10 @@ function NavItem({
   icon: Icon,
   collapsed,
 }: {
-  to: string;
-  label: string;
-  icon: (props: { className?: string }) => React.ReactNode;
-  collapsed: boolean;
+  to: string
+  label: string
+  icon: (props: { className?: string }) => React.ReactNode
+  collapsed: boolean
 }) {
   return (
     <Link
@@ -266,22 +250,20 @@ function NavItem({
       <Icon className="size-6 opacity-60 grayscale transition-[opacity,filter] duration-200 group-hover:opacity-100 group-hover:grayscale-0 group-data-[status=active]:opacity-100 group-data-[status=active]:grayscale-0" />
       <Fold collapsed={collapsed}>{label}</Fold>
     </Link>
-  );
+  )
 }
 
 function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => void }) {
-  const { me, logout } = useSession();
-  const { theme, setTheme } = useTheme();
-  const { t, lang, setLang } = useI18n();
-  const install = useInstall();
-  const { data } = useDrive();
-  const usage = data?.usage ?? (me ? { used: me.used, quota: me.quota } : null);
-  const toggleLabel = collapsed ? t("Expand sidebar") : t("Collapse sidebar");
-  const Toggle = collapsed ? ChevronRightIcon : ChevronLeftIcon;
-  const handle = me?.email.split("@")[0] ?? "";
-  const used = usage
-    ? t("{used} of {total}", { used: formatBytes(usage.used), total: formatBytes(usage.quota) })
-    : "";
+  const { me, logout } = useSession()
+  const { theme, setTheme } = useTheme()
+  const { t, lang, setLang } = useI18n()
+  const install = useInstall()
+  const { data } = useDrive()
+  const usage = data?.usage ?? (me ? { used: me.used, quota: me.quota } : null)
+  const toggleLabel = collapsed ? t("Expand sidebar") : t("Collapse sidebar")
+  const Toggle = collapsed ? ChevronRightIcon : ChevronLeftIcon
+  const handle = me?.email.split("@")[0] ?? ""
+  const used = usage ? t("{used} of {total}", { used: formatBytes(usage.used), total: formatBytes(usage.quota) }) : ""
   return (
     <aside className="sticky top-0 hidden h-svh min-w-0 p-3 md:block">
       <div className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border bg-sidebar p-3">
@@ -308,7 +290,7 @@ function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => 
               title={collapsed ? used : undefined}
               className={cn(
                 "mb-2 grid h-[4.75rem] content-center overflow-hidden rounded-xl transition-colors duration-300",
-                collapsed ? "px-0" : "bg-muted px-3",
+                collapsed ? "px-0" : "bg-muted px-3"
               )}
             >
               {collapsed ? (
@@ -321,15 +303,8 @@ function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => 
                       {percentOf(usage.used, usage.quota)}%
                     </span>
                   </div>
-                  <SegmentedUsage
-                    used={usage.used}
-                    quota={usage.quota}
-                    segments={22}
-                    className="mt-2 h-3"
-                  />
-                  <p className="mt-1.5 truncate text-[0.6875rem] text-muted-foreground tabular-nums">
-                    {used}
-                  </p>
+                  <SegmentedUsage used={usage.used} quota={usage.quota} segments={22} className="mt-2 h-3" />
+                  <p className="mt-1.5 truncate text-[0.6875rem] text-muted-foreground tabular-nums">{used}</p>
                 </>
               )}
             </div>
@@ -353,9 +328,7 @@ function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => 
                 </span>
                 <Fold collapsed={collapsed} className="flex-1">
                   <span className="block truncate text-sm font-medium">{handle}</span>
-                  <span className="block truncate text-xs text-muted-foreground">
-                    {t("Unlocked")}
-                  </span>
+                  <span className="block truncate text-xs text-muted-foreground">{t("Unlocked")}</span>
                 </Fold>
                 <Fold collapsed={collapsed}>
                   <ChevronsUpDownIcon className="size-4 shrink-0 text-muted-foreground" />
@@ -379,9 +352,7 @@ function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => 
                 </div>
               </div>
               <DropdownMenuSeparator />
-              <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">
-                {t("Theme")}
-              </DropdownMenuLabel>
+              <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">{t("Theme")}</DropdownMenuLabel>
               <DropdownMenuRadioGroup value={theme} onValueChange={(v) => setTheme(v as Theme)}>
                 <DropdownMenuRadioItem value="light">
                   <SunIcon /> {t("Light")}
@@ -394,9 +365,7 @@ function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => 
               <DropdownMenuSub>
                 <DropdownMenuSubTrigger>
                   <LanguagesIcon /> {t("Language")}
-                  <span className="ml-auto text-xs text-muted-foreground">
-                    {LANGS.find((l) => l.value === lang)?.label}
-                  </span>
+                  <span className="ml-auto text-xs text-muted-foreground">{LANGS.find((l) => l.value === lang)?.label}</span>
                 </DropdownMenuSubTrigger>
                 <DropdownMenuSubContent>
                   <DropdownMenuRadioGroup value={lang} onValueChange={(v) => setLang(v as Lang)}>
@@ -431,12 +400,12 @@ function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => 
         <Toggle className="size-3.5" />
       </button>
     </aside>
-  );
+  )
 }
 
 function MobileTopBar() {
-  const { t } = useI18n();
-  const install = useInstall();
+  const { t } = useI18n()
+  const install = useInstall()
   // No account menu here: Settings, one tap away in the tab bar, holds the account.
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center justify-between bg-background/80 px-4 backdrop-blur-xl md:hidden">
@@ -444,38 +413,30 @@ function MobileTopBar() {
       <div className="flex items-center gap-1">
         <PreferencesMenu />
         {install.canShowHint && (
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={install.openInstall}
-            aria-label={t("Install the app")}
-            className="rounded-full"
-          >
+          <Button variant="ghost" size="icon" onClick={install.openInstall} aria-label={t("Install the app")} className="rounded-full">
             <SmartphoneIcon />
           </Button>
         )}
       </div>
     </header>
-  );
+  )
 }
 
 function MobileTabBar() {
-  const { t } = useI18n();
+  const { t } = useI18n()
   // Pages size themselves around the bar (settings fits the screen exactly), so its height is shared.
-  const bar = useRef<HTMLElement>(null);
+  const bar = useRef<HTMLElement>(null)
   useEffect(() => {
-    const el = bar.current;
-    if (!el) return;
-    const root = document.documentElement;
-    const ro = new ResizeObserver(() =>
-      root.style.setProperty("--tab-bar-h", el.offsetHeight ? `${el.offsetHeight}px` : "0px"),
-    );
-    ro.observe(el);
+    const el = bar.current
+    if (!el) return
+    const root = document.documentElement
+    const ro = new ResizeObserver(() => root.style.setProperty("--tab-bar-h", el.offsetHeight ? `${el.offsetHeight}px` : "0px"))
+    ro.observe(el)
     return () => {
-      ro.disconnect();
-      root.style.removeProperty("--tab-bar-h");
-    };
-  }, []);
+      ro.disconnect()
+      root.style.removeProperty("--tab-bar-h")
+    }
+  }, [])
   return (
     <nav
       ref={bar}
@@ -494,38 +455,32 @@ function MobileTabBar() {
                 <span
                   className={cn(
                     "grid h-7 w-12 place-items-center rounded-full transition-colors",
-                    isActive && "bg-secondary text-secondary-foreground",
+                    isActive && "bg-secondary text-secondary-foreground"
                   )}
                 >
                   <Icon className="size-6" />
                 </span>
                 {/* The bar is narrow: one word each. */}
-                <span className="max-w-full truncate px-0.5">
-                  {t("short" in rest ? rest.short : label)}
-                </span>
+                <span className="max-w-full truncate px-0.5">{t("short" in rest ? rest.short : label)}</span>
               </>
             )}
           </Link>
         ))}
       </div>
     </nav>
-  );
+  )
 }
 
 function ReadOnlyBanner() {
-  const { t } = useI18n();
-  const { me } = useSession();
-  const deleteAt = me?.billing?.deleteAt;
+  const { t } = useI18n()
+  const { me } = useSession()
+  const deleteAt = me?.billing?.deleteAt
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b bg-coral-soft px-4 py-3 text-sm sm:px-8">
       <p>
         <span className="font-medium">{t("Your plan has ended.")}</span>{" "}
-        {t(
-          "Your drive is read-only and its links are paused: you can still download and delete, but not add.",
-        )}
-        {deleteAt
-          ? ` ${t("Unless you renew, your files are deleted on {date}.", { date: shortDate(deleteAt) })}`
-          : ""}
+        {t("Your drive is read-only and its links are paused: you can still download and delete, but not add.")}
+        {deleteAt ? ` ${t("Unless you renew, your files are deleted on {date}.", { date: shortDate(deleteAt) })}` : ""}
       </p>
       <Button size="sm" asChild>
         <Link to="/settings" search={{ tab: "billing" }}>
@@ -533,13 +488,13 @@ function ReadOnlyBanner() {
         </Link>
       </Button>
     </div>
-  );
+  )
 }
 
 function PlanScreen({ confirming }: { confirming?: boolean }) {
-  const { me, logout } = useSession();
-  const { t } = useI18n();
-  const plans = usePlans();
+  const { me, logout } = useSession()
+  const { t } = useI18n()
+  const plans = usePlans()
   return (
     <div className="relative grid min-h-svh place-items-center px-4 py-12">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -559,22 +514,16 @@ function PlanScreen({ confirming }: { confirming?: boolean }) {
           <div className="grid justify-items-center gap-4 text-center">
             <LogoMark className="size-12" />
             <div>
-              <h1 className="text-3xl font-medium sm:text-4xl">
-                {t("Choose the size of your drive")}
-              </h1>
+              <h1 className="text-3xl font-medium sm:text-4xl">{t("Choose the size of your drive")}</h1>
               <p className="mx-auto mt-2 max-w-md text-sm text-pretty text-muted-foreground">
-                {t(
-                  "Your account is ready. Pick a plan to open your drive; you can change or cancel it at any time.",
-                )}
+                {t("Your account is ready. Pick a plan to open your drive; you can change or cancel it at any time.")}
               </p>
             </div>
           </div>
           {plans ? (
             <PlanCheckout />
           ) : (
-            <p className="text-center text-sm text-muted-foreground">
-              {t("Plans are unavailable right now. Please try again shortly.")}
-            </p>
+            <p className="text-center text-sm text-muted-foreground">{t("Plans are unavailable right now. Please try again shortly.")}</p>
           )}
           <PlanFinePrint className="mx-auto max-w-xl text-center" />
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
@@ -585,44 +534,39 @@ function PlanScreen({ confirming }: { confirming?: boolean }) {
             <Link to="/settings" className="hover:text-foreground">
               {t("Settings")}
             </Link>
-            <button
-              type="button"
-              onClick={() => logout()}
-              className="cursor-pointer hover:text-foreground"
-            >
+            <button type="button" onClick={() => logout()} className="cursor-pointer hover:text-foreground">
               {t("Sign out")}
             </button>
           </div>
         </div>
       )}
     </div>
-  );
+  )
 }
 
 function UnlockScreen() {
-  const { me, unlock, logout } = useSession();
-  const { t } = useI18n();
-  const [password, setPassword] = useState("");
-  const [remember, setRemember] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [opened, setOpened] = useState(false);
+  const { me, unlock, logout } = useSession()
+  const { t } = useI18n()
+  const [password, setPassword] = useState("")
+  const [remember, setRemember] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [opened, setOpened] = useState(false)
 
   const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setBusy(true);
+    e.preventDefault()
+    setBusy(true)
     try {
       await unlock(password, remember, async () => {
         // The lock swings open before the drive takes its place.
-        setOpened(true);
-        if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-          await new Promise((r) => setTimeout(r, 750));
-      });
+        setOpened(true)
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) await new Promise((r) => setTimeout(r, 750))
+      })
     } catch (err) {
-      toast.error((err as Error).message);
-      setPassword("");
-      setBusy(false);
+      toast.error((err as Error).message)
+      setPassword("")
+      setBusy(false)
     }
-  };
+  }
 
   return (
     <div className="relative flex min-h-svh flex-col overflow-hidden">
@@ -640,7 +584,7 @@ function UnlockScreen() {
               className={cn(
                 "pointer-events-none absolute top-1/2 left-1/2 size-[26rem] -translate-x-1/2 -translate-y-1/2 rounded-full transition-[opacity,scale] duration-700 ease-out motion-reduce:transition-none",
                 "bg-[radial-gradient(closest-side,color-mix(in_oklch,var(--lime)_30%,transparent),color-mix(in_oklch,var(--mint)_24%,transparent)_55%,transparent)]",
-                opened ? "scale-110 opacity-100" : "scale-90 opacity-60",
+                opened ? "scale-110 opacity-100" : "scale-90 opacity-60"
               )}
             />
             <div className="absolute inset-0">
@@ -650,7 +594,7 @@ function UnlockScreen() {
                 className={cn(
                   "absolute inset-0 size-full object-contain transition-opacity duration-300 motion-reduce:transition-none",
                   opened && "opacity-0",
-                  busy && !opened && "animate-pulse",
+                  busy && !opened && "animate-pulse"
                 )}
               />
               <img
@@ -658,16 +602,11 @@ function UnlockScreen() {
                 alt=""
                 className={cn(
                   "absolute inset-0 size-full object-contain transition-[opacity,scale] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
-                  opened
-                    ? "scale-100 opacity-100 duration-700"
-                    : "scale-[1.16] opacity-0 duration-300",
+                  opened ? "scale-100 opacity-100 duration-700" : "scale-[1.16] opacity-0 duration-300"
                 )}
               />
             </div>
-            <div
-              aria-hidden
-              className="absolute -bottom-2 left-1/2 h-4 w-28 -translate-x-1/2 rounded-full bg-foreground/10 blur-xl"
-            />
+            <div aria-hidden className="absolute -bottom-2 left-1/2 h-4 w-28 -translate-x-1/2 rounded-full bg-foreground/10 blur-xl" />
           </div>
 
           <div className="mt-8 animate-rise [animation-delay:80ms]">
@@ -694,13 +633,7 @@ function UnlockScreen() {
               <Switch checked={remember} onCheckedChange={setRemember} disabled={busy} />
             </label>
             <Button size="lg" type="submit" disabled={busy} className="mt-1 h-12">
-              {busy && !opened ? (
-                <Loader2Icon className="animate-spin" />
-              ) : opened ? (
-                <LockKeyholeOpenIcon />
-              ) : (
-                <LockKeyholeIcon />
-              )}
+              {busy && !opened ? <Loader2Icon className="animate-spin" /> : opened ? <LockKeyholeOpenIcon /> : <LockKeyholeIcon />}
               {opened ? t("Unlocked") : busy ? t("Unlocking…") : t("Unlock")}
             </Button>
           </div>
@@ -716,5 +649,5 @@ function UnlockScreen() {
         </form>
       </main>
     </div>
-  );
+  )
 }
