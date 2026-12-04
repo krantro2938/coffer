@@ -44,13 +44,17 @@ export function ResponsiveDialog({
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent className="rounded-t-3xl">
-        <DrawerHeader className="text-left">
-          <DrawerTitle className="min-w-0 text-lg font-medium tracking-tight break-words">{title}</DrawerTitle>
-          {description && <DrawerDescription>{description}</DrawerDescription>}
-        </DrawerHeader>
-        <div className="min-w-0 overflow-y-auto px-4 pb-2">{children}</div>
-        {footer && <DrawerFooter className="pb-[max(1rem,env(safe-area-inset-bottom))]">{footer}</DrawerFooter>}
-        {!footer && <div className="pb-[max(1rem,env(safe-area-inset-bottom))]" />}
+        {/* One scroll for the whole sheet: with the keyboard up, the title and buttons scroll away
+            instead of leaving the form a sliver between them. */}
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+          <DrawerHeader className="text-left">
+            <DrawerTitle className="min-w-0 text-lg font-medium tracking-tight break-words">{title}</DrawerTitle>
+            {description && <DrawerDescription>{description}</DrawerDescription>}
+          </DrawerHeader>
+          <div className="min-w-0 px-4 pb-2">{children}</div>
+          {footer && <DrawerFooter className="pb-[max(1rem,env(safe-area-inset-bottom))]">{footer}</DrawerFooter>}
+          {!footer && <div className="pb-[max(1rem,env(safe-area-inset-bottom))]" />}
+        </div>
       </DrawerContent>
     </Drawer>
   )

@@ -5,16 +5,50 @@ import { cn } from "cn"
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
 import { CheckIcon, ChevronRightIcon } from "lucide-react"
 
-function DropdownMenu({ ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) {
-  return <DropdownMenuPrimitive.Root data-slot="dropdown-menu" {...props} />
+const OpenContext = React.createContext<{ open: boolean; setOpen: (open: boolean) => void } | null>(null)
+
+function DropdownMenu({ open: openProp, defaultOpen, onOpenChange, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) {
+  const [own, setOwn] = React.useState(defaultOpen ?? false)
+  const open = openProp ?? own
+  const setOpen = React.useCallback(
+    (o: boolean) => {
+      if (openProp === undefined) setOwn(o)
+      onOpenChange?.(o)
+    },
+    [openProp, onOpenChange]
+  )
+  return (
+    <OpenContext.Provider value={{ open, setOpen }}>
+      <DropdownMenuPrimitive.Root data-slot="dropdown-menu" open={open} onOpenChange={setOpen} {...props} />
+    </OpenContext.Provider>
+  )
 }
 
 function DropdownMenuPortal({ ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Portal>) {
   return <DropdownMenuPrimitive.Portal data-slot="dropdown-menu-portal" {...props} />
 }
 
-function DropdownMenuTrigger({ ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Trigger>) {
-  return <DropdownMenuPrimitive.Trigger data-slot="dropdown-menu-trigger" {...props} />
+/** A mouse opens the menu on press, as Radix does. A finger opens it only on a tap: Radix would open
+ *  it on touch-down, so a scroll that happened to start on the trigger popped the menu open. */
+function DropdownMenuTrigger({ onPointerDown, onClick, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Trigger>) {
+  const ctx = React.useContext(OpenContext)
+  const touch = React.useRef(false)
+  return (
+    <DropdownMenuPrimitive.Trigger
+      data-slot="dropdown-menu-trigger"
+      onPointerDown={(e) => {
+        onPointerDown?.(e)
+        touch.current = e.pointerType !== "mouse"
+        if (touch.current && ctx) e.preventDefault()
+      }}
+      onClick={(e) => {
+        onClick?.(e)
+        if (touch.current && ctx && !e.defaultPrevented) ctx.setOpen(!ctx.open)
+        touch.current = false
+      }}
+      {...props}
+    />
+  )
 }
 
 function DropdownMenuContent({

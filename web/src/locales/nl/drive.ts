@@ -42,6 +42,7 @@ const messages: Messages = {
   Dismiss: "Sluiten",
   "Decrypting {name}…": "{name} ontsleutelen…",
   "Download ready": "Download klaar",
+  "Download .zip": ".zip downloaden",
   "Download as .zip": "Downloaden als .zip",
   "Move to…": "Verplaatsen naar…",
   "Note updated": "Notitie bijgewerkt",

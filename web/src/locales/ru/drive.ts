@@ -42,6 +42,7 @@ const messages: Messages = {
   Dismiss: "Закрыть",
   "Decrypting {name}…": "Расшифровка «{name}»…",
   "Download ready": "Файл готов",
+  "Download .zip": "Скачать .zip",
   "Download as .zip": "Скачать архивом .zip",
   "Move to…": "Переместить в…",
   "Note updated": "Заметка обновлена",

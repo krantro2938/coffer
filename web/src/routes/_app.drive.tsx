@@ -247,10 +247,13 @@ function DrivePage() {
   const folderMenu = (f: DFolder) => (
     <>
       <DropdownMenuItem onClick={() => setSharing({ type: "folder", folder: f })}>
-        <Link2Icon /> {t("Share folder")}
+        {/* Phones: the short words, the menu is narrow there. */}
+        <Link2Icon /> <span className="sm:hidden">{t("Share")}</span>
+        <span className="max-sm:hidden">{t("Share folder")}</span>
       </DropdownMenuItem>
       <DropdownMenuItem onClick={() => zipFolder(f)}>
-        <FileArchiveIcon /> {t("Download as .zip")}
+        <FileArchiveIcon /> <span className="sm:hidden">{t("Download .zip")}</span>
+        <span className="max-sm:hidden">{t("Download as .zip")}</span>
       </DropdownMenuItem>
       <DropdownMenuItem onClick={() => setDialog({ t: "renameFolder", f })}>
         <PencilIcon /> {t("Rename")}
@@ -276,7 +279,7 @@ function DrivePage() {
 
   return (
     <div
-      className="relative mx-auto flex min-h-full max-w-6xl flex-col px-4 py-6 sm:px-8 sm:py-8"
+      className="relative mx-auto flex min-h-full max-w-6xl flex-col px-4 py-6 max-md:pb-20 sm:px-8 sm:py-8"
       onDragEnter={(e) => {
         if (!e.dataTransfer.types.includes("Files")) return
         dragDepth.current++

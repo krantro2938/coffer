@@ -187,34 +187,241 @@ function SettingsPage() {
   const tabs = TABS.filter((tab) => tab !== "billing" || !!me?.billing)
   const tab = tabs.includes(search.tab as Tab) ? (search.tab as Tab) : "account"
   const go = (v: Tab) => navigate({ to: "/settings", search: { tab: v }, replace: true })
-  // Phones: a sideways swipe anywhere on the page moves to the next or previous tab.
-  const swipe = useRef<{ x: number; y: number } | null>(null)
+
+  // Phones: the tabs sit side by side and follow the finger. The panel on screen is kept here so a
+  // finished swipe can show the next tab in the same frame the strip snaps back, before the URL catches up.
+  const [shown, setShown] = useState(tab)
+  const [seen, setSeen] = useState(tab)
+  const [swiped, setSwiped] = useState(false)
+  if (seen !== tab) {
+    setSeen(tab)
+    if (shown !== tab) {
+      setShown(tab)
+      setSwiped(false)
+    }
+  }
+  const index = Math.max(0, tabs.indexOf(shown))
+  const viewport = useRef<HTMLDivElement>(null)
+  const drag = useRef<{ x: number; y: number; t: number; axis: "x" | "y" | null } | null>(null)
+  const pending = useRef<Tab | null>(null)
+  const [dx, setDx] = useState(0)
+  const [settling, setSettling] = useState(false)
+  const gap = 32
   const onTouchStart = (e: React.TouchEvent) => {
     const el = e.target as HTMLElement
-    swipe.current =
-      e.touches.length === 1 && !el.closest("input, textarea, [role=slider], [data-no-swipe]")
-        ? { x: e.touches[0].clientX, y: e.touches[0].clientY }
-        : null
+    if (settling || e.touches.length !== 1 || el.closest("input, textarea, [role=slider], [data-no-swipe]")) return
+    drag.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: e.timeStamp, axis: null }
+  }
+  const onTouchMove = (e: React.TouchEvent) => {
+    const d = drag.current
+    if (!d) return
+    const mx = e.touches[0].clientX - d.x
+    const my = e.touches[0].clientY - d.y
+    if (!d.axis) {
+      if (Math.abs(mx) < 8 && Math.abs(my) < 8) return
+      d.axis = Math.abs(mx) > Math.abs(my) ? "x" : "y"
+    }
+    if (d.axis !== "x") return
+    // Past the first or last tab it gives a little, then pulls back.
+    const beyond = !tabs[index + (mx < 0 ? 1 : -1)]
+    setDx(beyond ? mx / 4 : mx)
   }
   const onTouchEnd = (e: React.TouchEvent) => {
-    const start = swipe.current
-    swipe.current = null
-    if (!start) return
-    const dx = e.changedTouches[0].clientX - start.x
-    const dy = e.changedTouches[0].clientY - start.y
-    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return
-    const next = tabs[tabs.indexOf(tab) + (dx < 0 ? 1 : -1)]
-    if (next) go(next)
+    const d = drag.current
+    drag.current = null
+    if (!d || d.axis !== "x") return
+    const mx = e.changedTouches[0].clientX - d.x
+    const width = viewport.current?.clientWidth ?? window.innerWidth
+    const fast = Math.abs(mx) > 40 && e.timeStamp - d.t < 250
+    const next = tabs[index + (mx < 0 ? 1 : -1)]
+    if (next && (Math.abs(mx) > width / 4 || fast)) {
+      pending.current = next
+      setSettling(true)
+      setDx(mx < 0 ? -(width + gap) : width + gap)
+    } else if (dx !== 0) {
+      // Back into place. (Already there, no transition would run to end the settling.)
+      pending.current = null
+      setSettling(true)
+      setDx(0)
+    }
+  }
+  const onSettled = (e: React.TransitionEvent) => {
+    if (e.target !== e.currentTarget) return
+    const next = pending.current
+    pending.current = null
+    setSettling(false)
+    setDx(0)
+    if (next) {
+      setShown(next)
+      setSwiped(true)
+      go(next)
+    }
   }
 
+  const panel = (which: Tab) => (
+    <>
+      {which === "account" && (
+        <>
+          <StorageCard usage={usage} />
+
+          <Section flat title="Profile" icon={UserRoundIcon}>
+            <div className="flex items-center gap-3.5">
+              <span className="grid size-12 place-items-center rounded-full bg-secondary text-lg font-medium text-secondary-foreground uppercase">
+                {me?.email[0]}
+              </span>
+              <div className="min-w-0">
+                <p className="truncate font-medium">{me?.email}</p>
+                <p className="text-sm text-muted-foreground">{t("Member since {date}", { date: me ? shortDate(me.createdAt) : "—" })}</p>
+              </div>
+            </div>
+          </Section>
+
+          <Section
+            flat
+            title="Email"
+            icon={MailIcon}
+            description="We only ever say how many files arrived. Their names are encrypted, so we can't say which."
+          >
+            <ArrivalEmails />
+          </Section>
+
+          <Section
+            flat
+            title="Signed-in browsers"
+            icon={LaptopIcon}
+            description="Everywhere this account is signed in. Signing one out does not affect the others."
+          >
+            <Sessions />
+          </Section>
+
+          <Section
+            flat
+            title="This device"
+            icon={LockIcon}
+            description="Locking forgets the key on this device; signing out also ends the session."
+          >
+            <div className="flex flex-wrap gap-2">
+              <Button variant="outline" onClick={() => lock()}>
+                <LockIcon /> {t("Lock now")}
+              </Button>
+              <Button variant="outline" onClick={() => logout()}>
+                <LogOutIcon /> {t("Sign out")}
+              </Button>
+              {install.canShowHint && (
+                <Button variant="outline" onClick={install.openInstall} className={cn(!install.available && "md:hidden")}>
+                  <SmartphoneIcon className="md:hidden" />
+                  <MonitorDownIcon className="max-md:hidden" /> {t("Install the app")}
+                </Button>
+              )}
+            </div>
+          </Section>
+
+          <Section flat title="Danger zone" icon={AlertTriangleIcon}>
+            <DeleteAccount />
+          </Section>
+        </>
+      )}
+      {which === "security" && (
+        <>
+          <Section title="Password" icon={KeyRoundIcon}>
+            <ChangePassword />
+          </Section>
+
+          <Section title="Encryption" icon={ShieldCheckIcon}>
+            <dl className="grid gap-px overflow-hidden rounded-2xl bg-muted text-sm sm:grid-cols-2">
+              {[
+                ["Content", "AES-256-GCM, 4 MB chunks"],
+                ["Password", "Argon2id · 64 MiB · 3 passes"],
+                ["Key hierarchy", "Master key → per-file keys"],
+                ["Names & folders", "Encrypted with your master key"],
+              ].map(([k, v]) => (
+                <div key={k} className="bg-background/60 p-4">
+                  <dt className="text-xs text-muted-foreground">{t(k)}</dt>
+                  <dd className="mt-1 font-medium">{t(v)}</dd>
+                </div>
+              ))}
+            </dl>
+          </Section>
+        </>
+      )}
+      {which === "billing" && (
+        <>
+          <Section flat wide id="plan" icon={CreditCardIcon} title="Plan">
+            <PlanSettings />
+          </Section>
+        </>
+      )}
+      {which === "appearance" && (
+        <>
+          <Section title="Appearance" icon={PaletteIcon}>
+            <ToggleGroup
+              type="single"
+              value={theme}
+              onValueChange={(v) => v && setTheme(v as Theme)}
+              variant="default"
+              className="w-full sm:w-auto"
+            >
+              <ToggleGroupItem
+                value="light"
+                className="flex-1 gap-2 bg-background/50 px-4 hover:bg-background data-[state=on]:bg-background data-[state=on]:shadow-sm"
+              >
+                <SunIcon /> {t("Light")}
+              </ToggleGroupItem>
+              <ToggleGroupItem
+                value="dark"
+                className="flex-1 gap-2 bg-background/50 px-4 hover:bg-background data-[state=on]:bg-background data-[state=on]:shadow-sm"
+              >
+                <MoonIcon /> {t("Dark")}
+              </ToggleGroupItem>
+            </ToggleGroup>
+          </Section>
+
+          <Section title="Language" icon={LanguagesIcon}>
+            <ToggleGroup
+              type="single"
+              value={lang}
+              onValueChange={(v) => v && setLang(v as Lang)}
+              variant="default"
+              spacing={2}
+              className="w-full flex-wrap sm:w-auto"
+            >
+              {LANGS.map((l) => (
+                <ToggleGroupItem
+                  key={l.value}
+                  value={l.value}
+                  className="gap-2 bg-background/50 px-4 hover:bg-background data-[state=on]:bg-background data-[state=on]:shadow-sm"
+                >
+                  {l.label}
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
+          </Section>
+        </>
+      )}
+    </>
+  )
+
   return (
-    <div className="mx-auto min-h-full max-w-4xl px-4 py-6 sm:px-8 sm:py-8" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+    <div
+      className="mx-auto min-h-full max-w-4xl px-4 py-6 sm:px-8 sm:py-8"
+      onTouchStart={onTouchStart}
+      onTouchMove={onTouchMove}
+      onTouchEnd={onTouchEnd}
+      onTouchCancel={() => {
+        if (drag.current?.axis === "x" && dx !== 0) {
+          pending.current = null
+          setSettling(true)
+          setDx(0)
+        }
+        drag.current = null
+      }}
+    >
       <p className="eyebrow">{t("Account")}</p>
       <h1 className="mt-1 mb-6 text-3xl font-medium">{t("Settings")}</h1>
 
       <div className="-mx-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
         <SlidingTabs
-          value={tab}
+          value={shown}
           onChange={(v) => go(v as Tab)}
           tabs={tabs.map((v) => ({ value: v, label: t(TAB_LABELS[v]) }))}
           // Phones: the bar spans the screen and the tabs share it.
@@ -222,145 +429,33 @@ function SettingsPage() {
         />
       </div>
 
-      <div key={tab} role="tabpanel" className="mt-4 animate-tab-in">
-        {tab === "account" && (
-          <>
-            <StorageCard usage={usage} />
-
-            <Section flat title="Profile" icon={UserRoundIcon}>
-              <div className="flex items-center gap-3.5">
-                <span className="grid size-12 place-items-center rounded-full bg-secondary text-lg font-medium text-secondary-foreground uppercase">
-                  {me?.email[0]}
-                </span>
-                <div className="min-w-0">
-                  <p className="truncate font-medium">{me?.email}</p>
-                  <p className="text-sm text-muted-foreground">{t("Member since {date}", { date: me ? shortDate(me.createdAt) : "—" })}</p>
-                </div>
-              </div>
-            </Section>
-
-            <Section
-              flat
-              title="Email"
-              icon={MailIcon}
-              description="We only ever say how many files arrived. Their names are encrypted, so we can't say which."
-            >
-              <ArrivalEmails />
-            </Section>
-
-            <Section
-              flat
-              title="Signed-in browsers"
-              icon={LaptopIcon}
-              description="Everywhere this account is signed in. Signing one out does not affect the others."
-            >
-              <Sessions />
-            </Section>
-
-            <Section
-              flat
-              title="This device"
-              icon={LockIcon}
-              description="Locking forgets the key on this device; signing out also ends the session."
-            >
-              <div className="flex flex-wrap gap-2">
-                <Button variant="outline" onClick={() => lock()}>
-                  <LockIcon /> {t("Lock now")}
-                </Button>
-                <Button variant="outline" onClick={() => logout()}>
-                  <LogOutIcon /> {t("Sign out")}
-                </Button>
-                {install.canShowHint && (
-                  <Button variant="outline" onClick={install.openInstall} className={cn(!install.available && "md:hidden")}>
-                    <SmartphoneIcon className="md:hidden" />
-                    <MonitorDownIcon className="max-md:hidden" /> {t("Install the app")}
-                  </Button>
-                )}
-              </div>
-            </Section>
-
-            <Section flat title="Danger zone" icon={AlertTriangleIcon}>
-              <DeleteAccount />
-            </Section>
-          </>
-        )}
-        {tab === "security" && (
-          <>
-            <Section title="Password" icon={KeyRoundIcon}>
-              <ChangePassword />
-            </Section>
-
-            <Section title="Encryption" icon={ShieldCheckIcon}>
-              <dl className="grid gap-px overflow-hidden rounded-2xl bg-muted text-sm sm:grid-cols-2">
-                {[
-                  ["Content", "AES-256-GCM, 4 MB chunks"],
-                  ["Password", "Argon2id · 64 MiB · 3 passes"],
-                  ["Key hierarchy", "Master key → per-file keys"],
-                  ["Names & folders", "Encrypted with your master key"],
-                ].map(([k, v]) => (
-                  <div key={k} className="bg-background/60 p-4">
-                    <dt className="text-xs text-muted-foreground">{t(k)}</dt>
-                    <dd className="mt-1 font-medium">{t(v)}</dd>
-                  </div>
-                ))}
-              </dl>
-            </Section>
-          </>
-        )}
-        {tab === "billing" && (
-          <>
-            <Section flat wide id="plan" icon={CreditCardIcon} title="Plan">
-              <PlanSettings />
-            </Section>
-          </>
-        )}
-        {tab === "appearance" && (
-          <>
-            <Section title="Appearance" icon={PaletteIcon}>
-              <ToggleGroup
-                type="single"
-                value={theme}
-                onValueChange={(v) => v && setTheme(v as Theme)}
-                variant="default"
-                className="w-full sm:w-auto"
+      <div ref={viewport} className="-mx-4 mt-2 -mb-2 [touch-action:pan-y] overflow-clip px-4 pt-2 pb-2">
+        <div
+          className="relative"
+          style={{
+            transform: dx ? `translateX(${dx}px)` : undefined,
+            transition: settling ? "transform 0.32s cubic-bezier(0.2, 0.9, 0.2, 1)" : undefined,
+          }}
+          onTransitionEnd={onSettled}
+        >
+          {[index - 1, index, index + 1].map((j) => {
+            const v = tabs[j]
+            if (!v) return null
+            const here = j === index
+            return (
+              <div
+                key={v}
+                role={here ? "tabpanel" : undefined}
+                aria-hidden={!here || undefined}
+                inert={!here}
+                className={cn(!here && "absolute inset-x-0 top-0", here && !swiped && "animate-tab-in")}
+                style={here ? undefined : { transform: `translateX(calc(${j - index} * (100% + ${gap}px)))` }}
               >
-                <ToggleGroupItem
-                  value="light"
-                  className="flex-1 gap-2 bg-background/50 px-4 hover:bg-background data-[state=on]:bg-background data-[state=on]:shadow-sm"
-                >
-                  <SunIcon /> {t("Light")}
-                </ToggleGroupItem>
-                <ToggleGroupItem
-                  value="dark"
-                  className="flex-1 gap-2 bg-background/50 px-4 hover:bg-background data-[state=on]:bg-background data-[state=on]:shadow-sm"
-                >
-                  <MoonIcon /> {t("Dark")}
-                </ToggleGroupItem>
-              </ToggleGroup>
-            </Section>
-
-            <Section title="Language" icon={LanguagesIcon}>
-              <ToggleGroup
-                type="single"
-                value={lang}
-                onValueChange={(v) => v && setLang(v as Lang)}
-                variant="default"
-                spacing={2}
-                className="w-full flex-wrap sm:w-auto"
-              >
-                {LANGS.map((l) => (
-                  <ToggleGroupItem
-                    key={l.value}
-                    value={l.value}
-                    className="gap-2 bg-background/50 px-4 hover:bg-background data-[state=on]:bg-background data-[state=on]:shadow-sm"
-                  >
-                    {l.label}
-                  </ToggleGroupItem>
-                ))}
-              </ToggleGroup>
-            </Section>
-          </>
-        )}
+                {panel(v)}
+              </div>
+            )
+          })}
+        </div>
       </div>
     </div>
   )

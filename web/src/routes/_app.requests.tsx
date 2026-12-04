@@ -6,6 +6,7 @@ import {
   CheckIcon,
   ChevronDownIcon,
   CopyIcon,
+  FileIcon,
   FilesIcon,
   FolderIcon,
   HardDriveIcon,
@@ -187,7 +188,7 @@ function RequestCard({ request: r }: { request: DRequest }) {
           </p>
           <p className="mt-0.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-1.5" title={tn(r.received, "{n} file received", "{n} files received")}>
-              <FilesIcon className="size-4" />
+              <FileIcon className="size-4" />
               {r.maxFiles !== null ? `${r.received} / ${r.maxFiles}` : r.received}
             </span>
             <span className="inline-flex items-center gap-1.5">

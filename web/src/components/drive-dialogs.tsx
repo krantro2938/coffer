@@ -647,19 +647,19 @@ export function ShareList({ shares, names }: { shares: DShare[]; names?: Map<str
                 )}
                 <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
                   <span
-                    className="inline-flex items-center gap-1.5"
-                    title={s.expiresAt ? t("expires {when}", { when: relativeTime(s.expiresAt) }) : t("no expiry")}
-                  >
-                    <TimerIcon className="size-3.5" />
-                    {s.expiresAt ? relativeTime(s.expiresAt) : t("no expiry")}
-                  </span>
-                  <span
                     className={cn("inline-flex items-center gap-1.5", s.maxViews === 1 && "text-coral")}
                     title={viewsLabel}
                     aria-label={viewsLabel}
                   >
                     {s.maxViews === 1 ? <FlameIcon className="size-3.5" /> : <EyeIcon className="size-3.5" />}
                     {s.maxViews ? `${s.views} / ${s.maxViews}` : s.views}
+                  </span>
+                  <span
+                    className="inline-flex items-center gap-1.5"
+                    title={s.expiresAt ? t("expires {when}", { when: relativeTime(s.expiresAt) }) : t("no expiry")}
+                  >
+                    <TimerIcon className="size-3.5" />
+                    {s.expiresAt ? relativeTime(s.expiresAt) : t("no expiry")}
                   </span>
                   {s.hasPassword && (
                     <span className="inline-flex items-center" title={t("password")} aria-label={t("password")}>
