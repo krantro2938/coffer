@@ -60,7 +60,7 @@ const messages: Messages = {
   "A drive takes files up to {size} each.": "С диском можно отправлять файлы до {size} каждый.",
   "Send files": "Отправить файлы",
   "File requests, no account for your clients": "Запрос файлов, без аккаунта для ваших клиентов",
-  "Collect documents from clients.": "Собирайте документы от клиентов.",
+  "Collect documents from clients": "Собирайте документы от клиентов",
   "Encrypted on their device, before upload.": "Шифруются на их устройстве ещё до загрузки.",
   "Send a link. Your client uploads from any browser, no account needed. Only you hold the key, so not even we can open what they send.":
     "Отправьте ссылку. Клиент загрузит файлы из любого браузера, без аккаунта. Ключ есть только у вас, поэтому даже мы не можем открыть то, что он присылает.",

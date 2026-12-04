@@ -59,7 +59,7 @@ const messages: Messages = {
   "A drive takes files up to {size} each.": "Een drive neemt bestanden aan tot {size} per stuk.",
   "Send files": "Bestanden versturen",
   "File requests, no account for your clients": "Bestanden opvragen, zonder account voor je klanten",
-  "Collect documents from clients.": "Verzamel documenten van klanten.",
+  "Collect documents from clients": "Verzamel documenten van klanten",
   "Encrypted on their device, before upload.": "Versleuteld op hun apparaat, nog vóór de upload.",
   "Send a link. Your client uploads from any browser, no account needed. Only you hold the key, so not even we can open what they send.":
     "Stuur een link. Je klant uploadt vanuit elke browser, zonder account. Alleen jij hebt de sleutel, dus zelfs wij kunnen niet openen wat er binnenkomt.",

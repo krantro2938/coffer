@@ -59,7 +59,7 @@ const messages: Messages = {
   "A drive takes files up to {size} each.": "Ein Laufwerk nimmt Dateien bis zu je {size} auf.",
   "Send files": "Dateien senden",
   "File requests, no account for your clients": "Dateianfragen, ohne Konto für Ihre Kunden",
-  "Collect documents from clients.": "Sammeln Sie Dokumente von Kunden ein.",
+  "Collect documents from clients": "Sammeln Sie Dokumente von Kunden ein",
   "Encrypted on their device, before upload.": "Verschlüsselt auf ihrem Gerät, noch vor dem Upload.",
   "Send a link. Your client uploads from any browser, no account needed. Only you hold the key, so not even we can open what they send.":
     "Senden Sie einen Link. Ihr Kunde lädt aus jedem Browser hoch, ohne Konto. Den Schlüssel haben nur Sie, daher können nicht einmal wir öffnen, was er sendet.",

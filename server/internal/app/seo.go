@@ -80,7 +80,7 @@ var sitemapOrder = []string{"/", "/security", "/receive", "/register", "/login",
 // noscriptHome is the home page in plain words, for readers that do not run
 // JavaScript: some crawlers, and every link-preview scraper.
 const noscriptHome = `<noscript><main style="max-width:40rem;margin:3rem auto;padding:0 1rem;font-family:system-ui,sans-serif;line-height:1.6">
-<h1>Collect documents from clients.</h1>
+<h1>Collect documents from clients</h1>
 <p>Coffer is an end-to-end encrypted way to request, send and keep files. Send a link, and your client uploads from any browser with no account. Files are encrypted in their browser with AES-256-GCM before they leave it, so the server stores only ciphertext: it cannot read a file or its name. It does see how large a file is and when it arrived.</p>
 <h2>Request files</h2>
 <p>Make an upload link, say what you need and by when, and set how many files it takes and when it closes. Your client opens it and drops their files in. The link can only upload: it cannot read, list or delete anything. For accountants collecting statements and IDs, lawyers collecting case documents, recruiters collecting CVs, landlords collecting applications, and teachers collecting coursework by a deadline.</p>

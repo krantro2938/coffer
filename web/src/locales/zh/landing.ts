@@ -59,7 +59,7 @@ const messages: Messages = {
   "A drive takes files up to {size} each.": "云盘单个文件最大可达 {size}。",
   "Send files": "发送文件",
   "File requests, no account for your clients": "文件请求，客户无需账户",
-  "Collect documents from clients.": "向客户收集文件。",
+  "Collect documents from clients": "向客户收集文件",
   "Encrypted on their device, before upload.": "上传之前，就在对方设备上加密。",
   "Send a link. Your client uploads from any browser, no account needed. Only you hold the key, so not even we can open what they send.":
     "发送一个链接。客户用任何浏览器上传，无需账户。密钥只在你手里，所以连我们也打不开他们发来的内容。",

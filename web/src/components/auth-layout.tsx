@@ -51,30 +51,56 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
   )
 }
 
+/** Always shown under a new password, and filled as it is typed: every character moves it. */
 export function PasswordStrength({ password }: { password: string }) {
   const { t } = useI18n()
   const score = strength(password)
+  const fill = Math.min(1, guessBits(password) / STRONG_BITS)
   const labels = ["Too short", "Weak", "Fair", "Good", "Strong"]
   const colors = ["bg-destructive", "bg-coral", "bg-coral", "bg-primary/70", "bg-primary"]
-  if (!password) return null
   return (
-    <div className="grid gap-1.5">
+    <div className="mt-1.5 grid gap-1.5">
       <div className="flex gap-1">
         {[0, 1, 2, 3].map((i) => (
-          <span key={i} className={`h-1 flex-1 rounded-full ${i < score ? colors[score] : "bg-muted"}`} />
+          <span key={i} className="h-1 flex-1 overflow-hidden rounded-full bg-muted">
+            <span
+              className={`block h-full rounded-full transition-[width,background-color] duration-200 ease-out ${colors[score]}`}
+              style={{ width: `${Math.max(0, Math.min(1, fill * 4 - i)) * 100}%` }}
+            />
+          </span>
         ))}
       </div>
-      <span className="text-xs text-muted-foreground">{t(labels[score])}</span>
+      <span className="text-xs text-muted-foreground">{password ? t(labels[score]) : t("Use at least 10 characters")}</span>
     </div>
   )
 }
 
+/** Where the meter is full: about what a random 14-character mix of letters, digits and symbols gives. */
+const STRONG_BITS = 80
+
+/** A rough count of the guesses needed, in bits: the alphabet the characters come from, raised to the
+ *  length, with repeats and runs (aaaa, 1234) counted for less. */
+function guessBits(pw: string): number {
+  if (!pw) return 0
+  let pool = 0
+  if (/[a-z]/.test(pw)) pool += 26
+  if (/[A-Z]/.test(pw)) pool += 26
+  if (/\d/.test(pw)) pool += 10
+  if (/[^a-zA-Z\d]/.test(pw)) pool += 33
+  let length = 0
+  for (let i = 0; i < pw.length; i++) {
+    const step = i > 0 ? pw.charCodeAt(i) - pw.charCodeAt(i - 1) : 2
+    length += step === 0 || Math.abs(step) === 1 ? 0.25 : 1
+  }
+  return length * Math.log2(pool)
+}
+
+/** 0 until the 10 characters a password needs, then 1 (weak) to 4 (strong). */
 export function strength(pw: string): number {
   if (pw.length < 10) return 0
-  let s = 1
-  if (pw.length >= 14) s++
-  if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) s++
-  if (/\d/.test(pw) && /[^\w]/.test(pw)) s++
-  if (pw.length >= 20) s = Math.max(s, 3)
-  return Math.min(s, 4)
+  const bits = guessBits(pw)
+  if (bits >= STRONG_BITS) return 4
+  if (bits >= 60) return 3
+  if (bits >= 45) return 2
+  return 1
 }

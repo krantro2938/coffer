@@ -63,7 +63,7 @@ function Hero() {
         <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-5 py-12 sm:px-10 sm:py-14 lg:grid-cols-[1.2fr_1fr] lg:gap-10 lg:px-14">
           <div>
             <h1 className="text-[2.25rem] leading-[1.02] font-semibold tracking-tight text-balance sm:text-5xl lg:text-[3rem] xl:text-[3.5rem]">
-              {t("Collect documents from clients.")}
+              {t("Collect documents from clients")}
             </h1>
             <p className="mt-6 max-w-lg text-base text-pretty text-hero-foreground/80 sm:text-lg">
               {t(
