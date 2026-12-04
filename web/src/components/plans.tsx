@@ -5,7 +5,7 @@ import { CheckIcon, Loader2Icon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { SlidingTabs } from "@/components/sliding-tabs"
 import { getConfig, type Billing, type Interval, type Plan } from "@/lib/api"
-import { formatAmount, formatPrice, monthsFree, priceFor, startCheckout } from "@/lib/billing"
+import { formatAmount, formatPrice, localPlans, monthsFree, priceFor, startCheckout } from "@/lib/billing"
 import { formatBytes } from "@/lib/format"
 import { currentLang, useI18n } from "@/lib/i18n"
 import { useSession } from "@/lib/session"
@@ -23,7 +23,8 @@ const DEFAULT_FREE_QUOTA = 300 * 1024 ** 2
 /** The paid drive sizes, or null where drives are free (or still loading). */
 export function usePlans(): Plan[] | null {
   const { data } = useQuery({ queryKey: ["config"], queryFn: getConfig, staleTime: Infinity })
-  return data?.plans?.length ? data.plans : null
+  const { lang } = useI18n()
+  return data?.plans?.length ? localPlans(data.plans, lang, data.plansOpen !== false) : null
 }
 
 /** Whether the listed plans can be bought; false while they are shown ahead of going on sale. */

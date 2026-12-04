@@ -5,14 +5,29 @@ export function formatPrice(p: Pick<Plan, "amount" | "currency">): string {
   return formatAmount(p.amount, p.currency)
 }
 
-/** An amount in minor units, always with two decimals: a price is not rounded to a whole unit. */
+/** An amount in minor units, with two decimals: a price is not rounded to a whole unit. Roubles are
+ *  priced in whole roubles, so they show none. */
 export function formatAmount(minor: number, currency: string): string {
+  const digits = currency === "RUB" && minor % 100 === 0 ? 0 : 2
   return new Intl.NumberFormat(currentLang(), {
     style: "currency",
     currency,
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
   }).format(minor / 100)
+}
+
+/** The monthly list price of each plan in roubles, in kopecks. A year is ten months, as in euros. */
+const RUB_MONTH: Record<string, number> = { starter: 49900, plus: 119900, pro: 199900 }
+
+/** Plans as a reader should see them: in Russian, priced in roubles. Only while the plans are not on
+ *  sale: once they are, the checkout's own currency is what is shown. */
+export function localPlans(plans: Plan[], lang: string, open: boolean): Plan[] {
+  if (open || lang !== "ru" || !plans.every((p) => RUB_MONTH[p.id])) return plans
+  return plans.map((p) => {
+    const month = RUB_MONTH[p.id]
+    return { ...p, currency: "RUB", amount: month, prices: { month, ...(p.prices.year ? { year: month * 10 } : {}) } }
+  })
 }
 
 /** What a plan costs for an interval, or null if it is not sold that way. */
