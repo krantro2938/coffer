@@ -5,7 +5,6 @@ import {
   BadgeCheckIcon,
   CheckCircle2Icon,
   CheckIcon,
-  InboxIcon,
   LinkIcon,
   Loader2Icon,
   LockKeyholeIcon,
@@ -155,15 +154,15 @@ function RequestPage() {
             {req && (
               <div className="grid gap-5 p-6 sm:p-8">
                 <div className="grid gap-4 text-center">
-                  <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-secondary text-secondary-foreground">
-                    <InboxIcon className="size-6" />
-                  </span>
                   <div className="min-w-0">
                     {req.owner && (
-                      <p className="mb-2 flex items-center justify-center gap-1.5 text-sm text-muted-foreground">
-                        <BadgeCheckIcon className="size-4 shrink-0 text-primary" />
-                        <span className="min-w-0 break-words">{t("From {email} · address confirmed", { email: req.owner })}</span>
-                      </p>
+                      <div className="mb-3 text-sm text-muted-foreground">
+                        <p className="flex items-center justify-center gap-1.5">
+                          <span className="min-w-0 break-words">{t("From {email}", { email: req.owner })}</span>
+                          <BadgeCheckIcon className="size-4 shrink-0 text-primary" />
+                        </p>
+                        <p className="mt-0.5 text-xs">{t("Address confirmed")}</p>
+                      </div>
                     )}
                     <h1 className="text-2xl font-medium break-words">{req.title || t("Send files securely")}</h1>
                     {req.note && <p className="mt-2 text-sm break-words whitespace-pre-wrap text-muted-foreground">{req.note}</p>}
@@ -300,19 +299,21 @@ function RequestPage() {
                   </>
                 )}
 
-                <p className="text-center text-xs text-muted-foreground">
-                  {t("No account needed.")}
-                  {req.expiresAt ? ` ${t("This link closes {when}.", { when: relativeTime(req.expiresAt) })}` : ""}
-                </p>
+                {req.expiresAt && (
+                  <p className="text-center text-xs text-muted-foreground">
+                    {t("This link closes {when}.", { when: relativeTime(req.expiresAt) })}
+                  </p>
+                )}
               </div>
             )}
           </div>
           {req && allSent && <GrowthNote text={t("Need files from someone yourself?")} label={t("Create a request link")} to="/register" />}
           {req && (
             <p className="mt-5 text-center text-xs text-hero-foreground/70">
-              <Link to="/security" className="underline underline-offset-2 hover:text-hero-foreground">
+              {/* A new tab: leaving this one would lose the files already picked. */}
+              <a href="/security" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-hero-foreground">
                 {t("How the encryption works")}
-              </Link>
+              </a>
             </p>
           )}
         </div>

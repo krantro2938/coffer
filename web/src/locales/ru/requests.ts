@@ -111,6 +111,8 @@ const messages: Messages = {
   "Show my email on the upload page": "Показывать мою почту на странице загрузки",
   "So they can see the request really comes from you. Turn it off for a link you post in public.":
     "Так получатель увидит, что запрос действительно от вас. Выключите для ссылки, которую публикуете открыто.",
+  "From {email}": "От {email}",
+  "Address confirmed": "Адрес подтверждён",
   "From {email} · address confirmed": "От {email} · адрес подтверждён",
   "Encrypted in your browser before they leave it. Only {email} can open them.":
     "Шифруются в вашем браузере до отправки. Открыть их сможет только {email}.",

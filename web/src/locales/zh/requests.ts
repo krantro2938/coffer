@@ -107,6 +107,8 @@ const messages: Messages = {
   "Show my email on the upload page": "在上传页面显示我的邮箱",
   "So they can see the request really comes from you. Turn it off for a link you post in public.":
     "这样对方能看出请求确实来自你。若链接要公开发布，请关闭此项。",
+  "From {email}": "来自 {email}",
+  "Address confirmed": "地址已验证",
   "From {email} · address confirmed": "来自 {email} · 地址已验证",
   "Encrypted in your browser before they leave it. Only {email} can open them.": "文件在离开你的浏览器之前就已加密。只有 {email} 能打开。",
 }

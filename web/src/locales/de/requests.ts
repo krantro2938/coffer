@@ -112,6 +112,8 @@ const messages: Messages = {
   "Show my email on the upload page": "Meine E-Mail-Adresse auf der Upload-Seite zeigen",
   "So they can see the request really comes from you. Turn it off for a link you post in public.":
     "Damit man sieht, dass die Anfrage wirklich von Ihnen kommt. Schalten Sie es für Links aus, die Sie öffentlich posten.",
+  "From {email}": "Von {email}",
+  "Address confirmed": "Adresse bestätigt",
   "From {email} · address confirmed": "Von {email} · Adresse bestätigt",
   "Encrypted in your browser before they leave it. Only {email} can open them.":
     "Verschlüsselt in Ihrem Browser, bevor sie ihn verlassen. Nur {email} kann sie öffnen.",
