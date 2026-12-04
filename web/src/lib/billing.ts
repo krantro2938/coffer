@@ -6,15 +6,15 @@ export function formatPrice(p: Pick<Plan, "amount" | "currency">): string {
 }
 
 /** An amount in minor units, with two decimals: a price is not rounded to a whole unit. Roubles are
- *  priced in whole roubles, so they show none. */
+ *  shown in whole roubles, rounded up (a yearly price per month is not a whole number). */
 export function formatAmount(minor: number, currency: string): string {
-  const digits = currency === "RUB" && minor % 100 === 0 ? 0 : 2
+  const rub = currency === "RUB"
   return new Intl.NumberFormat(currentLang(), {
     style: "currency",
     currency,
-    minimumFractionDigits: digits,
-    maximumFractionDigits: digits,
-  }).format(minor / 100)
+    minimumFractionDigits: rub ? 0 : 2,
+    maximumFractionDigits: rub ? 0 : 2,
+  }).format(rub ? Math.ceil(minor / 100) : minor / 100)
 }
 
 /** The monthly list price of each plan in roubles, in kopecks. A year is ten months, as in euros. */
