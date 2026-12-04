@@ -85,6 +85,8 @@ const messages: Messages = {
   "Use cases": "Сценарии",
   Folders: "Папки",
   "No preview available for this file": "Для этого файла предпросмотр недоступен",
+  Send: "Отправка",
+  Requests: "Запросы",
   "Install the app": "Установить приложение",
   "Its own icon on your home screen, and it opens without the address bar.":
     "Своя иконка на главном экране, открывается без адресной строки.",

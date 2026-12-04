@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
 import { toast } from "sonner"
-import { FileUpIcon, LockIcon, PlusIcon, SparklesIcon, TextIcon, Trash2Icon, UploadIcon, XIcon } from "lucide-react"
+import { FileUpIcon, LockIcon, PlusIcon, SparklesIcon, TextIcon, TimerIcon, Trash2Icon, UploadIcon, XIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Progress, ProgressPercent } from "@/components/ui/progress"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -410,8 +410,12 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
                 <FileGlyph kind={d.kind} name={d.name} className="size-8 rounded-lg" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate">{d.kind === "bundle" ? tn(d.files, "{n} file", "{n} files") : d.name}</p>
-                  <p className="text-xs text-muted-foreground">
-                    <span className="font-mono">{d.shareId}</span> · {t("expires {when}", { when: relativeTime(d.expiresAt) })}
+                  <p className="flex items-center gap-4 text-xs text-muted-foreground">
+                    <span className="font-mono">{d.shareId}</span>
+                    <span className="inline-flex items-center gap-1.5" title={t("expires {when}", { when: relativeTime(d.expiresAt) })}>
+                      <TimerIcon className="size-3.5" />
+                      {relativeTime(d.expiresAt)}
+                    </span>
                   </p>
                 </div>
                 <Button variant="ghost" size="icon-sm" onClick={() => revoke(d)} aria-label={t("Delete now")}>

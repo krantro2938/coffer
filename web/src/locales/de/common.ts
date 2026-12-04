@@ -85,6 +85,8 @@ const messages: Messages = {
   "Use cases": "Anwendungsfälle",
   Folders: "Ordner",
   "No preview available for this file": "Für diese Datei ist keine Vorschau verfügbar",
+  Send: "Senden",
+  Requests: "Anfragen",
   "Install the app": "App installieren",
   "Its own icon on your home screen, and it opens without the address bar.":
     "Ein eigenes Symbol auf dem Startbildschirm, und es öffnet sich ohne Adressleiste.",

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
@@ -186,16 +186,36 @@ function SettingsPage() {
   // Drives are free on a server without billing, and there is nothing to show.
   const tabs = TABS.filter((tab) => tab !== "billing" || !!me?.billing)
   const tab = tabs.includes(search.tab as Tab) ? (search.tab as Tab) : "account"
+  const go = (v: Tab) => navigate({ to: "/settings", search: { tab: v }, replace: true })
+  // Phones: a sideways swipe anywhere on the page moves to the next or previous tab.
+  const swipe = useRef<{ x: number; y: number } | null>(null)
+  const onTouchStart = (e: React.TouchEvent) => {
+    const el = e.target as HTMLElement
+    swipe.current =
+      e.touches.length === 1 && !el.closest("input, textarea, [role=slider], [data-no-swipe]")
+        ? { x: e.touches[0].clientX, y: e.touches[0].clientY }
+        : null
+  }
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const start = swipe.current
+    swipe.current = null
+    if (!start) return
+    const dx = e.changedTouches[0].clientX - start.x
+    const dy = e.changedTouches[0].clientY - start.y
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return
+    const next = tabs[tabs.indexOf(tab) + (dx < 0 ? 1 : -1)]
+    if (next) go(next)
+  }
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-6 sm:px-8 sm:py-8">
+    <div className="mx-auto min-h-full max-w-4xl px-4 py-6 sm:px-8 sm:py-8" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       <p className="eyebrow">{t("Account")}</p>
       <h1 className="mt-1 mb-6 text-3xl font-medium">{t("Settings")}</h1>
 
       <div className="-mx-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
         <SlidingTabs
           value={tab}
-          onChange={(v) => navigate({ to: "/settings", search: { tab: v }, replace: true })}
+          onChange={(v) => go(v as Tab)}
           tabs={tabs.map((v) => ({ value: v, label: t(TAB_LABELS[v]) }))}
           // Phones: the bar spans the screen and the tabs share it.
           className="max-sm:flex max-sm:w-full max-sm:[&>button]:flex-1 max-sm:[&>button]:justify-center max-sm:[&>button]:px-2"
@@ -459,10 +479,16 @@ function Sessions() {
           </li>
         ))}
       </ul>
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <p className="text-xs text-muted-foreground">{t("We keep the browser's name and when it was used, not its IP address.")}</p>
         {others.length > 0 && (
-          <Button variant="outline" size="sm" className="shrink-0" disabled={busy !== null} onClick={() => setConfirming(true)}>
+          <Button
+            variant="outline"
+            size="sm"
+            className="shrink-0 max-sm:h-10 max-sm:w-full"
+            disabled={busy !== null}
+            onClick={() => setConfirming(true)}
+          >
             {busy === "others" ? <Loader2Icon className="animate-spin" /> : <LogOutIcon />} {t("Sign out everywhere else")}
           </Button>
         )}

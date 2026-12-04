@@ -85,6 +85,8 @@ const messages: Messages = {
   "Use cases": "Toepassingen",
   Folders: "Mappen",
   "No preview available for this file": "Geen voorbeeld beschikbaar voor dit bestand",
+  Send: "Versturen",
+  Requests: "Verzoeken",
   "Install the app": "App installeren",
   "Its own icon on your home screen, and it opens without the address bar.":
     "Een eigen icoon op je beginscherm, en het opent zonder adresbalk.",

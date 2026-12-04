@@ -185,10 +185,16 @@ function RequestCard({ request: r }: { request: DRequest }) {
           <p className={cn("truncate font-medium", r.broken && "text-muted-foreground")} title={r.title}>
             {r.broken ? t("Can't be decrypted") : r.title || t("Untitled request")}
           </p>
-          <p className="text-sm text-muted-foreground">
-            {tn(r.received, "{n} file received", "{n} files received")}
-            {r.maxFiles !== null ? ` ${t("of {n}", { n: r.maxFiles })}` : ""} · {formatBytes(r.bytes)}
-            {r.maxBytes !== null ? ` ${t("of {size}", { size: formatBytes(r.maxBytes) })}` : ""}
+          <p className="mt-0.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5" title={tn(r.received, "{n} file received", "{n} files received")}>
+              <FilesIcon className="size-4" />
+              {r.maxFiles !== null ? `${r.received} / ${r.maxFiles}` : r.received}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <HardDriveIcon className="size-4" />
+              {formatBytes(r.bytes)}
+              {r.maxBytes !== null ? ` / ${formatBytes(r.maxBytes)}` : ""}
+            </span>
           </p>
         </div>
         <span className={cn("shrink-0 rounded-full px-2.5 py-1 text-xs font-medium", statusStyle[status])}>{t(statusLabel[status])}</span>
@@ -197,7 +203,8 @@ function RequestCard({ request: r }: { request: DRequest }) {
       {r.note && <p className="text-sm break-words whitespace-pre-wrap text-muted-foreground">{r.note}</p>}
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
-        <span>
+        <span className="inline-flex items-center gap-1.5">
+          <TimerIcon className="size-3.5" />
           {status === "closed"
             ? t("Closed {when}", { when: relativeTime(r.revokedAt!) })
             : r.expiresAt

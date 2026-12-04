@@ -58,9 +58,9 @@ export const Route = createFileRoute("/_app")({ component: AppLayout })
 
 const nav = [
   { to: "/drive", label: "My drive", icon: DriveIcon },
-  { to: "/share", label: "Quick share", icon: QuickShareIcon },
+  { to: "/share", label: "Quick share", short: "Send", icon: QuickShareIcon },
   { to: "/links", label: "Shared links", icon: LinksIcon },
-  { to: "/requests", label: "File requests", icon: RequestsIcon },
+  { to: "/requests", label: "File requests", short: "Requests", icon: RequestsIcon },
 ] as const
 
 const settingsNav = { to: "/settings", label: "Settings", icon: SettingsIcon } as const
@@ -406,7 +406,7 @@ function MobileTopBar() {
   const install = useInstall()
   // No account menu here: Settings, one tap away in the tab bar, holds the account.
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b bg-background/80 px-4 backdrop-blur-xl md:hidden">
+    <header className="sticky top-0 z-30 flex h-14 items-center justify-between bg-background/80 px-4 backdrop-blur-xl md:hidden">
       <Brand to="/drive" />
       <div className="flex items-center gap-1">
         <PreferencesMenu />
@@ -425,7 +425,7 @@ function MobileTabBar() {
   return (
     <nav className="fixed inset-x-0 bottom-0 z-30 border-t bg-background/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden">
       <div className="grid grid-cols-5">
-        {[...nav, settingsNav].map(({ to, label, icon: Icon }) => (
+        {[...nav, settingsNav].map(({ to, label, icon: Icon, ...rest }) => (
           <Link
             key={to}
             to={to}
@@ -442,7 +442,8 @@ function MobileTabBar() {
                 >
                   <Icon className="size-6" />
                 </span>
-                <span className="max-w-full truncate px-0.5">{t(label)}</span>
+                {/* The bar is narrow: one word each. */}
+                <span className="max-w-full truncate px-0.5">{t("short" in rest ? rest.short : label)}</span>
               </>
             )}
           </Link>

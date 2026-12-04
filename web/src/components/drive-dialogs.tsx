@@ -6,12 +6,14 @@ import {
   CheckIcon,
   ChevronRightIcon,
   CopyIcon,
+  EyeIcon,
   DownloadIcon,
   FlameIcon,
   KeyRoundIcon,
   Loader2Icon,
   PencilIcon,
   PlusIcon,
+  TimerIcon,
   Trash2Icon,
   UsersIcon,
 } from "lucide-react"
@@ -625,7 +627,7 @@ export function ShareList({ shares, names }: { shares: DShare[]; names?: Map<str
       <ul className="grid gap-2">
         {shares.map((s) => {
           const item = names?.get(s.itemId)
-          const views =
+          const viewsLabel =
             s.maxViews === 1
               ? t("one view")
               : s.maxViews
@@ -643,20 +645,26 @@ export function ShareList({ shares, names }: { shares: DShare[]; names?: Map<str
                 ) : (
                   <p className="truncate font-mono text-sm font-medium">/s/{s.id}</p>
                 )}
-                <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-muted-foreground">
-                  <span>{s.expiresAt ? t("expires {when}", { when: relativeTime(s.expiresAt) }) : t("no expiry")}</span>
-                  <span aria-hidden className="size-0.5 rounded-full bg-current opacity-60" />
-                  <span className={cn("inline-flex items-center gap-1", s.maxViews === 1 && "text-coral")}>
-                    {s.maxViews === 1 && <FlameIcon className="size-3" />}
-                    {views}
+                <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                  <span
+                    className="inline-flex items-center gap-1.5"
+                    title={s.expiresAt ? t("expires {when}", { when: relativeTime(s.expiresAt) }) : t("no expiry")}
+                  >
+                    <TimerIcon className="size-3.5" />
+                    {s.expiresAt ? relativeTime(s.expiresAt) : t("no expiry")}
+                  </span>
+                  <span
+                    className={cn("inline-flex items-center gap-1.5", s.maxViews === 1 && "text-coral")}
+                    title={viewsLabel}
+                    aria-label={viewsLabel}
+                  >
+                    {s.maxViews === 1 ? <FlameIcon className="size-3.5" /> : <EyeIcon className="size-3.5" />}
+                    {s.maxViews ? `${s.views} / ${s.maxViews}` : s.views}
                   </span>
                   {s.hasPassword && (
-                    <>
-                      <span aria-hidden className="size-0.5 rounded-full bg-current opacity-60" />
-                      <span className="inline-flex items-center gap-1">
-                        <KeyRoundIcon className="size-3" /> {t("password")}
-                      </span>
-                    </>
+                    <span className="inline-flex items-center" title={t("password")} aria-label={t("password")}>
+                      <KeyRoundIcon className="size-3.5" />
+                    </span>
                   )}
                 </p>
               </div>

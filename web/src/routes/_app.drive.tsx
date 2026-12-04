@@ -411,7 +411,7 @@ function DrivePage() {
                       <FolderCard
                         key={f.id}
                         name={f.name}
-                        sub={`${tn(n, "{n} item", "{n} items")} · ${formatBytes(folderSizes.get(f.id) ?? 0)}`}
+                        sub={[tn(n, "{n} item", "{n} items"), formatBytes(folderSizes.get(f.id) ?? 0)]}
                         links={links}
                         onOpen={() => {
                           setQuery("")
@@ -449,7 +449,7 @@ function DrivePage() {
                               : i.kind === "text"
                                 ? t("Note")
                                 : i.requestId
-                                  ? `${describeType(i.type, i.name)} · ${i.from ? t("from {name}", { name: i.from }) : t("via file request")}`
+                                  ? [describeType(i.type, i.name), i.from ? t("from {name}", { name: i.from }) : t("via file request")]
                                   : describeType(i.type, i.name)
                           }
                           title={i.note}
@@ -671,7 +671,7 @@ function Row({
 }: {
   glyph: React.ReactNode
   name: string
-  sub: string
+  sub: string | string[]
   size: string
   added: number
   links: number
@@ -689,11 +689,9 @@ function Row({
         {glyph}
         <span className="min-w-0">
           <span className={cn("block truncate text-sm font-medium", muted && "text-muted-foreground italic")}>{name}</span>
-          <span className="flex items-center gap-2 text-xs text-muted-foreground">
-            <span className="truncate">
-              {sub}
-              <span className="md:hidden"> · {size}</span>
-            </span>
+          <span className="flex items-center gap-2.5 text-xs text-muted-foreground">
+            <Parts parts={sub} className="min-w-0 truncate" />
+            <span className="shrink-0 md:hidden">{size}</span>
             {links > 0 && (
               <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-secondary px-1.5 py-px text-[0.6875rem] text-secondary-foreground">
                 <Link2Icon className="size-3" /> {links}
@@ -734,6 +732,20 @@ function Row({
   )
 }
 
+/** Bits of an item's subtitle, spaced apart rather than strung on dots. */
+function Parts({ parts, className }: { parts: string | string[]; className?: string }) {
+  const list = typeof parts === "string" ? [parts] : parts
+  return (
+    <span className={cn("flex gap-2.5", className)}>
+      {list.map((p, i) => (
+        <span key={i} className={i === list.length - 1 ? "truncate" : "shrink-0"}>
+          {p}
+        </span>
+      ))}
+    </span>
+  )
+}
+
 function FolderCard({
   name,
   sub,
@@ -743,7 +755,7 @@ function FolderCard({
   menu,
 }: {
   name: string
-  sub: string
+  sub: string | string[]
   links: number
   onOpen: () => void
   onShare: () => void
@@ -756,8 +768,8 @@ function FolderCard({
         <FileGlyph kind="folder" className="size-9" />
         <span className="min-w-0">
           <span className="block truncate font-medium">{name}</span>
-          <span className="flex items-center gap-2 text-xs text-muted-foreground">
-            <span className="truncate">{sub}</span>
+          <span className="flex items-center gap-2.5 text-xs text-muted-foreground">
+            <Parts parts={sub} className="min-w-0 truncate" />
             {links > 0 && (
               <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-secondary px-1.5 py-px text-[0.6875rem] text-secondary-foreground">
                 <Link2Icon className="size-3" /> {links}

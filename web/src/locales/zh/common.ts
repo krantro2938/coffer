@@ -85,6 +85,8 @@ const messages: Messages = {
   "Use cases": "使用场景",
   Folders: "文件夹",
   "No preview available for this file": "此文件无法预览",
+  Send: "发送",
+  Requests: "请求",
   "Install the app": "安装应用",
   "Its own icon on your home screen, and it opens without the address bar.": "在主屏幕上拥有自己的图标，打开时没有地址栏。",
   Install: "安装",
