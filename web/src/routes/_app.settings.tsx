@@ -206,7 +206,6 @@ function SettingsPage() {
   const pending = useRef<Tab | null>(null)
   const [dx, setDx] = useState(0)
   const [settling, setSettling] = useState(false)
-  const gap = 32
   const onTouchStart = (e: React.TouchEvent) => {
     const el = e.target as HTMLElement
     if (settling || e.touches.length !== 1 || el.closest("input, textarea, [role=slider], [data-no-swipe]")) return
@@ -231,13 +230,14 @@ function SettingsPage() {
     drag.current = null
     if (!d || d.axis !== "x") return
     const mx = e.changedTouches[0].clientX - d.x
+    // The strip, not the page: a swipe ends exactly one panel over, with nothing to jump back.
     const width = viewport.current?.clientWidth ?? window.innerWidth
     const fast = Math.abs(mx) > 40 && e.timeStamp - d.t < 250
     const next = tabs[index + (mx < 0 ? 1 : -1)]
     if (next && (Math.abs(mx) > width / 4 || fast)) {
       pending.current = next
       setSettling(true)
-      setDx(mx < 0 ? -(width + gap) : width + gap)
+      setDx(mx < 0 ? -width : width)
     } else if (dx !== 0) {
       // Back into place. (Already there, no transition would run to end the settling.)
       pending.current = null
@@ -403,7 +403,8 @@ function SettingsPage() {
 
   return (
     <div
-      className="mx-auto min-h-full max-w-4xl px-4 py-6 sm:px-8 sm:py-8"
+      // Phones: the title and tabs stay put and each tab scrolls on its own, starting at its top.
+      className="mx-auto min-h-full max-w-4xl px-4 py-6 max-md:flex max-md:h-[calc(100dvh-3.5rem-var(--tab-bar-h,0px))] max-md:min-h-0 max-md:flex-col max-md:pb-0 sm:px-8 sm:py-8"
       onTouchStart={onTouchStart}
       onTouchMove={onTouchMove}
       onTouchEnd={onTouchEnd}
@@ -416,10 +417,10 @@ function SettingsPage() {
         drag.current = null
       }}
     >
-      <p className="eyebrow">{t("Account")}</p>
-      <h1 className="mt-1 mb-6 text-3xl font-medium">{t("Settings")}</h1>
+      <p className="shrink-0 eyebrow">{t("Account")}</p>
+      <h1 className="mt-1 mb-6 shrink-0 text-3xl font-medium">{t("Settings")}</h1>
 
-      <div className="-mx-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
+      <div className="-mx-4 shrink-0 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
         <SlidingTabs
           value={shown}
           onChange={(v) => go(v as Tab)}
@@ -429,9 +430,9 @@ function SettingsPage() {
         />
       </div>
 
-      <div ref={viewport} className="-mx-4 mt-2 -mb-2 [touch-action:pan-y] overflow-clip px-4 pt-2 pb-2">
+      <div ref={viewport} className="-mx-4 mt-2 [touch-action:pan-y] overflow-clip max-md:min-h-0 max-md:flex-1">
         <div
-          className="relative"
+          className="relative max-md:h-full"
           style={{
             transform: dx ? `translateX(${dx}px)` : undefined,
             transition: settling ? "transform 0.32s cubic-bezier(0.2, 0.9, 0.2, 1)" : undefined,
@@ -448,8 +449,12 @@ function SettingsPage() {
                 role={here ? "tabpanel" : undefined}
                 aria-hidden={!here || undefined}
                 inert={!here}
-                className={cn(!here && "absolute inset-x-0 top-0", here && !swiped && "animate-tab-in")}
-                style={here ? undefined : { transform: `translateX(calc(${j - index} * (100% + ${gap}px)))` }}
+                className={cn(
+                  "px-4 pt-2 pb-2 max-md:h-full max-md:overflow-y-auto max-md:overscroll-contain max-md:pb-6",
+                  !here && "absolute inset-x-0 top-0",
+                  here && !swiped && "animate-tab-in"
+                )}
+                style={here ? undefined : { transform: `translateX(${(j - index) * 100}%)` }}
               >
                 {panel(v)}
               </div>

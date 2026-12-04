@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { createFileRoute, Link, Outlet, useLocation, useNavigate } from "@tanstack/react-router"
 import { useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
@@ -198,7 +198,7 @@ function AppLayout() {
       <Sidebar collapsed={collapsed} onToggle={toggleCollapsed} />
       <div className="flex min-h-svh min-w-0 flex-col">
         <MobileTopBar />
-        <main className="flex-1 pb-24 md:pb-0">
+        <main className="flex-1 pb-[var(--tab-bar-h,6rem)] md:pb-0">
           {!canWrite(me) && (me?.billing?.plan || me?.billing?.deleteAt) && pathname !== "/settings" && <ReadOnlyBanner />}
           <Outlet />
         </main>
@@ -422,8 +422,24 @@ function MobileTopBar() {
 
 function MobileTabBar() {
   const { t } = useI18n()
+  // Pages size themselves around the bar (settings fits the screen exactly), so its height is shared.
+  const bar = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const el = bar.current
+    if (!el) return
+    const root = document.documentElement
+    const ro = new ResizeObserver(() => root.style.setProperty("--tab-bar-h", el.offsetHeight ? `${el.offsetHeight}px` : "0px"))
+    ro.observe(el)
+    return () => {
+      ro.disconnect()
+      root.style.removeProperty("--tab-bar-h")
+    }
+  }, [])
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-30 border-t bg-background/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden">
+    <nav
+      ref={bar}
+      className="tab-bar fixed inset-x-0 bottom-0 z-30 border-t bg-background/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
+    >
       <div className="grid grid-cols-5">
         {[...nav, settingsNav].map(({ to, label, icon: Icon, ...rest }) => (
           <Link

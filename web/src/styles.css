@@ -262,3 +262,9 @@
     display: none;
   }
 }
+
+/* Phones: the page shrinks above the keyboard, which would lift the tab bar onto it. While
+   something is being typed, it steps aside. */
+body:has(textarea:focus, input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]):focus) .tab-bar {
+  display: none;
+}

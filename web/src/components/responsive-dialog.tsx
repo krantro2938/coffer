@@ -1,6 +1,7 @@
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle } from "@/components/ui/drawer"
 import { useIsDesktop } from "@/hooks/use-media-query"
+import { isIos } from "@/lib/install"
 import { cn } from "@/lib/utils"
 
 /** A centred dialog on desktop and a bottom sheet on phones. */
@@ -42,12 +43,14 @@ export function ResponsiveDialog({
     )
   }
   return (
-    <Drawer open={open} onOpenChange={onOpenChange}>
+    // Android: the page itself shrinks above the keyboard (viewport meta in __root), so the sheet rises
+    // and falls with it. Vaul's own repositioning left the sheet up after the keyboard closed.
+    <Drawer open={open} onOpenChange={onOpenChange} repositionInputs={isIos()}>
       <DrawerContent className="rounded-t-3xl">
         {/* One scroll for the whole sheet: with the keyboard up, the title and buttons scroll away
             instead of leaving the form a sliver between them. */}
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-          <DrawerHeader className="text-left">
+          <DrawerHeader className="pt-7 text-left">
             <DrawerTitle className="min-w-0 text-lg font-medium tracking-tight break-words">{title}</DrawerTitle>
             {description && <DrawerDescription>{description}</DrawerDescription>}
           </DrawerHeader>

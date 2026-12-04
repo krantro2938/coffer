@@ -51,10 +51,28 @@ function DropdownMenuTrigger({ onPointerDown, onClick, ...props }: React.Compone
   )
 }
 
+/** A tap outside an open menu only closes it. Radix closes on touch-down, so the click that follows
+ *  would otherwise land on whatever is underneath and open that. */
+function swallowNextClick() {
+  const stop = (e: Event) => {
+    e.preventDefault()
+    e.stopPropagation()
+    done()
+  }
+  const done = () => {
+    window.removeEventListener("click", stop, true)
+    clearTimeout(timer)
+  }
+  window.addEventListener("click", stop, true)
+  // A press that turns into a scroll sends no click: don't eat a later, unrelated one.
+  const timer = setTimeout(done, 800)
+}
+
 function DropdownMenuContent({
   className,
   align = "start",
   sideOffset = 4,
+  onPointerDownOutside,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Content>) {
   return (
@@ -63,6 +81,10 @@ function DropdownMenuContent({
         data-slot="dropdown-menu-content"
         sideOffset={sideOffset}
         align={align}
+        onPointerDownOutside={(e) => {
+          onPointerDownOutside?.(e)
+          swallowNextClick()
+        }}
         className={cn(
           "z-50 max-h-(--radix-dropdown-menu-content-available-height) w-(--radix-dropdown-menu-trigger-width) min-w-52 origin-(--radix-dropdown-menu-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-[1.25rem] bg-popover p-1.5 text-popover-foreground shadow-[0_8px_30px_-6px_oklch(0_0_0/0.18),0_2px_6px_oklch(0_0_0/0.06)] ring-1 ring-foreground/[0.07] duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:overflow-hidden data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
           className
