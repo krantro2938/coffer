@@ -140,7 +140,7 @@ function RequestPage() {
   return (
     <div className="flex min-h-svh flex-col">
       <SiteHeader />
-      <RecipientStage>
+      <RecipientStage centered={entries.length === 0}>
         <div>
           <div className="min-w-0 overflow-hidden rounded-[2rem] bg-card text-card-foreground shadow-[0_30px_60px_-20px_oklch(0.2_0.05_158/45%)]">
             {state.s === "loading" && (
