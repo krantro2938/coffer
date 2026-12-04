@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
@@ -258,6 +258,12 @@ function SettingsPage() {
     }
   }
 
+  // The tabs beside the current one wait at their top, so whichever slides in starts there,
+  // not wherever it was left.
+  useLayoutEffect(() => {
+    viewport.current?.querySelectorAll<HTMLElement>("[inert]").forEach((el) => (el.scrollTop = 0))
+  }, [shown])
+
   const panel = (which: Tab) => (
     <>
       {which === "account" && (
@@ -450,7 +456,7 @@ function SettingsPage() {
                 aria-hidden={!here || undefined}
                 inert={!here}
                 className={cn(
-                  "px-4 pt-2 pb-2 max-md:h-full max-md:overflow-y-auto max-md:overscroll-contain max-md:pb-6",
+                  "no-scrollbar px-4 pt-2 pb-2 max-md:h-full max-md:overflow-y-auto max-md:overscroll-contain max-md:pb-6",
                   !here && "absolute inset-x-0 top-0",
                   here && !swiped && "animate-tab-in"
                 )}
