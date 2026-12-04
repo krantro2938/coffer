@@ -5,7 +5,7 @@ import { useI18n, type Lang } from "@/lib/i18n"
 import en from "@/legal/en"
 import type { LegalSet } from "@/legal/types"
 
-// English is the text that binds; the others load only for whoever reads them.
+// English and Russian are the texts that bind; the others are translations. Each loads only for whoever reads it.
 const loaders: Record<Exclude<Lang, "en">, () => Promise<{ default: LegalSet }>> = {
   de: () => import("@/legal/de"),
   es: () => import("@/legal/es"),

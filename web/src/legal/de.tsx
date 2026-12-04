@@ -6,8 +6,8 @@ const de: LegalSet = {
   updated: (date) => `Zuletzt aktualisiert am ${date}`,
   translated: (
     <>
-      Dies ist eine Übersetzung. Weicht sie vom englischen Text ab, gilt der englische: Stellen Sie die Sprache auf English, um ihn zu
-      lesen.
+      Dies ist eine Übersetzung. Weicht sie vom englischen oder russischen Text ab, gelten diese: Stellen Sie die Sprache auf English oder
+      Русский, um sie zu lesen.
     </>
   ),
   footer: (

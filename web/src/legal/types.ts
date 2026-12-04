@@ -5,7 +5,7 @@ export type LegalDocText = { title: string; intro: string; body: React.ReactNode
 export type LegalSet = {
   /** "Last updated {date}", the date already written out in this language. */
   updated: (date: string) => string
-  /** Every language but English: that this is a translation and the English text prevails. */
+  /** The translations (not English or Russian, which both bind): that the English and Russian texts prevail. */
   translated?: React.ReactNode
   /** The box at the end: where to ask, and the other documents. */
   footer: React.ReactNode

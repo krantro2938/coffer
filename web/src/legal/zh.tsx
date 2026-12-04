@@ -4,7 +4,7 @@ import type { LegalSet } from "./types"
 
 const zh: LegalSet = {
   updated: (date) => `最后更新：${date}`,
-  translated: <>这是译文。如与英文文本不一致，以英文为准：将语言切换为 English 即可阅读。</>,
+  translated: <>这是译文。如与英文或俄文文本不一致，以英文和俄文为准：将语言切换为 English 或 Русский 即可阅读。</>,
   footer: (
     <>
       对这些文件有任何疑问：

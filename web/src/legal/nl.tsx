@@ -4,7 +4,11 @@ import type { LegalSet } from "./types"
 
 const nl: LegalSet = {
   updated: (date) => `Laatst bijgewerkt op ${date}`,
-  translated: <>Dit is een vertaling. Wijkt ze af van de Engelse tekst, dan geldt de Engelse: zet de taal op English om die te lezen.</>,
+  translated: (
+    <>
+      Dit is een vertaling. Wijkt ze af van de Engelse of Russische tekst, dan gelden die: zet de taal op English of Русский om ze te lezen.
+    </>
+  ),
   footer: (
     <>
       Vragen over een van deze documenten: <Mail />. Zie ook de <To to="/terms">voorwaarden</To>, het <To to="/privacy">privacybeleid</To>,

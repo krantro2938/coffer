@@ -4,7 +4,11 @@ import type { LegalSet } from "./types"
 
 const es: LegalSet = {
   updated: (date) => `Última actualización: ${date}`,
-  translated: <>Esto es una traducción. Si difiere del texto en inglés, prevalece el inglés: cambia el idioma a English para leerlo.</>,
+  translated: (
+    <>
+      Esto es una traducción. Si difiere del texto en inglés o en ruso, prevalecen estos: cambia el idioma a English o Русский para leerlos.
+    </>
+  ),
   footer: (
     <>
       Preguntas sobre cualquiera de estos documentos: <Mail />. Consulta también los <To to="/terms">términos</To>, la{" "}
