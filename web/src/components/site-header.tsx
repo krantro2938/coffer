@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router"
 import { useRef, useState } from "react"
-import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon, GlobeIcon, MenuIcon, MonitorIcon, MoonIcon, SunIcon, XIcon } from "lucide-react"
+import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon, GlobeIcon, MenuIcon, MoonIcon, SunIcon, XIcon } from "lucide-react"
 import { Brand } from "@/components/brand"
 import { Button } from "@/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
@@ -20,7 +20,7 @@ const SOCIALS = [
   { url: YOUTUBE_URL, label: "YouTube", icon: YouTubeMark },
 ]
 
-/** Three equal segments with a thumb under the active one: click a segment, or drag the thumb across. */
+/** Two equal segments with a thumb under the active one: click a segment, or drag the thumb across. */
 function ThemeSwitch() {
   const { theme, setTheme } = useTheme()
   const { t } = useI18n()
@@ -29,7 +29,6 @@ function ThemeSwitch() {
   const options: { value: Theme; label: string; icon: typeof SunIcon }[] = [
     { value: "light", label: t("Light"), icon: SunIcon },
     { value: "dark", label: t("Dark"), icon: MoonIcon },
-    { value: "system", label: t("System"), icon: MonitorIcon },
   ]
   const index = Math.max(
     0,
@@ -46,7 +45,7 @@ function ThemeSwitch() {
       ref={bar}
       role="radiogroup"
       aria-label={t("Theme")}
-      className="relative grid h-11 touch-none grid-cols-3 rounded-full bg-muted p-1 select-none"
+      className="relative grid h-11 touch-none grid-cols-2 rounded-full bg-muted p-1 select-none"
       onPointerDown={(e) => {
         dragging.current = true
         e.currentTarget.setPointerCapture(e.pointerId)
@@ -58,7 +57,7 @@ function ThemeSwitch() {
     >
       <span
         aria-hidden
-        className="absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-full bg-card shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.3,1.2,0.4,1)] motion-reduce:transition-none"
+        className="absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/2)] rounded-full bg-card shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.3,1.2,0.4,1)] motion-reduce:transition-none"
         style={{ transform: `translateX(${index * 100}%)` }}
       />
       {options.map(({ value, label, icon: Icon }) => (

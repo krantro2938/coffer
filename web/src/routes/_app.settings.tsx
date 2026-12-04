@@ -316,12 +316,6 @@ function SettingsPage() {
                 >
                   <MoonIcon /> {t("Dark")}
                 </ToggleGroupItem>
-                <ToggleGroupItem
-                  value="system"
-                  className="flex-1 gap-2 bg-background/50 px-4 hover:bg-background data-[state=on]:bg-background data-[state=on]:shadow-sm"
-                >
-                  <MonitorIcon /> {t("System")}
-                </ToggleGroupItem>
               </ToggleGroup>
             </Section>
 

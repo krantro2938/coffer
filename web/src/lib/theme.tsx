@@ -1,45 +1,50 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react"
 
-export type Theme = "light" | "dark" | "system"
+export type Theme = "light" | "dark"
 
 const KEY = "coffer-theme"
 
-/** Runs before first paint (inlined in <head>) to avoid a flash of the wrong theme. */
-export const themeInitScript = `(function(){try{var t=localStorage.getItem("${KEY}")||"system";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);document.documentElement.style.colorScheme=d?"dark":"light"}catch(e){}})()`
+/** The page background in each theme, for the phone's status and navigation bars. */
+export const BAR_COLORS = { light: "#f8f7f3", dark: "#0a100d" } as const
 
-type Ctx = { theme: Theme; resolved: "light" | "dark"; setTheme: (t: Theme) => void }
-const ThemeContext = createContext<Ctx>({ theme: "system", resolved: "light", setTheme: () => {} })
+/** Runs before first paint (inlined in <head>) to avoid a flash of the wrong theme. A stored
+ *  choice wins; until there is one, the system's setting decides. */
+export const themeInitScript = `(function(){try{var t=localStorage.getItem("${KEY}");var d=t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);document.documentElement.style.colorScheme=d?"dark":"light";var c=d?"${BAR_COLORS.dark}":"${BAR_COLORS.light}";document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",c)})}catch(e){}})()`
 
-function readTheme(): Theme {
+type Ctx = { theme: Theme; setTheme: (t: Theme) => void }
+const ThemeContext = createContext<Ctx>({ theme: "light", setTheme: () => {} })
+
+function stored(): Theme | null {
   try {
     const t = localStorage.getItem(KEY)
-    if (t === "light" || t === "dark" || t === "system") return t
+    if (t === "light" || t === "dark") return t
   } catch {
     /* storage unavailable */
   }
-  return "system"
+  return null
 }
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("system")
-  const [systemDark, setSystemDark] = useState(false)
+const systemTheme = (): Theme => (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
 
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const [theme, setThemeState] = useState<Theme>(() => stored() ?? systemTheme())
+
+  // Until someone picks, keep following the system.
   useEffect(() => {
-    setThemeState(readTheme())
+    if (stored()) return
     const mq = matchMedia("(prefers-color-scheme: dark)")
-    setSystemDark(mq.matches)
-    const on = (e: MediaQueryListEvent) => setSystemDark(e.matches)
+    const on = (e: MediaQueryListEvent) => !stored() && setThemeState(e.matches ? "dark" : "light")
     mq.addEventListener("change", on)
     return () => mq.removeEventListener("change", on)
   }, [])
 
-  const resolved = theme === "system" ? (systemDark ? "dark" : "light") : theme
-
   useEffect(() => {
     const root = document.documentElement
-    root.classList.toggle("dark", resolved === "dark")
-    root.style.colorScheme = resolved
-  }, [resolved])
+    root.classList.toggle("dark", theme === "dark")
+    root.style.colorScheme = theme
+    // Installed on a phone, this colours the bars around the app; a fixed light one left them white in the dark theme.
+    for (const m of document.querySelectorAll('meta[name="theme-color"]')) m.setAttribute("content", BAR_COLORS[theme])
+  }, [theme])
 
   const setTheme = useCallback((t: Theme) => {
     setThemeState(t)
@@ -50,7 +55,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }
   }, [])
 
-  return <ThemeContext.Provider value={{ theme, resolved, setTheme }}>{children}</ThemeContext.Provider>
+  return <ThemeContext.Provider value={{ theme, setTheme }}>{children}</ThemeContext.Provider>
 }
 
 export const useTheme = () => useContext(ThemeContext)

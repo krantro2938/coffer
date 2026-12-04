@@ -28,7 +28,8 @@ export const Route = createRootRoute({
           "Send clients an upload link. Files are encrypted in their browser before upload, so only you can open them. No account for your clients, open source, free to start.",
       },
       { name: "referrer", content: "no-referrer" },
-      { name: "theme-color", content: "#fbfbf9" },
+      // Set to the app's theme before first paint and on every switch (lib/theme.tsx).
+      { name: "theme-color", content: "#f8f7f3" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-title", content: "Coffer" },

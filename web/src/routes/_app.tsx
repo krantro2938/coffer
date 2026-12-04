@@ -5,7 +5,6 @@ import { toast } from "sonner"
 import {
   ChevronsUpDownIcon,
   LockKeyholeOpenIcon,
-  MonitorIcon,
   MoonIcon,
   SunIcon,
   Loader2Icon,
@@ -358,9 +357,6 @@ function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => 
                 </DropdownMenuRadioItem>
                 <DropdownMenuRadioItem value="dark">
                   <MoonIcon /> {t("Dark")}
-                </DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="system">
-                  <MonitorIcon /> {t("System")}
                 </DropdownMenuRadioItem>
               </DropdownMenuRadioGroup>
               <DropdownMenuSeparator />
