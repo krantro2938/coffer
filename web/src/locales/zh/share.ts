@@ -1,4 +1,4 @@
-import type { Messages } from "../types"
+import type { Messages } from "../types";
 
 /** Making links, and the pages that open them. */
 const messages: Messages = {
@@ -55,7 +55,8 @@ const messages: Messages = {
     "从云盘分享一个文件，它就会出现在这里，直到过期或焚毁。",
   "Go to my drive": "前往我的云盘",
   "That key doesn't look right": "这个密钥看起来不对",
-  "It should be 16 characters, like h4c9-w2pz-8rtf-6mxn.": "密钥应为 16 个字符，例如 h4c9-w2pz-8rtf-6mxn。",
+  "It should be 16 characters, like h4c9-w2pz-8rtf-6mxn.":
+    "密钥应为 16 个字符，例如 h4c9-w2pz-8rtf-6mxn。",
   "This link needs a password": "此链接需要密码",
   "Deriving key from password": "正在由密码派生密钥",
   Unlocking: "正在解锁",
@@ -69,11 +70,13 @@ const messages: Messages = {
   "It will be decrypted right here in your browser. Nothing readable ever touches the server.":
     "内容将在你的浏览器中就地解密。任何可读的内容都不会经过服务器。",
   "Decryption key": "解密密钥",
-  "This link arrived without its key. Ask the sender for it.": "这个链接没有带上密钥。请向发送者索取。",
+  "This link arrived without its key. Ask the sender for it.":
+    "这个链接没有带上密钥。请向发送者索取。",
   "Password required": "需要密码",
   "Enter the password you were given": "输入对方告诉你的密码",
   Decrypt: "解密",
-  "Some links self-destruct once opened. Save what you need.": "有些链接打开后会自毁。请保存你需要的内容。",
+  "Some links self-destruct once opened. Save what you need.":
+    "有些链接打开后会自毁。请保存你需要的内容。",
   "Private note": "私密笔记",
   "link expires {when}": "链接{when}过期",
   Verified: "已验证",
@@ -90,7 +93,8 @@ const messages: Messages = {
   "Can view": "可查看",
   "Open and download what is in the folder": "打开并下载文件夹里的内容",
   "Can view and add files": "可查看并添加文件",
-  "Also upload into the folder; everyone with the link sees it": "还可以上传到文件夹；所有拿到链接的人都能看到",
+  "Also upload into the folder; everyone with the link sees it":
+    "还可以上传到文件夹；所有拿到链接的人都能看到",
   "{n} files added": "已添加 {n} 个文件",
   "added through this link": "通过此链接添加",
   "Adding {name}…": "正在添加 {name}…",
@@ -98,6 +102,6 @@ const messages: Messages = {
     "通过这个链接可以向文件夹添加文件。文件会先在这里加密，所有拿到链接的人都能看到。",
   "The key stays in your browser. It decrypts the share here, and never reaches our server.":
     "密钥留在你的浏览器中。它在这里解密分享内容，从不会到达我们的服务器。",
-}
+};
 
-export default messages
+export default messages;

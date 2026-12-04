@@ -1,4 +1,4 @@
-import type { Messages } from "../types"
+import type { Messages } from "../types";
 
 /** Plans and payment, reports and invitations. */
 const messages: Messages = {
@@ -15,7 +15,8 @@ const messages: Messages = {
   "Harassment or private information": "Acoso o información privada",
   "Something else": "Otra cosa",
   "What did you find?": "¿Qué has encontrado?",
-  "Your email, if we may ask you more (optional)": "Tu correo, por si podemos preguntarte algo más (opcional)",
+  "Your email, if we may ask you more (optional)":
+    "Tu correo, por si podemos preguntarte algo más (opcional)",
   "Let the reviewer open this link": "Permitir que el revisor abra este enlace",
   "Sends the link's key with your report. Without it we can only act on your description.":
     "Envía la clave del enlace con tu aviso. Sin ella solo podemos actuar según tu descripción.",
@@ -25,7 +26,8 @@ const messages: Messages = {
     "Tienes una invitación. Elige la contraseña que cifra tu unidad para {email}. Nunca sale de este dispositivo.",
   "Arranged for you": "Acordado para ti",
   "{price} a year": "{price} al año",
-  "Free for the first {n} days. Cancel before then and you pay nothing.": "Gratis los primeros {n} días. Si cancelas antes, no pagas nada.",
+  "Free for the first {n} days. Cancel before then and you pay nothing.":
+    "Gratis los primeros {n} días. Si cancelas antes, no pagas nada.",
   "Start free trial": "Empezar prueba gratuita",
   Complimentary: "De cortesía",
   "At no charge until {date}.": "Sin coste hasta el {date}.",
@@ -55,11 +57,13 @@ const messages: Messages = {
   "Free to start. Plans from {price} a month when you need more space.":
     "Empieza gratis. Planes desde {price} al mes si necesitas más espacio.",
   Plan: "Plan",
-  "Change the size of your drive, update your card or cancel.": "Cambia el tamaño de tu unidad, actualiza tu tarjeta o cancela.",
+  "Change the size of your drive, update your card or cancel.":
+    "Cambia el tamaño de tu unidad, actualiza tu tarjeta o cancela.",
   "Manage billing": "Gestionar facturación",
   Active: "Activo",
   "Renews on {date}": "Se renueva el {date}",
-  "Cancelled. Your drive stays open until {date}.": "Cancelado. Tu unidad sigue abierta hasta el {date}.",
+  "Cancelled. Your drive stays open until {date}.":
+    "Cancelado. Tu unidad sigue abierta hasta el {date}.",
   "Ended. Your drive is read-only until you pick a plan again.":
     "Finalizado. Tu unidad es de solo lectura hasta que vuelvas a elegir un plan.",
   "Your last payment didn't go through. Update your card under Manage billing to keep your drive open.":
@@ -72,7 +76,7 @@ const messages: Messages = {
   "Payments stay away from your files": "Los pagos se quedan lejos de tus archivos",
   "A drive is paid for through Paddle, on a bare checkout page kept apart from the app. Paddle learns the email and card you type there and nothing else: no keys, no file names, no contents. The app itself still makes no third-party requests, and storage is rented from a provider that only ever holds ciphertext.":
     "Una unidad se paga a través de Paddle, en una página de pago sencilla y separada de la aplicación. Paddle conoce el correo y la tarjeta que escribes allí y nada más: ni claves, ni nombres de archivo, ni contenidos. La aplicación sigue sin hacer peticiones a terceros, y el almacenamiento se alquila a un proveedor que solo guarda texto cifrado.",
-  "Start free. Pay when you need more room.": "Empieza gratis. Paga cuando necesites más espacio.",
+  "Start free. Pay when you need more room": "Empieza gratis. Paga cuando necesites más espacio",
   "The free account is yours to keep, with nothing deleted. Pay only when you need more room.":
     "La cuenta gratuita es tuya para siempre y no se borra nada. Paga solo cuando necesites más espacio.",
   Free: "Gratis",
@@ -114,6 +118,6 @@ const messages: Messages = {
   "Coming soon": "Próximamente",
   "Paid plans are not on sale yet. Until they are, every drive is a free drive.":
     "Los planes de pago aún no están a la venta. Hasta entonces, todas las unidades son gratuitas.",
-}
+};
 
-export default messages
+export default messages;

@@ -1,4 +1,4 @@
-import type { Messages } from "../types"
+import type { Messages } from "../types";
 
 /** The security page. */
 const messages: Messages = {
@@ -23,7 +23,8 @@ const messages: Messages = {
   "Folders are shared as sealed snapshots": "文件夹以封存快照的形式分享",
   "Sharing a folder encrypts a manifest of its files — names, paths and each file's key — under a fresh link key. The server only learns which encrypted items that link is allowed to serve, so a folder link can never be used to fetch anything else.":
     "分享文件夹时，会把其中文件的清单——名称、路径和每个文件的密钥——用一个全新的链接密钥加密。服务器只知道这个链接可以提供哪些加密项目，因此文件夹链接永远无法被用来获取别的内容。",
-  "Short links trade secrecy for convenience — only if you choose": "短链接以保密换取便利——只在你选择时",
+  "Short links trade secrecy for convenience — only if you choose":
+    "短链接以保密换取便利——只在你选择时",
   'A "short link only" share is just /s/k7m3xq2 with no key in it, which is easy to read out or type. To make that work the server keeps the link key, so it isn\'t end-to-end encrypted. Add a password and the content stays unreadable to the server. Short ids are rate limited against guessing.':
     "“仅短链接”的分享就是 /s/k7m3xq2，其中不含密钥，便于口述或输入。为此服务器需要保管链接密钥，所以它不是端到端加密。加上密码，内容对服务器依然不可读。短 ID 设有防猜测的频率限制。",
   "Passwords add a second factor": "密码提供第二重保护",
@@ -41,6 +42,6 @@ const messages: Messages = {
   "Upload links can add files, and nothing else": "上传链接只能添加文件，别无他用",
   "A file request has its own key pair. The uploader's browser encrypts each file under a fresh key and seals that key to the request's public key (ECDH on P-256, then AES-256-GCM), so only the request's owner can open what arrives. The link cannot list, read or delete anything, not even what it sent, and the server holds the private key only in a form sealed by your master key.":
     "每个文件请求都有自己的密钥对。上传者的浏览器用全新的密钥加密每个文件，再把该密钥封给请求的公钥（P-256 上的 ECDH，然后是 AES-256-GCM），因此只有请求的所有者能打开收到的内容。这个链接无法列出、读取或删除任何东西，连它自己发送的内容也不行；服务器保存的私钥只是由你的主密钥封存后的形式。",
-}
+};
 
-export default messages
+export default messages;

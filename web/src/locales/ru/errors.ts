@@ -1,8 +1,9 @@
-import type { Messages } from "../types"
+import type { Messages } from "../types";
 
 /** Errors, including the ones the server sends (keyed by its English text). */
 const messages: Messages = {
-  "Decryption failed — wrong key or tampered data": "Не удалось расшифровать — неверный ключ или данные изменены",
+  "Decryption failed — wrong key or tampered data":
+    "Не удалось расшифровать — неверный ключ или данные изменены",
   "This folder has no files to share yet": "В этой папке пока нет файлов",
   "This folder has no files to download yet": "В этой папке пока нет файлов для скачивания",
   "Download of {path} was interrupted": "Загрузка «{path}» прервалась",
@@ -18,7 +19,8 @@ const messages: Messages = {
   "please enter a valid email address": "Введите корректный адрес эл. почты",
   "invalid key material": "Некорректные ключевые данные",
   "an account with this email already exists": "Аккаунт с такой почтой уже существует",
-  "too many failed attempts, try again in 15 minutes": "Слишком много неудачных попыток, повторите через 15 минут",
+  "too many failed attempts, try again in 15 minutes":
+    "Слишком много неудачных попыток, повторите через 15 минут",
   "incorrect email or password": "Неверная почта или пароль",
   "current password is incorrect": "Текущий пароль неверен",
   "email or recovery key is incorrect": "Неверная почта или ключ восстановления",
@@ -51,34 +53,41 @@ const messages: Messages = {
   "invalid password parameters": "Некорректные параметры пароля",
   "views must be between 1 and 1000": "Число просмотров должно быть от 1 до 1000",
   "too many attempts, try again later": "Слишком много попыток, попробуйте позже",
-  "this link does not exist, has expired or has been used up": "Ссылка не существует, истекла или исчерпала просмотры",
+  "this link does not exist, has expired or has been used up":
+    "Ссылка не существует, истекла или исчерпала просмотры",
   "wrong password or damaged link": "Неверный пароль или повреждённая ссылка",
   "download ticket expired, reopen the link": "Время на скачивание истекло, откройте ссылку заново",
   "this file is no longer available": "Этот файл больше недоступен",
   "quick shares cannot be stored in a drive": "Быстрые отправки нельзя сохранить на диск",
   "too many files for one quick share": "Слишком много файлов для одной быстрой отправки",
   "that is more than a quick share can hold": "Это больше, чем вмещает быстрая отправка",
-  "an active plan is needed to add to your drive": "Чтобы добавлять файлы на диск, нужен действующий тариф",
+  "an active plan is needed to add to your drive":
+    "Чтобы добавлять файлы на диск, нужен действующий тариф",
   "you already have a plan": "У вас уже есть тариф",
   "this plan is not available": "Этот тариф недоступен",
   "there is no active plan to change": "Нет действующего тарифа, который можно сменить",
   "you are already on this plan": "Вы уже на этом тарифе",
   "you are storing more than this plan holds": "У вас хранится больше, чем вмещает этот тариф",
-  "the plan could not be changed, check your payment method": "Не удалось сменить тариф — проверьте способ оплаты",
+  "the plan could not be changed, check your payment method":
+    "Не удалось сменить тариф — проверьте способ оплаты",
   "there is no plan to manage yet": "Пока нет тарифа, которым можно управлять",
-  "the checkout could not be opened, please try again shortly": "Не удалось открыть оплату, попробуйте чуть позже",
+  "the checkout could not be opened, please try again shortly":
+    "Не удалось открыть оплату, попробуйте чуть позже",
   "your plan could not be cancelled, so nothing was deleted; try again shortly":
     "Не удалось отменить подписку, поэтому ничего не удалено; попробуйте чуть позже",
   "confirm your email first": "Сначала подтвердите почту",
   "that code has expired, request a new one": "Код истёк, запросите новый",
   "that code is not right": "Неверный код",
   "this email is already confirmed": "Эта почта уже подтверждена",
-  "wait a minute before asking for another code": "Подождите минуту, прежде чем запрашивать новый код",
-  "the code could not be sent, try again shortly": "Не удалось отправить код, попробуйте чуть позже",
+  "wait a minute before asking for another code":
+    "Подождите минуту, прежде чем запрашивать новый код",
+  "the code could not be sent, try again shortly":
+    "Не удалось отправить код, попробуйте чуть позже",
   "this account has been suspended": "Этот аккаунт заблокирован",
   "this invitation has expired or was already used": "Приглашение истекло или уже использовано",
   "this invitation is for a different email address": "Это приглашение выдано на другую почту",
-  "too many reports from this network, try again later": "Слишком много жалоб из этой сети, попробуйте позже",
+  "too many reports from this network, try again later":
+    "Слишком много жалоб из этой сети, попробуйте позже",
   "please describe the problem in a sentence or two": "Опишите проблему хотя бы в паре предложений",
   "request too large": "Слишком большой запрос",
   "internal error": "Внутренняя ошибка сервера",
@@ -93,7 +102,8 @@ const messages: Messages = {
   "there is not enough room left for this file": "Для этого файла не хватает места",
   "open your drive once so the files that came in are filed, then try again":
     "Откройте диск, чтобы полученные файлы были оформлены, и попробуйте снова",
-  "remove some closed requests before making more": "Уберите часть закрытых запросов, прежде чем создавать новые",
+  "remove some closed requests before making more":
+    "Уберите часть закрытых запросов, прежде чем создавать новые",
   "request already exists": "Такой запрос уже существует",
   "invalid limits": "Недопустимые ограничения",
   "use sign out to end this session": "Чтобы завершить этот сеанс, используйте «Выйти»",
@@ -101,6 +111,6 @@ const messages: Messages = {
   "there is no cancellation to take back": "Тариф не отменён, возвращать нечего",
   "the cancellation could not be taken back, try again under Manage billing":
     "Не удалось возобновить тариф — попробуйте в разделе «Управление оплатой»",
-}
+};
 
-export default messages
+export default messages;

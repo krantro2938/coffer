@@ -200,8 +200,16 @@
 
 @utility bg-grid {
   background-image:
-    linear-gradient(to right, color-mix(in oklch, var(--foreground) 5%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklch, var(--foreground) 5%, transparent) 1px, transparent 1px);
+    linear-gradient(
+      to right,
+      color-mix(in oklch, var(--foreground) 5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklch, var(--foreground) 5%, transparent) 1px,
+      transparent 1px
+    );
   background-size: 48px 48px;
 }
 
@@ -265,6 +273,10 @@
 
 /* Phones: the page shrinks above the keyboard, which would lift the tab bar onto it. While
    something is being typed, it steps aside. */
-body:has(textarea:focus, input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]):focus) .tab-bar {
+body:has(
+    textarea:focus,
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]):focus
+  )
+  .tab-bar {
   display: none;
 }

@@ -1,4 +1,4 @@
-import type { Messages } from "../types"
+import type { Messages } from "../types";
 
 /** File requests: the owner's list and the page behind an upload link. */
 const messages: Messages = {
@@ -28,14 +28,16 @@ const messages: Messages = {
   "Send it to whoever has the files. Anyone with the link can upload; nobody with it can see what was uploaded.":
     "把它发给持有文件的人。任何拿到链接的人都能上传；但没有人能用它看到已上传的内容。",
   "Request files": "请求文件",
-  "Whoever opens the link sees the title and note, then picks files to send you.": "打开链接的人会看到标题和说明，然后选择要发给你的文件。",
+  "Whoever opens the link sees the title and note, then picks files to send you.":
+    "打开链接的人会看到标题和说明，然后选择要发给你的文件。",
   "Upload your documents": "上传你的文件资料",
   "Note (optional)": "说明（可选）",
   "What you need, and by when": "你需要什么，何时需要",
   "The title and note are encrypted with the link's key. What comes in counts against the space in your drive.":
     "标题和说明用链接的密钥加密。收到的文件会占用你云盘的空间。",
   "Taking files": "正在接收",
-  "Opening uses up one of this link's views. Save what you need.": "打开会消耗此链接的一次查看次数。请保存你需要的内容。",
+  "Opening uses up one of this link's views. Save what you need.":
+    "打开会消耗此链接的一次查看次数。请保存你需要的内容。",
   Full: "已满",
   Expired: "已过期",
   Closed: "已关闭",
@@ -68,7 +70,8 @@ const messages: Messages = {
   "Encrypted in your browser before they leave it. Only the person who gave you this link can open them.":
     "文件在离开你的浏览器之前就已加密。只有给你这个链接的人才能打开。",
   "{n} files delivered": "已送达 {n} 个文件",
-  "You can close this page. Nothing was kept in this browser.": "你可以关闭此页面。浏览器中没有保留任何内容。",
+  "You can close this page. Nothing was kept in this browser.":
+    "你可以关闭此页面。浏览器中没有保留任何内容。",
   "Send more": "继续发送",
   "This link has all the files it asked for.": "此链接已收齐所需的文件。",
   "Up to {size} per file": "单个文件最大 {size}",
@@ -87,7 +90,8 @@ const messages: Messages = {
   "How the encryption works": "加密是如何工作的",
   "Larger than the {size} this link takes per file": "超过了此链接单个文件 {size} 的上限",
   "This upload link doesn't exist": "此上传链接不存在",
-  "Check that you copied all of it, or ask whoever sent it for a new one.": "请确认链接已完整复制，或向发送者索取新的链接。",
+  "Check that you copied all of it, or ask whoever sent it for a new one.":
+    "请确认链接已完整复制，或向发送者索取新的链接。",
   "This upload link is closed": "此上传链接已关闭",
   "It has expired, or the person who made it stopped taking files. Ask them for a new one.":
     "它已过期，或创建者已停止接收文件。请向对方索取新的链接。",
@@ -99,7 +103,8 @@ const messages: Messages = {
   "About Coffer": "关于 Coffer",
   "{n} files were delivered before that.": "在此之前已送达 {n} 个文件。",
   "Need files from someone yourself?": "你自己也需要向别人收文件？",
-  "Send your own files the same way. No account needed.": "用同样的方式发送你自己的文件。无需账户。",
+  "Send your own files the same way. No account needed.":
+    "用同样的方式发送你自己的文件。无需账户。",
   "Your free account has {n} request links open at a time. Close one, or choose a plan for as many as you like.":
     "你的免费账户同时最多开放 {n} 个请求链接。请关闭一个，或选择套餐以不限数量。",
   "Your free account has {n} request links open at a time. Close one to open another.":
@@ -110,7 +115,8 @@ const messages: Messages = {
   "From {email}": "来自 {email}",
   "Address confirmed": "地址已验证",
   "From {email} · address confirmed": "来自 {email} · 地址已验证",
-  "Encrypted in your browser before they leave it. Only {email} can open them.": "文件在离开你的浏览器之前就已加密。只有 {email} 能打开。",
-}
+  "Encrypted in your browser before they leave it. Only {email} can open them.":
+    "文件在离开你的浏览器之前就已加密。只有 {email} 能打开。",
+};
 
-export default messages
+export default messages;

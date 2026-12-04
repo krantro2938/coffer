@@ -1,57 +1,57 @@
-import { useEffect, useState } from "react"
-import { EllipsisVerticalIcon, ShareIcon, XIcon } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { useI18n } from "@/lib/i18n"
-import { isIos, useInstall } from "@/lib/install"
+import { useEffect, useState } from "react";
+import { EllipsisVerticalIcon, ShareIcon, XIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useI18n } from "@/lib/i18n";
+import { isIos, useInstall } from "@/lib/install";
 
-const KEY = "coffer-install-dismissed"
-const AGAIN_AFTER = 30 * 86400000 // ask again a month after ✕
-const DELAY = 10000 // let people look around first
+const KEY = "coffer-install-dismissed";
+const AGAIN_AFTER = 30 * 86400000; // ask again a month after ✕
+const DELAY = 10000; // let people look around first
 
 function dismissedRecently() {
   try {
-    return Date.now() - Number(localStorage.getItem(KEY) ?? 0) < AGAIN_AFTER
+    return Date.now() - Number(localStorage.getItem(KEY) ?? 0) < AGAIN_AFTER;
   } catch {
-    return false
+    return false;
   }
 }
 
 /** Puts an icon where a translated sentence says {icon}. */
 function withIcon(text: string, Icon: typeof ShareIcon) {
-  const [before, after = ""] = text.split("{icon}")
+  const [before, after = ""] = text.split("{icon}");
   return (
     <>
       {before}
       <Icon className="inline size-4 -translate-y-px" />
       {after}
     </>
-  )
+  );
 }
 
 /** An install offer, or a short guide to the browser's menu where there is no offer to show. */
 export function InstallPrompt() {
-  const { t } = useI18n()
-  const { available, canShowHint, native, openInstall, hintOpen, hideHint } = useInstall()
-  const [ready, setReady] = useState(false)
-  const [dismissed, setDismissed] = useState(dismissedRecently)
+  const { t } = useI18n();
+  const { available, canShowHint, native, openInstall, hintOpen, hideHint } = useInstall();
+  const [ready, setReady] = useState(false);
+  const [dismissed, setDismissed] = useState(dismissedRecently);
 
   useEffect(() => {
-    const timer = setTimeout(() => setReady(true), DELAY)
-    return () => clearTimeout(timer)
-  }, [])
+    const timer = setTimeout(() => setReady(true), DELAY);
+    return () => clearTimeout(timer);
+  }, []);
 
   const close = () => {
-    hideHint()
-    setDismissed(true)
+    hideHint();
+    setDismissed(true);
     try {
-      localStorage.setItem(KEY, String(Date.now()))
+      localStorage.setItem(KEY, String(Date.now()));
     } catch {
       /* storage blocked: hidden for this visit */
     }
-  }
+  };
 
   // Opened from a menu it shows right away, even after an earlier ✕.
-  if (!canShowHint || !(hintOpen || (available && ready && !dismissed))) return null
+  if (!canShowHint || !(hintOpen || (available && ready && !dismissed))) return null;
   return (
     <div
       role="dialog"
@@ -71,7 +71,7 @@ export function InstallPrompt() {
               size="sm"
               className="mt-2.5 rounded-full"
               onClick={async () => {
-                if ((await openInstall()) === "dismissed") close()
+                if ((await openInstall()) === "dismissed") close();
               }}
             >
               {t("Install")}
@@ -79,11 +79,17 @@ export function InstallPrompt() {
           </>
         ) : isIos() ? (
           <p className="mt-0.5 text-[0.8125rem] leading-snug text-muted-foreground">
-            {withIcon(t("Open {icon} “Share” or the browser menu and choose “Add to Home Screen”."), ShareIcon)}
+            {withIcon(
+              t("Open {icon} “Share” or the browser menu and choose “Add to Home Screen”."),
+              ShareIcon,
+            )}
           </p>
         ) : (
           <p className="mt-0.5 text-[0.8125rem] leading-snug text-muted-foreground">
-            {withIcon(t("In the browser menu {icon} find “Install app” or “Add to Home screen”."), EllipsisVerticalIcon)}
+            {withIcon(
+              t("In the browser menu {icon} find “Install app” or “Add to Home screen”."),
+              EllipsisVerticalIcon,
+            )}
           </p>
         )}
       </div>
@@ -97,5 +103,5 @@ export function InstallPrompt() {
         <XIcon />
       </Button>
     </div>
-  )
+  );
 }

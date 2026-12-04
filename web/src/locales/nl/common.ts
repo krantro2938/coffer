@@ -1,4 +1,4 @@
-import type { Messages } from "../types"
+import type { Messages } from "../types";
 
 /** Words used everywhere, the site header and footer, and the app's frame. */
 const messages: Messages = {
@@ -59,7 +59,8 @@ const messages: Messages = {
   "Open source": "Open source",
   "Error 404": "Fout 404",
   "Nothing to see here.": "Hier valt niets te zien.",
-  "Which, for an encrypted drive, is kind of the point.": "Wat bij een versleutelde drive eigenlijk precies de bedoeling is.",
+  "Which, for an encrypted drive, is kind of the point.":
+    "Wat bij een versleutelde drive eigenlijk precies de bedoeling is.",
   "Back home": "Terug naar de startpagina",
   "Shared links": "Gedeelde links",
   Settings: "Instellingen",
@@ -102,6 +103,6 @@ const messages: Messages = {
   "Sign out everywhere else?": "Overal anders afmelden?",
   "Every other browser signed in to this account is signed out. Enter your password to confirm.":
     "Alle andere browsers die met dit account zijn aangemeld, worden afgemeld. Voer je wachtwoord in om te bevestigen.",
-}
+};
 
-export default messages
+export default messages;

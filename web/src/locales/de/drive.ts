@@ -1,11 +1,12 @@
-import type { Messages } from "../types"
+import type { Messages } from "../types";
 
 /** The drive, its dialogs and the settings page. */
 const messages: Messages = {
   "Larger than {size}": "Größer als {size}",
   "Moved “{name}”": "„{name}“ verschoben",
   "Deleted “{name}”": "„{name}“ gelöscht",
-  "This item can't be decrypted with your key": "Dieses Element lässt sich mit Ihrem Schlüssel nicht entschlüsseln",
+  "This item can't be decrypted with your key":
+    "Dieses Element lässt sich mit Ihrem Schlüssel nicht entschlüsseln",
   "Search your drive": "Laufwerk durchsuchen",
   "Clear search": "Suche leeren",
   Name: "Name",
@@ -32,7 +33,8 @@ const messages: Messages = {
   Video: "Video",
   Audio: "Audio",
   "No matches": "Keine Treffer",
-  "Names are decrypted locally, so search stays private too.": "Namen werden lokal entschlüsselt, also bleibt auch die Suche privat.",
+  "Names are decrypted locally, so search stays private too.":
+    "Namen werden lokal entschlüsselt, also bleibt auch die Suche privat.",
   "Nothing here yet": "Noch nichts hier",
   "Drag files anywhere on this page, or start with a note. Everything is encrypted before it leaves your device.":
     "Ziehen Sie Dateien irgendwo auf diese Seite oder beginnen Sie mit einer Notiz. Alles wird verschlüsselt, bevor es Ihr Gerät verlässt.",
@@ -59,7 +61,8 @@ const messages: Messages = {
   "Encrypt & save": "Verschlüsseln und speichern",
   "added {when}": "hinzugefügt {when}",
   "Decrypting…": "Wird entschlüsselt…",
-  "Enter a password or turn the option off": "Geben Sie ein Passwort ein oder schalten Sie die Option aus",
+  "Enter a password or turn the option off":
+    "Geben Sie ein Passwort ein oder schalten Sie die Option aus",
   "Share file": "Datei teilen",
   "Shares the folder and its subfolders. The link follows the folder: what you add or remove shows up once your drive has been open in a browser.":
     "Teilt den Ordner mit seinen Unterordnern. Der Link folgt dem Ordner: Was Sie hinzufügen oder entfernen, erscheint, sobald Ihr Laufwerk in einem Browser geöffnet war.",
@@ -78,7 +81,8 @@ const messages: Messages = {
   "Member since {date}": "Mitglied seit {date}",
   Profile: "Profil",
   Appearance: "Darstellung",
-  "Light by default. Dark and system are one click away.": "Standardmäßig hell. Dunkel und System sind einen Klick entfernt.",
+  "Light by default. Dark and system are one click away.":
+    "Standardmäßig hell. Dunkel und System sind einen Klick entfernt.",
   "Detected from your browser; your choice is remembered on this device.":
     "Aus Ihrem Browser erkannt; Ihre Wahl wird auf diesem Gerät gemerkt.",
   "Your files aren't re-encrypted — only the key that unlocks them is re-sealed.":
@@ -97,13 +101,15 @@ const messages: Messages = {
   "Names & folders": "Namen & Ordner",
   "Encrypted with your master key": "Mit Ihrem Hauptschlüssel verschlüsselt",
   "Danger zone": "Gefahrenzone",
-  "Password changed — other devices were signed out": "Passwort geändert — andere Geräte wurden abgemeldet",
+  "Password changed — other devices were signed out":
+    "Passwort geändert — andere Geräte wurden abgemeldet",
   "Current password": "Aktuelles Passwort",
   "Confirm new password": "Neues Passwort bestätigen",
   "Update password": "Passwort ändern",
   "Your account and all data have been destroyed": "Ihr Konto und alle Daten wurden zerstört",
   "Delete account": "Konto löschen",
-  "Permanently destroys every file, note, folder and link.": "Zerstört endgültig jede Datei, Notiz, jeden Ordner und Link.",
+  "Permanently destroys every file, note, folder and link.":
+    "Zerstört endgültig jede Datei, Notiz, jeden Ordner und Link.",
   "Delete your account?": "Ihr Konto löschen?",
   "This can't be undone. Enter your password to confirm.":
     "Das lässt sich nicht rückgängig machen. Geben Sie zur Bestätigung Ihr Passwort ein.",
@@ -124,7 +130,8 @@ const messages: Messages = {
   Email: "E-Mail",
   "We only ever say how many files arrived. Their names are encrypted, so we can't say which.":
     "Wir nennen nur, wie viele Dateien angekommen sind. Ihre Namen sind verschlüsselt, welche es sind, können wir nicht sagen.",
-  "Email me when someone sends files through my links": "Mir eine E-Mail senden, wenn jemand Dateien über meine Links schickt",
-}
+  "Email me when someone sends files through my links":
+    "Mir eine E-Mail senden, wenn jemand Dateien über meine Links schickt",
+};
 
-export default messages
+export default messages;

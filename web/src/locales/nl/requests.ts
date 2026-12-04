@@ -1,4 +1,4 @@
-import type { Messages } from "../types"
+import type { Messages } from "../types";
 
 /** File requests: the owner's list and the page behind an upload link. */
 const messages: Messages = {
@@ -70,9 +70,11 @@ const messages: Messages = {
   "Encrypted in your browser before they leave it. Only the person who gave you this link can open them.":
     "Versleuteld in je browser voordat ze die verlaten. Alleen de persoon die je deze link gaf, kan ze openen.",
   "{n} files delivered": "{n} bestand afgeleverd|{n} bestanden afgeleverd",
-  "You can close this page. Nothing was kept in this browser.": "Je kunt deze pagina sluiten. Er is niets in deze browser bewaard.",
+  "You can close this page. Nothing was kept in this browser.":
+    "Je kunt deze pagina sluiten. Er is niets in deze browser bewaard.",
   "Send more": "Meer versturen",
-  "This link has all the files it asked for.": "Deze link heeft alle gevraagde bestanden ontvangen.",
+  "This link has all the files it asked for.":
+    "Deze link heeft alle gevraagde bestanden ontvangen.",
   "Up to {size} per file": "Tot {size} per bestand",
   "{n} more files": "nog {n} bestand|nog {n} bestanden",
   "{size} in all": "{size} in totaal",
@@ -88,7 +90,8 @@ const messages: Messages = {
   "No account needed.": "Geen account nodig.",
   "This link closes {when}.": "Deze link sluit {when}.",
   "How the encryption works": "Hoe de versleuteling werkt",
-  "Larger than the {size} this link takes per file": "Groter dan de {size} die deze link per bestand aanneemt",
+  "Larger than the {size} this link takes per file":
+    "Groter dan de {size} die deze link per bestand aanneemt",
   "This upload link doesn't exist": "Deze uploadlink bestaat niet",
   "Check that you copied all of it, or ask whoever sent it for a new one.":
     "Controleer of je hem helemaal hebt gekopieerd, of vraag de afzender om een nieuwe.",
@@ -101,9 +104,11 @@ const messages: Messages = {
   "This page couldn't load": "Deze pagina kon niet worden geladen",
   "Check your connection and try again.": "Controleer je verbinding en probeer het opnieuw.",
   "About Coffer": "Over Coffer",
-  "{n} files were delivered before that.": "Daarvoor is {n} bestand afgeleverd.|Daarvoor zijn {n} bestanden afgeleverd.",
+  "{n} files were delivered before that.":
+    "Daarvoor is {n} bestand afgeleverd.|Daarvoor zijn {n} bestanden afgeleverd.",
   "Need files from someone yourself?": "Heb je zelf bestanden van iemand nodig?",
-  "Send your own files the same way. No account needed.": "Stuur je eigen bestanden op dezelfde manier. Geen account nodig.",
+  "Send your own files the same way. No account needed.":
+    "Stuur je eigen bestanden op dezelfde manier. Geen account nodig.",
   "Your free account has {n} request links open at a time. Close one, or choose a plan for as many as you like.":
     "Je gratis account heeft {n} aanvraaglinks tegelijk open. Sluit er één, of kies een abonnement voor zoveel je wilt.",
   "Your free account has {n} request links open at a time. Close one to open another.":
@@ -116,6 +121,6 @@ const messages: Messages = {
   "From {email} · address confirmed": "Van {email} · adres bevestigd",
   "Encrypted in your browser before they leave it. Only {email} can open them.":
     "Versleuteld in je browser voordat ze hem verlaten. Alleen {email} kan ze openen.",
-}
+};
 
-export default messages
+export default messages;

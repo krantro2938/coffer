@@ -1,4 +1,4 @@
-import type { Messages } from "../types"
+import type { Messages } from "../types";
 
 /** The drive, its dialogs and the settings page. */
 const messages: Messages = {
@@ -22,7 +22,8 @@ const messages: Messages = {
   "The folder, everything inside it and all their share links will be permanently destroyed.":
     "该文件夹、其中的所有内容及其全部分享链接将被永久销毁。",
   "Delete folder": "删除文件夹",
-  "The encrypted file and all of its share links will be permanently destroyed.": "该加密文件及其全部分享链接将被永久销毁。",
+  "The encrypted file and all of its share links will be permanently destroyed.":
+    "该加密文件及其全部分享链接将被永久销毁。",
   "Upload files": "上传文件",
   "New note": "新建笔记",
   "More actions": "更多操作",
@@ -47,8 +48,10 @@ const messages: Messages = {
   "Note updated": "笔记已更新",
   "Edit note": "编辑笔记",
   Edit: "编辑",
-  "Some of this note's share links can't be updated, so saving turns them off.": "这条笔记的部分分享链接无法更新,保存时会被关闭。",
-  "{n} share links could not be carried over and were turned off": "{n} 个分享链接无法保留,已被关闭",
+  "Some of this note's share links can't be updated, so saving turns them off.":
+    "这条笔记的部分分享链接无法更新,保存时会被关闭。",
+  "{n} share links could not be carried over and were turned off":
+    "{n} 个分享链接无法保留,已被关闭",
   "Note encrypted and saved": "笔记已加密并保存",
   "New private note": "新建私密笔记",
   Title: "标题",
@@ -70,15 +73,19 @@ const messages: Messages = {
   "Copy link": "复制链接",
   "Revoke link": "撤销链接",
   "Revoke this link?": "撤销此链接？",
-  "Anyone holding it will no longer be able to open it. The file stays in your drive.": "持有它的人将无法再打开。文件仍保留在你的云盘中。",
+  "Anyone holding it will no longer be able to open it. The file stays in your drive.":
+    "持有它的人将无法再打开。文件仍保留在你的云盘中。",
   "Member since {date}": "注册于 {date}",
   Profile: "个人资料",
   Appearance: "外观",
   "Light by default. Dark and system are one click away.": "默认浅色。深色和跟随系统只需点一下。",
-  "Detected from your browser; your choice is remembered on this device.": "根据浏览器自动识别；你的选择会记在此设备上。",
-  "Your files aren't re-encrypted — only the key that unlocks them is re-sealed.": "你的文件不会重新加密——只是重新封存解锁它们的密钥。",
+  "Detected from your browser; your choice is remembered on this device.":
+    "根据浏览器自动识别；你的选择会记在此设备上。",
+  "Your files aren't re-encrypted — only the key that unlocks them is re-sealed.":
+    "你的文件不会重新加密——只是重新封存解锁它们的密钥。",
   "This device": "此设备",
-  "Locking forgets the key on this device; signing out also ends the session.": "锁定会让此设备忘记密钥；退出登录还会结束会话。",
+  "Locking forgets the key on this device; signing out also ends the session.":
+    "锁定会让此设备忘记密钥；退出登录还会结束会话。",
   "Lock now": "立即锁定",
   Encryption: "加密",
   "What protects your data.": "保护你数据的机制。",
@@ -96,7 +103,8 @@ const messages: Messages = {
   "Update password": "更新密码",
   "Your account and all data have been destroyed": "你的账户和全部数据已销毁",
   "Delete account": "删除账户",
-  "Permanently destroys every file, note, folder and link.": "永久销毁所有文件、笔记、文件夹和链接。",
+  "Permanently destroys every file, note, folder and link.":
+    "永久销毁所有文件、笔记、文件夹和链接。",
   "Delete your account?": "删除你的账户？",
   "This can't be undone. Enter your password to confirm.": "此操作无法撤销。请输入密码以确认。",
   "Permanently delete everything": "永久删除全部内容",
@@ -111,11 +119,12 @@ const messages: Messages = {
   "That browser has been signed out": "该浏览器已退出登录",
   "Signed out everywhere else": "已退出其他所有位置",
   "Sign out everywhere else": "退出其他所有位置",
-  "We keep the browser's name and when it was used, not its IP address.": "我们只保存浏览器名称和使用时间，不保存 IP 地址。",
+  "We keep the browser's name and when it was used, not its IP address.":
+    "我们只保存浏览器名称和使用时间，不保存 IP 地址。",
   Email: "邮件",
   "We only ever say how many files arrived. Their names are encrypted, so we can't say which.":
     "我们只会告诉你收到了几个文件。文件名是加密的，所以我们无法说出是哪些。",
   "Email me when someone sends files through my links": "有人通过我的链接发送文件时给我发邮件",
-}
+};
 
-export default messages
+export default messages;

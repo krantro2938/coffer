@@ -1,4 +1,4 @@
-import type { Messages } from "../types"
+import type { Messages } from "../types";
 
 /** Making links, and the pages that open them. */
 const messages: Messages = {
@@ -55,12 +55,14 @@ const messages: Messages = {
     "Поделитесь файлом с диска — ссылка появится здесь и будет видна, пока не истечёт или не сгорит.",
   "Go to my drive": "Перейти к диску",
   "That key doesn't look right": "Ключ выглядит неверно",
-  "It should be 16 characters, like h4c9-w2pz-8rtf-6mxn.": "Он должен состоять из 16 символов, например h4c9-w2pz-8rtf-6mxn.",
+  "It should be 16 characters, like h4c9-w2pz-8rtf-6mxn.":
+    "Он должен состоять из 16 символов, например h4c9-w2pz-8rtf-6mxn.",
   "This link needs a password": "Для этой ссылки нужен пароль",
   "Deriving key from password": "Получение ключа из пароля",
   Unlocking: "Открытие",
   Decrypting: "Расшифровка",
-  "Couldn't decrypt — the link may be damaged": "Не удалось расшифровать — возможно, ссылка повреждена",
+  "Couldn't decrypt — the link may be damaged":
+    "Не удалось расшифровать — возможно, ссылка повреждена",
   "This link is gone": "Этой ссылки больше нет",
   "It may have expired, reached its view limit, or been revoked by its owner. There's nothing left to decrypt — that's by design.":
     "Возможно, истёк её срок, исчерпан лимит просмотров или владелец её отозвал. Расшифровывать больше нечего — так и задумано.",
@@ -69,11 +71,13 @@ const messages: Messages = {
   "It will be decrypted right here in your browser. Nothing readable ever touches the server.":
     "Расшифровка произойдёт прямо в вашем браузере. Ничего читаемого на сервер не попадает.",
   "Decryption key": "Ключ расшифровки",
-  "This link arrived without its key. Ask the sender for it.": "Ссылка пришла без ключа. Попросите его у отправителя.",
+  "This link arrived without its key. Ask the sender for it.":
+    "Ссылка пришла без ключа. Попросите его у отправителя.",
   "Password required": "Нужен пароль",
   "Enter the password you were given": "Введите полученный пароль",
   Decrypt: "Расшифровать",
-  "Some links self-destruct once opened. Save what you need.": "Некоторые ссылки самоуничтожаются после открытия. Сохраните то, что нужно.",
+  "Some links self-destruct once opened. Save what you need.":
+    "Некоторые ссылки самоуничтожаются после открытия. Сохраните то, что нужно.",
   "Private note": "Личная заметка",
   "link expires {when}": "ссылка истекает {when}",
   Verified: "Проверено",
@@ -83,7 +87,8 @@ const messages: Messages = {
     "Ссылка самоуничтожилась. Сохраните всё нужное, прежде чем закрыть страницу, — открыть её снова не получится.",
   "This link can be opened {n} more times.":
     "Ссылку можно открыть ещё {n} раз.|Ссылку можно открыть ещё {n} раза.|Ссылку можно открыть ещё {n} раз.",
-  "{n} files were no longer available": "{n} файл уже недоступен|{n} файла уже недоступны|{n} файлов уже недоступны",
+  "{n} files were no longer available":
+    "{n} файл уже недоступен|{n} файла уже недоступны|{n} файлов уже недоступны",
   "Download {name}": "Скачать «{name}»",
   "Decrypting & zipping": "Расшифровка и упаковка в архив",
   "Download all as .zip": "Скачать всё архивом .zip",
@@ -91,7 +96,8 @@ const messages: Messages = {
   "Can view": "Могут смотреть",
   "Open and download what is in the folder": "Открывать и скачивать содержимое папки",
   "Can view and add files": "Могут смотреть и добавлять файлы",
-  "Also upload into the folder; everyone with the link sees it": "Ещё и загружать в папку; добавленное видят все, у кого есть ссылка",
+  "Also upload into the folder; everyone with the link sees it":
+    "Ещё и загружать в папку; добавленное видят все, у кого есть ссылка",
   "{n} files added": "Добавлен {n} файл|Добавлено {n} файла|Добавлено {n} файлов",
   "added through this link": "добавлен по этой ссылке",
   "Adding {name}…": "Добавление {name}…",
@@ -99,6 +105,6 @@ const messages: Messages = {
     "По этой ссылке можно добавлять файлы в папку. Они сначала шифруются здесь, и их увидят все, у кого есть ссылка.",
   "The key stays in your browser. It decrypts the share here, and never reaches our server.":
     "Ключ остаётся в вашем браузере. Он расшифровывает файлы здесь и никогда не попадает на наш сервер.",
-}
+};
 
-export default messages
+export default messages;

@@ -1,8 +1,9 @@
-import type { Messages } from "../types"
+import type { Messages } from "../types";
 
 /** Signing up, signing in, recovery and the welcome. */
 const messages: Messages = {
-  "Your password is the only key. We never see it.": "Tu contraseña es la única clave. Nunca la vemos.",
+  "Your password is the only key. We never see it.":
+    "Tu contraseña es la única clave. Nunca la vemos.",
   "Every file, every name, every folder.": "Cada archivo, cada nombre, cada carpeta.",
   "Too short": "Demasiado corta",
   Weak: "Débil",
@@ -27,13 +28,15 @@ const messages: Messages = {
   "Store it in a password manager or print it. It won't be shown again.":
     "Guárdala en un gestor de contraseñas o imprímela. No se volverá a mostrar.",
   "I've saved it — open my drive": "La he guardado — abrir mi unidad",
-  "Just an email and a password. No verification, no tracking.": "Solo un correo y una contraseña. Sin verificación, sin rastreo.",
+  "Just an email and a password. No verification, no tracking.":
+    "Solo un correo y una contraseña. Sin verificación, sin rastreo.",
   "Registration is closed on this server.": "El registro está cerrado en este servidor.",
   "Confirm password": "Confirma la contraseña",
   "Generating keys…": "Generando claves…",
   "Create drive": "Crear unidad",
   "Already have one?": "¿Ya tienes una?",
-  "Password reset — all other devices were signed out": "Contraseña restablecida — se cerró la sesión en los demás dispositivos",
+  "Password reset — all other devices were signed out":
+    "Contraseña restablecida — se cerró la sesión en los demás dispositivos",
   "Reset with recovery key": "Restablecer con la clave de recuperación",
   "Your recovery key unlocks your master key, which we re-seal with a new password. Your files stay intact.":
     "Tu clave de recuperación abre tu clave maestra, que volvemos a sellar con una contraseña nueva. Tus archivos quedan intactos.",
@@ -73,11 +76,14 @@ const messages: Messages = {
   "Open my drive": "Abrir mi unidad",
   "Sealed before it left your hands.": "Sellado antes de salir de tus manos.",
   "Your key was made on this device.": "Tu clave se creó en este dispositivo.",
-  "256 random bits. It has never left this browser unsealed.": "256 bits aleatorios. Nunca ha salido de este navegador sin sellar.",
+  "256 random bits. It has never left this browser unsealed.":
+    "256 bits aleatorios. Nunca ha salido de este navegador sin sellar.",
   "Your password seals it.": "Tu contraseña la sella.",
-  "Stretched here with Argon2id. We never receive the password.": "Estirada aquí con Argon2id. Nunca recibimos la contraseña.",
+  "Stretched here with Argon2id. We never receive the password.":
+    "Estirada aquí con Argon2id. Nunca recibimos la contraseña.",
   "Your recovery key is the only spare.": "Tu clave de recuperación es el único repuesto.",
-  "We hold no copy and no back door, so keep it safe.": "No tenemos copia ni puerta trasera, así que guárdala bien.",
+  "We hold no copy and no back door, so keep it safe.":
+    "No tenemos copia ni puerta trasera, así que guárdala bien.",
   "This is all we hold of your key:": "Esto es todo lo que tenemos de tu clave:",
   "Setting the combination…": "Ajustando la combinación…",
   "Your private drive is ready.": "Tu unidad privada está lista.",
@@ -91,7 +97,8 @@ const messages: Messages = {
   "To share": "Para compartir",
   "Your drive is read-only and its links are paused: you can still download and delete, but not add.":
     "Tu unidad es de solo lectura y sus enlaces están en pausa: puedes descargar y eliminar, pero no añadir.",
-  "Unless you renew, your files are deleted on {date}.": "Si no renuevas, tus archivos se eliminarán el {date}.",
+  "Unless you renew, your files are deleted on {date}.":
+    "Si no renuevas, tus archivos se eliminarán el {date}.",
   Terms: "Condiciones",
   Refunds: "Reembolsos",
   Privacy: "Privacidad",
@@ -104,6 +111,6 @@ const messages: Messages = {
   "It unlocks the key that protects your files": "Abre la clave que protege tus archivos",
   "Our server only stores what it can't read": "Nuestro servidor solo guarda lo que no puede leer",
   "Free, with {size} for your files.": "Gratis, con {size} para tus archivos.",
-}
+};
 
-export default messages
+export default messages;

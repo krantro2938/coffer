@@ -1,4 +1,4 @@
-import type { Messages } from "../types"
+import type { Messages } from "../types";
 
 /** Plans and payment, reports and invitations. */
 const messages: Messages = {
@@ -15,7 +15,8 @@ const messages: Messages = {
   "Harassment or private information": "Intimidatie of privé-informatie",
   "Something else": "Iets anders",
   "What did you find?": "Wat heb je gevonden?",
-  "Your email, if we may ask you more (optional)": "Je e-mailadres, als we je meer mogen vragen (optioneel)",
+  "Your email, if we may ask you more (optional)":
+    "Je e-mailadres, als we je meer mogen vragen (optioneel)",
   "Let the reviewer open this link": "Laat de beoordelaar deze link openen",
   "Sends the link's key with your report. Without it we can only act on your description.":
     "Stuurt de sleutel van de link mee met je melding. Zonder die sleutel kunnen we alleen op je beschrijving afgaan.",
@@ -44,7 +45,8 @@ const messages: Messages = {
   "Choose the size of your drive": "Kies de grootte van je drive",
   "Your account is ready. Pick a plan to open your drive; you can change or cancel it at any time.":
     "Je account is klaar. Kies een abonnement om je drive te openen; je kunt het op elk moment wijzigen of opzeggen.",
-  "Plans are unavailable right now. Please try again shortly.": "Abonnementen zijn nu niet beschikbaar. Probeer het zo opnieuw.",
+  "Plans are unavailable right now. Please try again shortly.":
+    "Abonnementen zijn nu niet beschikbaar. Probeer het zo opnieuw.",
   "Confirming your payment…": "Je betaling wordt bevestigd…",
   "This takes a few seconds.": "Dit duurt een paar seconden.",
   "Your drive is ready": "Je drive is klaar",
@@ -55,12 +57,14 @@ const messages: Messages = {
   "Free to start. Plans from {price} a month when you need more space.":
     "Gratis starten. Abonnementen vanaf {price} per maand als je meer ruimte nodig hebt.",
   Plan: "Abonnement",
-  "Change the size of your drive, update your card or cancel.": "Wijzig de grootte van je drive, werk je kaart bij of zeg op.",
+  "Change the size of your drive, update your card or cancel.":
+    "Wijzig de grootte van je drive, werk je kaart bij of zeg op.",
   "Manage billing": "Betaling beheren",
   Active: "Actief",
   "Renews on {date}": "Wordt verlengd op {date}",
   "Cancelled. Your drive stays open until {date}.": "Opgezegd. Je drive blijft open tot {date}.",
-  "Ended. Your drive is read-only until you pick a plan again.": "Beëindigd. Je drive is alleen-lezen totdat je weer een abonnement kiest.",
+  "Ended. Your drive is read-only until you pick a plan again.":
+    "Beëindigd. Je drive is alleen-lezen totdat je weer een abonnement kiest.",
   "Your last payment didn't go through. Update your card under Manage billing to keep your drive open.":
     "Je laatste betaling is niet gelukt. Werk je kaart bij onder Betaling beheren om je drive open te houden.",
   Switch: "Overstappen",
@@ -71,7 +75,7 @@ const messages: Messages = {
   "Payments stay away from your files": "Betalingen blijven uit de buurt van je bestanden",
   "A drive is paid for through Paddle, on a bare checkout page kept apart from the app. Paddle learns the email and card you type there and nothing else: no keys, no file names, no contents. The app itself still makes no third-party requests, and storage is rented from a provider that only ever holds ciphertext.":
     "Een drive betaal je via Paddle, op een kale betaalpagina die los staat van de app. Paddle krijgt het e-mailadres en de kaart die je daar invult en verder niets: geen sleutels, geen bestandsnamen, geen inhoud. De app zelf doet nog steeds geen verzoeken naar derden, en de opslag wordt gehuurd bij een aanbieder die alleen versleutelde gegevens bewaart.",
-  "Start free. Pay when you need more room.": "Begin gratis. Betaal als je meer ruimte nodig hebt.",
+  "Start free. Pay when you need more room": "Begin gratis. Betaal als je meer ruimte nodig hebt",
   "The free account is yours to keep, with nothing deleted. Pay only when you need more room.":
     "Het gratis account is voor altijd van jou en er wordt niets verwijderd. Betaal alleen als je meer ruimte nodig hebt.",
   Free: "Gratis",
@@ -113,6 +117,6 @@ const messages: Messages = {
   "Coming soon": "Binnenkort",
   "Paid plans are not on sale yet. Until they are, every drive is a free drive.":
     "Betaalde abonnementen zijn nog niet te koop. Tot die tijd is elke drive gratis.",
-}
+};
 
-export default messages
+export default messages;

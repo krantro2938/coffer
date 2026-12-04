@@ -1,63 +1,66 @@
-import { useEffect, useState } from "react"
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router"
-import { toast } from "sonner"
-import { ArrowRightIcon, Loader2Icon } from "lucide-react"
-import { AuthLayout } from "@/components/auth-layout"
-import { GoogleButton } from "@/components/google-button"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Switch } from "@/components/ui/switch"
-import { track } from "@/lib/analytics"
-import { useI18n } from "@/lib/i18n"
-import { useSession } from "@/lib/session"
+import { useEffect, useState } from "react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { toast } from "sonner";
+import { ArrowRightIcon, Loader2Icon } from "lucide-react";
+import { AuthLayout } from "@/components/auth-layout";
+import { GoogleButton } from "@/components/google-button";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
+import { track } from "@/lib/analytics";
+import { useI18n } from "@/lib/i18n";
+import { useSession } from "@/lib/session";
 
 // The server sends the same title and description with the page (server/internal/app/seo.go).
 export const Route = createFileRoute("/login")({
   head: () => ({
-    meta: [{ title: "Sign in — Coffer" }, { name: "description", content: "Unlock your encrypted Coffer drive." }],
+    meta: [
+      { title: "Sign in — Coffer" },
+      { name: "description", content: "Unlock your encrypted Coffer drive." },
+    ],
   }),
   component: Login,
-})
+});
 
 function Login() {
-  const { login } = useSession()
-  const { t } = useI18n()
-  const navigate = useNavigate()
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
-  const [remember, setRemember] = useState(false)
-  const [busy, setBusy] = useState(false)
+  const { login } = useSession();
+  const { t } = useI18n();
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [remember, setRemember] = useState(false);
+  const [busy, setBusy] = useState(false);
 
   // Coming back from a Google sign-in that did not work out.
   useEffect(() => {
-    const url = new URL(location.href)
-    const outcome = url.searchParams.get("google")
-    if (!outcome) return
-    url.searchParams.delete("google")
-    history.replaceState(history.state, "", url)
+    const url = new URL(location.href);
+    const outcome = url.searchParams.get("google");
+    if (!outcome) return;
+    url.searchParams.delete("google");
+    history.replaceState(history.state, "", url);
     toast.error(
       outcome === "closed"
         ? t("Registration is closed on this server.")
         : outcome === "suspended"
           ? t("this account has been suspended")
-          : t("Google sign-in didn't go through. Try again, or use your password.")
-    )
-  }, [t])
+          : t("Google sign-in didn't go through. Try again, or use your password."),
+    );
+  }, [t]);
 
   const submit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setBusy(true)
+    e.preventDefault();
+    setBusy(true);
     try {
-      await login(email, password, remember)
-      track("login-completed")
-      navigate({ to: "/drive" })
+      await login(email, password, remember);
+      track("login-completed");
+      navigate({ to: "/drive" });
     } catch (err) {
-      toast.error((err as Error).message)
+      toast.error((err as Error).message);
     } finally {
-      setBusy(false)
+      setBusy(false);
     }
-  }
+  };
 
   return (
     <AuthLayout>
@@ -99,7 +102,9 @@ function Login() {
           <label className="flex cursor-pointer items-start justify-between gap-4 rounded-xl border bg-muted/40 p-3">
             <span className="text-sm">
               {t("Stay unlocked on this device")}
-              <span className="block text-xs text-muted-foreground">{t("Only on devices you alone use.")}</span>
+              <span className="block text-xs text-muted-foreground">
+                {t("Only on devices you alone use.")}
+              </span>
             </span>
             <Switch checked={remember} onCheckedChange={setRemember} />
           </label>
@@ -117,11 +122,14 @@ function Login() {
         </Button>
         <p className="text-center text-sm text-muted-foreground">
           {t("New here?")}{" "}
-          <Link to="/register" className="font-medium text-foreground underline-offset-4 hover:underline">
+          <Link
+            to="/register"
+            className="font-medium text-foreground underline-offset-4 hover:underline"
+          >
             {t("Create a drive")}
           </Link>
         </p>
       </form>
     </AuthLayout>
-  )
+  );
 }

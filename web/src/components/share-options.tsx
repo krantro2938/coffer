@@ -1,19 +1,27 @@
-import { useState } from "react"
-import { EyeIcon, EyeOffIcon, FlameIcon, KeyRoundIcon, Link2Icon, ShieldAlertIcon, TimerIcon } from "lucide-react"
-import { Input } from "@/components/ui/input"
-import { Switch } from "@/components/ui/switch"
-import { OptionPicker } from "@/components/option-picker"
-import { EXPIRY_OPTIONS, VIEW_OPTIONS } from "@/lib/format"
-import { useI18n } from "@/lib/i18n"
-import { cn } from "@/lib/utils"
+import { useState } from "react";
+import {
+  EyeIcon,
+  EyeOffIcon,
+  FlameIcon,
+  KeyRoundIcon,
+  Link2Icon,
+  ShieldAlertIcon,
+  TimerIcon,
+} from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Switch } from "@/components/ui/switch";
+import { OptionPicker } from "@/components/option-picker";
+import { EXPIRY_OPTIONS, VIEW_OPTIONS } from "@/lib/format";
+import { useI18n } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 
 export type ShareOptionsState = {
-  expiresIn: number // seconds, 0 = never
-  maxViews: number // 0 = unlimited
-  usePassword: boolean
-  password: string
-  shortLink: boolean
-}
+  expiresIn: number; // seconds, 0 = never
+  maxViews: number; // 0 = unlimited
+  usePassword: boolean;
+  password: string;
+  shortLink: boolean;
+};
 
 export const defaultShareOptions = (expiresIn = 86400): ShareOptionsState => ({
   expiresIn,
@@ -21,7 +29,7 @@ export const defaultShareOptions = (expiresIn = 86400): ShareOptionsState => ({
   usePassword: false,
   password: "",
   shortLink: false,
-})
+});
 
 export function ShareOptionsFields({
   value,
@@ -29,21 +37,35 @@ export function ShareOptionsFields({
   maxExpiry,
   className,
 }: {
-  value: ShareOptionsState
-  onChange: (v: ShareOptionsState) => void
-  maxExpiry?: number
-  className?: string
+  value: ShareOptionsState;
+  onChange: (v: ShareOptionsState) => void;
+  maxExpiry?: number;
+  className?: string;
 }) {
-  const [show, setShow] = useState(false)
-  const { t } = useI18n()
-  const set = (patch: Partial<ShareOptionsState>) => onChange({ ...value, ...patch })
-  const expiries = EXPIRY_OPTIONS.filter((o) => !maxExpiry || (o.value > 0 && o.value <= maxExpiry))
+  const [show, setShow] = useState(false);
+  const { t } = useI18n();
+  const set = (patch: Partial<ShareOptionsState>) => onChange({ ...value, ...patch });
+  const expiries = EXPIRY_OPTIONS.filter(
+    (o) => !maxExpiry || (o.value > 0 && o.value <= maxExpiry),
+  );
 
   return (
     <div className={cn("grid gap-3", className)}>
       <div className="grid grid-cols-2 gap-3">
-        <OptionPicker label="Expires" icon={TimerIcon} value={value.expiresIn} options={expiries} onChange={(v) => set({ expiresIn: v })} />
-        <OptionPicker label="Views" icon={FlameIcon} value={value.maxViews} options={VIEW_OPTIONS} onChange={(v) => set({ maxViews: v })} />
+        <OptionPicker
+          label="Expires"
+          icon={TimerIcon}
+          value={value.expiresIn}
+          options={expiries}
+          onChange={(v) => set({ expiresIn: v })}
+        />
+        <OptionPicker
+          label="Views"
+          icon={FlameIcon}
+          value={value.maxViews}
+          options={VIEW_OPTIONS}
+          onChange={(v) => set({ maxViews: v })}
+        />
       </div>
       <div className="divide-y divide-background rounded-xl bg-muted">
         <div className="px-4 py-3.5">
@@ -80,7 +102,9 @@ export function ShareOptionsFields({
                 </button>
               </div>
               <p className="px-1 text-xs leading-relaxed text-muted-foreground">
-                {t("Mixed into the encryption key. Share it through a different channel than the link.")}
+                {t(
+                  "Mixed into the encryption key. Share it through a different channel than the link.",
+                )}
               </p>
             </div>
           )}
@@ -98,15 +122,19 @@ export function ShareOptionsFields({
               <ShieldAlertIcon className="mt-px size-3.5 shrink-0 text-coral" />
               <span>
                 {t("Just")} <span className="font-mono text-foreground">/s/k7m3xq2</span>{" "}
-                {t("— easy to type, no key in the link. The server keeps the key, so this isn't end-to-end encrypted")}
-                {value.usePassword ? t(" — but your password still is.") : t(". Add a password to keep it private.")}
+                {t(
+                  "— easy to type, no key in the link. The server keeps the key, so this isn't end-to-end encrypted",
+                )}
+                {value.usePassword
+                  ? t(" — but your password still is.")
+                  : t(". Add a password to keep it private.")}
               </span>
             </p>
           )}
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 export function toShareOptions(v: ShareOptionsState) {
@@ -115,5 +143,5 @@ export function toShareOptions(v: ShareOptionsState) {
     maxViews: v.maxViews || null,
     expiresIn: v.expiresIn || null,
     shortLink: v.shortLink,
-  }
+  };
 }

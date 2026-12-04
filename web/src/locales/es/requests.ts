@@ -1,4 +1,4 @@
-import type { Messages } from "../types"
+import type { Messages } from "../types";
 
 /** File requests: the owner's list and the page behind an upload link. */
 const messages: Messages = {
@@ -70,7 +70,8 @@ const messages: Messages = {
   "Encrypted in your browser before they leave it. Only the person who gave you this link can open them.":
     "Se cifran en tu navegador antes de salir de él. Solo quien te dio este enlace puede abrirlos.",
   "{n} files delivered": "{n} archivo entregado|{n} archivos entregados",
-  "You can close this page. Nothing was kept in this browser.": "Puedes cerrar esta página. No se ha guardado nada en este navegador.",
+  "You can close this page. Nothing was kept in this browser.":
+    "Puedes cerrar esta página. No se ha guardado nada en este navegador.",
   "Send more": "Enviar más",
   "This link has all the files it asked for.": "Este enlace ya tiene todos los archivos que pedía.",
   "Up to {size} per file": "Hasta {size} por archivo",
@@ -88,7 +89,8 @@ const messages: Messages = {
   "No account needed.": "Sin necesidad de cuenta.",
   "This link closes {when}.": "Este enlace se cierra {when}.",
   "How the encryption works": "Cómo funciona el cifrado",
-  "Larger than the {size} this link takes per file": "Supera los {size} que este enlace acepta por archivo",
+  "Larger than the {size} this link takes per file":
+    "Supera los {size} que este enlace acepta por archivo",
   "This upload link doesn't exist": "Este enlace de subida no existe",
   "Check that you copied all of it, or ask whoever sent it for a new one.":
     "Comprueba que lo copiaste entero o pide uno nuevo a quien te lo envió.",
@@ -101,9 +103,11 @@ const messages: Messages = {
   "This page couldn't load": "No se pudo cargar esta página",
   "Check your connection and try again.": "Comprueba tu conexión e inténtalo de nuevo.",
   "About Coffer": "Acerca de Coffer",
-  "{n} files were delivered before that.": "Antes de eso se entregó {n} archivo.|Antes de eso se entregaron {n} archivos.",
+  "{n} files were delivered before that.":
+    "Antes de eso se entregó {n} archivo.|Antes de eso se entregaron {n} archivos.",
   "Need files from someone yourself?": "¿Necesitas recibir archivos de alguien?",
-  "Send your own files the same way. No account needed.": "Envía tus propios archivos de la misma forma. No hace falta cuenta.",
+  "Send your own files the same way. No account needed.":
+    "Envía tus propios archivos de la misma forma. No hace falta cuenta.",
   "Your free account has {n} request links open at a time. Close one, or choose a plan for as many as you like.":
     "Tu cuenta gratuita admite {n} enlaces de solicitud abiertos a la vez. Cierra uno o elige un plan para tener todos los que quieras.",
   "Your free account has {n} request links open at a time. Close one to open another.":
@@ -116,6 +120,6 @@ const messages: Messages = {
   "From {email} · address confirmed": "De {email} · dirección confirmada",
   "Encrypted in your browser before they leave it. Only {email} can open them.":
     "Se cifran en tu navegador antes de salir de él. Solo {email} puede abrirlos.",
-}
+};
 
-export default messages
+export default messages;

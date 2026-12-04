@@ -1,8 +1,9 @@
-import type { Messages } from "../types"
+import type { Messages } from "../types";
 
 /** Signing up, signing in, recovery and the welcome. */
 const messages: Messages = {
-  "Your password is the only key. We never see it.": "Ihr Passwort ist der einzige Schlüssel. Wir sehen es nie.",
+  "Your password is the only key. We never see it.":
+    "Ihr Passwort ist der einzige Schlüssel. Wir sehen es nie.",
   "Every file, every name, every folder.": "Jede Datei, jeder Name, jeder Ordner.",
   "Too short": "Zu kurz",
   Weak: "Schwach",
@@ -27,13 +28,15 @@ const messages: Messages = {
   "Store it in a password manager or print it. It won't be shown again.":
     "Legen Sie ihn in einem Passwortmanager ab oder drucken Sie ihn aus. Er wird nicht noch einmal angezeigt.",
   "I've saved it — open my drive": "Gespeichert — mein Laufwerk öffnen",
-  "Just an email and a password. No verification, no tracking.": "Nur E-Mail und Passwort. Keine Bestätigung, kein Tracking.",
+  "Just an email and a password. No verification, no tracking.":
+    "Nur E-Mail und Passwort. Keine Bestätigung, kein Tracking.",
   "Registration is closed on this server.": "Auf diesem Server ist die Registrierung geschlossen.",
   "Confirm password": "Passwort bestätigen",
   "Generating keys…": "Schlüssel werden erzeugt…",
   "Create drive": "Laufwerk anlegen",
   "Already have one?": "Schon eines vorhanden?",
-  "Password reset — all other devices were signed out": "Passwort zurückgesetzt — alle anderen Geräte wurden abgemeldet",
+  "Password reset — all other devices were signed out":
+    "Passwort zurückgesetzt — alle anderen Geräte wurden abgemeldet",
   "Reset with recovery key": "Mit Wiederherstellungsschlüssel zurücksetzen",
   "Your recovery key unlocks your master key, which we re-seal with a new password. Your files stay intact.":
     "Ihr Wiederherstellungsschlüssel entsperrt Ihren Hauptschlüssel, den wir mit einem neuen Passwort neu versiegeln. Ihre Dateien bleiben unberührt.",
@@ -73,11 +76,14 @@ const messages: Messages = {
   "Open my drive": "Mein Laufwerk öffnen",
   "Sealed before it left your hands.": "Versiegelt, bevor es Ihre Hände verließ.",
   "Your key was made on this device.": "Ihr Schlüssel wurde auf diesem Gerät erzeugt.",
-  "256 random bits. It has never left this browser unsealed.": "256 zufällige Bit. Er hat diesen Browser nie unversiegelt verlassen.",
+  "256 random bits. It has never left this browser unsealed.":
+    "256 zufällige Bit. Er hat diesen Browser nie unversiegelt verlassen.",
   "Your password seals it.": "Ihr Passwort versiegelt ihn.",
-  "Stretched here with Argon2id. We never receive the password.": "Hier mit Argon2id gestreckt. Das Passwort erhalten wir nie.",
+  "Stretched here with Argon2id. We never receive the password.":
+    "Hier mit Argon2id gestreckt. Das Passwort erhalten wir nie.",
   "Your recovery key is the only spare.": "Ihr Wiederherstellungsschlüssel ist der einzige Ersatz.",
-  "We hold no copy and no back door, so keep it safe.": "Wir haben keine Kopie und keine Hintertür, bewahren Sie ihn also gut auf.",
+  "We hold no copy and no back door, so keep it safe.":
+    "Wir haben keine Kopie und keine Hintertür, bewahren Sie ihn also gut auf.",
   "This is all we hold of your key:": "Das ist alles, was wir von Ihrem Schlüssel haben:",
   "Setting the combination…": "Die Kombination wird eingestellt…",
   "Your private drive is ready.": "Ihr privates Laufwerk ist bereit.",
@@ -91,7 +97,8 @@ const messages: Messages = {
   "To share": "Zum Teilen",
   "Your drive is read-only and its links are paused: you can still download and delete, but not add.":
     "Ihr Laufwerk ist schreibgeschützt und seine Links sind pausiert: Herunterladen und Löschen geht weiterhin, Hinzufügen nicht.",
-  "Unless you renew, your files are deleted on {date}.": "Ohne Verlängerung werden Ihre Dateien am {date} gelöscht.",
+  "Unless you renew, your files are deleted on {date}.":
+    "Ohne Verlängerung werden Ihre Dateien am {date} gelöscht.",
   Terms: "Bedingungen",
   Refunds: "Rückerstattung",
   Privacy: "Datenschutz",
@@ -101,9 +108,11 @@ const messages: Messages = {
   "and the": "und der",
   "privacy policy": "Datenschutzerklärung zu",
   "Your password stays on your device": "Ihr Passwort bleibt auf Ihrem Gerät",
-  "It unlocks the key that protects your files": "Es öffnet den Schlüssel, der Ihre Dateien schützt",
-  "Our server only stores what it can't read": "Unser Server speichert nur, was er nicht lesen kann",
+  "It unlocks the key that protects your files":
+    "Es öffnet den Schlüssel, der Ihre Dateien schützt",
+  "Our server only stores what it can't read":
+    "Unser Server speichert nur, was er nicht lesen kann",
   "Free, with {size} for your files.": "Kostenlos, mit {size} für Ihre Dateien.",
-}
+};
 
-export default messages
+export default messages;

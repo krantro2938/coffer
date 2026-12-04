@@ -1,4 +1,4 @@
-import type { Messages } from "../types"
+import type { Messages } from "../types";
 
 /** Errors, including the ones the server sends (keyed by its English text). */
 const messages: Messages = {
@@ -31,7 +31,8 @@ const messages: Messages = {
   "sign in to upload": "请登录后上传",
   "upload limit reached, try again later": "已达上传上限，请稍后再试",
   "anonymous drops cannot be stored in a drive": "匿名分享不能保存到云盘",
-  "file exceeds the maximum size for anonymous drops, sign in for more": "文件超过匿名分享的最大大小，登录后可上传更大的文件",
+  "file exceeds the maximum size for anonymous drops, sign in for more":
+    "文件超过匿名分享的最大大小，登录后可上传更大的文件",
   "invalid expiry": "有效期无效",
   "item already exists": "项目已存在",
   "upload already completed": "上传已完成",
@@ -66,7 +67,8 @@ const messages: Messages = {
   "the plan could not be changed, check your payment method": "无法更改套餐，请检查你的付款方式",
   "there is no plan to manage yet": "还没有可管理的套餐",
   "the checkout could not be opened, please try again shortly": "无法打开结账页面，请稍后再试",
-  "your plan could not be cancelled, so nothing was deleted; try again shortly": "无法取消你的套餐，因此没有删除任何内容；请稍后再试",
+  "your plan could not be cancelled, so nothing was deleted; try again shortly":
+    "无法取消你的套餐，因此没有删除任何内容；请稍后再试",
   "confirm your email first": "请先确认你的邮箱",
   "that code has expired, request a new one": "验证码已过期，请重新获取",
   "that code is not right": "验证码不正确",
@@ -89,14 +91,16 @@ const messages: Messages = {
   "this upload link has all the files it asked for": "此上传链接已收齐所需的文件",
   "that is more than this upload link can still take": "超出了此上传链接还能接收的容量",
   "there is not enough room left for this file": "剩余空间不足以存放此文件",
-  "open your drive once so the files that came in are filed, then try again": "请先打开一次云盘，让收到的文件完成归档，然后再试",
+  "open your drive once so the files that came in are filed, then try again":
+    "请先打开一次云盘，让收到的文件完成归档，然后再试",
   "remove some closed requests before making more": "请先移除一些已关闭的请求，再创建新的",
   "request already exists": "请求已存在",
   "invalid limits": "限制无效",
   "use sign out to end this session": "请使用“退出登录”来结束当前会话",
   "the server is busy, try again shortly": "服务器繁忙，请稍后再试",
   "there is no cancellation to take back": "没有可撤回的取消",
-  "the cancellation could not be taken back, try again under Manage billing": "无法撤回取消，请在“管理账单”中重试",
-}
+  "the cancellation could not be taken back, try again under Manage billing":
+    "无法撤回取消，请在“管理账单”中重试",
+};
 
-export default messages
+export default messages;

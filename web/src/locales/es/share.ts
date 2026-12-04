@@ -1,4 +1,4 @@
-import type { Messages } from "../types"
+import type { Messages } from "../types";
 
 /** Making links, and the pages that open them. */
 const messages: Messages = {
@@ -42,7 +42,8 @@ const messages: Messages = {
   "QR code": "Código QR",
   "Encrypted share": "Envío cifrado",
   "That code doesn't look right": "Ese código no parece correcto",
-  "Codes look like k7m3xq2 followed by the key.": "Los códigos tienen la forma k7m3xq2 seguida de la clave.",
+  "Codes look like k7m3xq2 followed by the key.":
+    "Los códigos tienen la forma k7m3xq2 seguida de la clave.",
   "Receive a share": "Recibir un envío",
   "Type the short code you were given, or paste the full link. Letters are case-insensitive and look-alikes like O/0 are forgiven.":
     "Escribe el código corto que te dieron o pega el enlace completo. No se distingue entre mayúsculas y minúsculas, y se perdonan confusiones como O/0.",
@@ -55,12 +56,14 @@ const messages: Messages = {
     "Comparte un archivo de tu unidad y aparecerá aquí hasta que caduque o se destruya.",
   "Go to my drive": "Ir a mi unidad",
   "That key doesn't look right": "Esa clave no parece correcta",
-  "It should be 16 characters, like h4c9-w2pz-8rtf-6mxn.": "Debe tener 16 caracteres, como h4c9-w2pz-8rtf-6mxn.",
+  "It should be 16 characters, like h4c9-w2pz-8rtf-6mxn.":
+    "Debe tener 16 caracteres, como h4c9-w2pz-8rtf-6mxn.",
   "This link needs a password": "Este enlace necesita una contraseña",
   "Deriving key from password": "Derivando la clave a partir de la contraseña",
   Unlocking: "Desbloqueando",
   Decrypting: "Descifrando",
-  "Couldn't decrypt — the link may be damaged": "No se pudo descifrar: puede que el enlace esté dañado",
+  "Couldn't decrypt — the link may be damaged":
+    "No se pudo descifrar: puede que el enlace esté dañado",
   "This link is gone": "Este enlace ya no existe",
   "It may have expired, reached its view limit, or been revoked by its owner. There's nothing left to decrypt — that's by design.":
     "Puede que haya caducado, alcanzado su límite de vistas o que su dueño lo haya revocado. No queda nada que descifrar: así está pensado.",
@@ -69,11 +72,13 @@ const messages: Messages = {
   "It will be decrypted right here in your browser. Nothing readable ever touches the server.":
     "Se descifrará aquí mismo, en tu navegador. Nada legible toca nunca el servidor.",
   "Decryption key": "Clave de descifrado",
-  "This link arrived without its key. Ask the sender for it.": "Este enlace llegó sin su clave. Pídesela a quien te lo envió.",
+  "This link arrived without its key. Ask the sender for it.":
+    "Este enlace llegó sin su clave. Pídesela a quien te lo envió.",
   "Password required": "Contraseña necesaria",
   "Enter the password you were given": "Escribe la contraseña que te dieron",
   Decrypt: "Descifrar",
-  "Some links self-destruct once opened. Save what you need.": "Algunos enlaces se autodestruyen al abrirse. Guarda lo que necesites.",
+  "Some links self-destruct once opened. Save what you need.":
+    "Algunos enlaces se autodestruyen al abrirse. Guarda lo que necesites.",
   "Private note": "Nota privada",
   "link expires {when}": "el enlace caduca {when}",
   Verified: "Verificado",
@@ -81,8 +86,10 @@ const messages: Messages = {
   "Download as .txt": "Descargar como .txt",
   "This link has now self-destructed. Save anything you need before closing this page — it can't be opened again.":
     "Este enlace acaba de autodestruirse. Guarda lo que necesites antes de cerrar la página: no se puede volver a abrir.",
-  "This link can be opened {n} more times.": "Este enlace se puede abrir {n} vez más.|Este enlace se puede abrir {n} veces más.",
-  "{n} files were no longer available": "{n} archivo ya no estaba disponible|{n} archivos ya no estaban disponibles",
+  "This link can be opened {n} more times.":
+    "Este enlace se puede abrir {n} vez más.|Este enlace se puede abrir {n} veces más.",
+  "{n} files were no longer available":
+    "{n} archivo ya no estaba disponible|{n} archivos ya no estaban disponibles",
   "Download {name}": "Descargar {name}",
   "Decrypting & zipping": "Descifrando y comprimiendo",
   "Download all as .zip": "Descargar todo como .zip",
@@ -90,7 +97,8 @@ const messages: Messages = {
   "Can view": "Puede ver",
   "Open and download what is in the folder": "Abrir y descargar lo que hay en la carpeta",
   "Can view and add files": "Puede ver y añadir archivos",
-  "Also upload into the folder; everyone with the link sees it": "También subir a la carpeta; lo ven todos los que tengan el enlace",
+  "Also upload into the folder; everyone with the link sees it":
+    "También subir a la carpeta; lo ven todos los que tengan el enlace",
   "{n} files added": "{n} archivo añadido|{n} archivos añadidos",
   "added through this link": "añadido mediante este enlace",
   "Adding {name}…": "Añadiendo {name}…",
@@ -98,6 +106,6 @@ const messages: Messages = {
     "Este enlace te permite añadir archivos a la carpeta. Primero se cifran aquí, y los verán todos los que tengan el enlace.",
   "The key stays in your browser. It decrypts the share here, and never reaches our server.":
     "La clave se queda en tu navegador. Descifra lo compartido aquí y nunca llega a nuestro servidor.",
-}
+};
 
-export default messages
+export default messages;

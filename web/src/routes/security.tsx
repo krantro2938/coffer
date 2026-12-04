@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute } from "@tanstack/react-router";
 import {
   CreditCardIcon,
   FileLockIcon,
@@ -11,11 +11,11 @@ import {
   MonitorSmartphoneIcon,
   ServerIcon,
   type LucideIcon,
-} from "lucide-react"
-import { FileGlyph } from "@/components/file-glyph"
-import { SiteFooter, SiteHeader } from "@/components/site-header"
-import { usePlans, usePlansOpen } from "@/components/plans"
-import { useI18n } from "@/lib/i18n"
+} from "lucide-react";
+import { FileGlyph } from "@/components/file-glyph";
+import { SiteFooter, SiteHeader } from "@/components/site-header";
+import { usePlans, usePlansOpen } from "@/components/plans";
+import { useI18n } from "@/lib/i18n";
 
 // The server sends the same title and description with the page (server/internal/app/seo.go).
 export const Route = createFileRoute("/security")({
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/security")({
     ],
   }),
   component: Security,
-})
+});
 
 const sections: { icon: LucideIcon; title: string; body: string }[] = [
   {
@@ -78,26 +78,45 @@ const sections: { icon: LucideIcon; title: string; body: string }[] = [
     title: "Hardened server",
     body: "Strict Content-Security-Policy with hashed inline scripts, no third-party requests, HttpOnly SameSite=Strict session cookies, CSRF headers, no-referrer policy, rate limits on sign-in and link access, and a janitor that deletes expired and burned data every minute.",
   },
-]
+];
 
 const payments = {
   icon: CreditCardIcon,
   title: "Payments stay away from your files",
   body: "A drive is paid for through Paddle, on a bare checkout page kept apart from the app. Paddle learns the email and card you type there and nothing else: no keys, no file names, no contents. The app itself still makes no third-party requests, and storage is rented from a provider that only ever holds ciphertext.",
-}
+};
 
 /** The same few things twice: as their owner sees them, and as the server holds them. */
 const views = [
-  { kind: "file", type: "application/pdf", name: "passport.pdf", sub: "2.4 MB", id: "itm_7Qk2vX9", noise: "9f3a0c71e4b8d25a6f1c" },
-  { kind: "folder", name: "Taxes 2024", sub: "12 files", id: "fld_m3R8tZp", noise: "c41d7e0b9a2f86e35d10" },
-  { kind: "text", name: "Door code for the new flat", sub: "Note", id: "itm_Wd5nH2c", noise: "07be92f4c1a6d83e5b7f" },
-] as const
+  {
+    kind: "file",
+    type: "application/pdf",
+    name: "passport.pdf",
+    sub: "2.4 MB",
+    id: "itm_7Qk2vX9",
+    noise: "9f3a0c71e4b8d25a6f1c",
+  },
+  {
+    kind: "folder",
+    name: "Taxes 2024",
+    sub: "12 files",
+    id: "fld_m3R8tZp",
+    noise: "c41d7e0b9a2f86e35d10",
+  },
+  {
+    kind: "text",
+    name: "Door code for the new flat",
+    sub: "Note",
+    id: "itm_Wd5nH2c",
+    noise: "07be92f4c1a6d83e5b7f",
+  },
+] as const;
 
 function Security() {
-  const { t } = useI18n()
-  const plans = usePlans()
-  const open = usePlansOpen()
-  const shown = plans && open ? [...sections, payments] : sections
+  const { t } = useI18n();
+  const plans = usePlans();
+  const open = usePlansOpen();
+  const shown = plans && open ? [...sections, payments] : sections;
   return (
     <div className="flex min-h-svh flex-col">
       <SiteHeader />
@@ -110,7 +129,7 @@ function Security() {
             </h1>
             <p className="mt-5 max-w-2xl text-lg text-pretty text-muted-foreground">
               {t(
-                "Coffer is built so that someone who takes over the server, with its database and disks, still can't read your files, their names or your notes. Here is how, and where that protection stops."
+                "Coffer is built so that someone who takes over the server, with its database and disks, still can't read your files, their names or your notes. Here is how, and where that protection stops.",
               )}
             </p>
           </div>
@@ -128,9 +147,15 @@ function Security() {
               <ul className="mt-4 grid gap-1">
                 {views.map((v) => (
                   <li key={v.id} className="flex items-center gap-3 rounded-xl px-1 py-2">
-                    <FileGlyph kind={v.kind} type={"type" in v ? v.type : undefined} name={v.name} />
+                    <FileGlyph
+                      kind={v.kind}
+                      type={"type" in v ? v.type : undefined}
+                      name={v.name}
+                    />
                     <span className="min-w-0">
-                      <span className="block truncate text-sm font-medium">{v.kind === "file" ? v.name : t(v.name)}</span>
+                      <span className="block truncate text-sm font-medium">
+                        {v.kind === "file" ? v.name : t(v.name)}
+                      </span>
                       <span className="block text-xs text-muted-foreground">{t(v.sub)}</span>
                     </span>
                   </li>
@@ -138,7 +163,9 @@ function Security() {
               </ul>
             </div>
             <div className="rounded-[1.75rem] border border-dashed bg-muted/40 p-5 sm:p-6">
-              <h2 className="text-lg font-semibold tracking-tight">{t("What our server stores")}</h2>
+              <h2 className="text-lg font-semibold tracking-tight">
+                {t("What our server stores")}
+              </h2>
               <ul className="mt-4 grid gap-1">
                 {views.map((v) => (
                   <li key={v.id} className="flex items-center gap-3 rounded-xl px-1 py-2">
@@ -146,7 +173,9 @@ function Security() {
                       <FileLockIcon className="size-4" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block truncate font-mono text-sm text-muted-foreground">{v.noise}…</span>
+                      <span className="block truncate font-mono text-sm text-muted-foreground">
+                        {v.noise}…
+                      </span>
                       <span className="block text-xs text-muted-foreground/80">
                         {v.id} · {t("Encrypted name and contents")}
                       </span>
@@ -156,7 +185,9 @@ function Security() {
               </ul>
             </div>
           </div>
-          <p className="mt-4 text-center text-sm text-muted-foreground">{t("The same drive, twice. Only one side holds the key.")}</p>
+          <p className="mt-4 text-center text-sm text-muted-foreground">
+            {t("The same drive, twice. Only one side holds the key.")}
+          </p>
         </section>
 
         <ol className="mt-14 grid gap-3 md:grid-cols-2">
@@ -165,13 +196,17 @@ function Security() {
               <span className="grid size-10 place-items-center rounded-xl bg-secondary text-secondary-foreground">
                 <s.icon className="size-5" />
               </span>
-              <h2 className="mt-4 text-lg font-semibold tracking-tight text-balance">{t(s.title)}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-pretty text-muted-foreground">{t(s.body)}</p>
+              <h2 className="mt-4 text-lg font-semibold tracking-tight text-balance">
+                {t(s.title)}
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-pretty text-muted-foreground">
+                {t(s.body)}
+              </p>
             </li>
           ))}
         </ol>
       </main>
       <SiteFooter />
     </div>
-  )
+  );
 }

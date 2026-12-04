@@ -1,4 +1,4 @@
-import type { Messages } from "../types"
+import type { Messages } from "../types";
 
 /** The drive, its dialogs and the settings page. */
 const messages: Messages = {
@@ -32,7 +32,8 @@ const messages: Messages = {
   Video: "Видео",
   Audio: "Аудио",
   "No matches": "Ничего не найдено",
-  "Names are decrypted locally, so search stays private too.": "Имена расшифровываются локально, поэтому поиск тоже остаётся приватным.",
+  "Names are decrypted locally, so search stays private too.":
+    "Имена расшифровываются локально, поэтому поиск тоже остаётся приватным.",
   "Nothing here yet": "Здесь пока пусто",
   "Drag files anywhere on this page, or start with a note. Everything is encrypted before it leaves your device.":
     "Перетащите файлы в любое место страницы или начните с заметки. Всё шифруется ещё до того, как покинет ваше устройство.",
@@ -78,7 +79,8 @@ const messages: Messages = {
   "Member since {date}": "С нами с {date}",
   Profile: "Профиль",
   Appearance: "Оформление",
-  "Light by default. Dark and system are one click away.": "По умолчанию светлая. Тёмная и системная — в один клик.",
+  "Light by default. Dark and system are one click away.":
+    "По умолчанию светлая. Тёмная и системная — в один клик.",
   "Detected from your browser; your choice is remembered on this device.":
     "Определяется по браузеру; ваш выбор запоминается на этом устройстве.",
   "Your files aren't re-encrypted — only the key that unlocks them is re-sealed.":
@@ -97,15 +99,18 @@ const messages: Messages = {
   "Names & folders": "Имена и папки",
   "Encrypted with your master key": "Зашифрованы вашим мастер-ключом",
   "Danger zone": "Опасная зона",
-  "Password changed — other devices were signed out": "Пароль изменён — на других устройствах выполнен выход",
+  "Password changed — other devices were signed out":
+    "Пароль изменён — на других устройствах выполнен выход",
   "Current password": "Текущий пароль",
   "Confirm new password": "Повторите новый пароль",
   "Update password": "Сменить пароль",
   "Your account and all data have been destroyed": "Ваш аккаунт и все данные уничтожены",
   "Delete account": "Удалить аккаунт",
-  "Permanently destroys every file, note, folder and link.": "Безвозвратно уничтожает все файлы, заметки, папки и ссылки.",
+  "Permanently destroys every file, note, folder and link.":
+    "Безвозвратно уничтожает все файлы, заметки, папки и ссылки.",
   "Delete your account?": "Удалить аккаунт?",
-  "This can't be undone. Enter your password to confirm.": "Это действие необратимо. Введите пароль для подтверждения.",
+  "This can't be undone. Enter your password to confirm.":
+    "Это действие необратимо. Введите пароль для подтверждения.",
   "Permanently delete everything": "Удалить всё безвозвратно",
   Billing: "Оплата",
   "Signed-in browsers": "Браузеры, в которых выполнен вход",
@@ -123,7 +128,8 @@ const messages: Messages = {
   Email: "Почта",
   "We only ever say how many files arrived. Their names are encrypted, so we can't say which.":
     "Мы сообщаем только, сколько файлов пришло. Их имена зашифрованы, поэтому какие именно, мы сказать не можем.",
-  "Email me when someone sends files through my links": "Присылать письмо, когда через мои ссылки присылают файлы",
-}
+  "Email me when someone sends files through my links":
+    "Присылать письмо, когда через мои ссылки присылают файлы",
+};
 
-export default messages
+export default messages;

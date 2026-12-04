@@ -1,4 +1,4 @@
-import type { Messages } from "../types"
+import type { Messages } from "../types";
 
 /** The security page. */
 const messages: Messages = {
@@ -9,7 +9,8 @@ const messages: Messages = {
   "Door code for the new flat": "Deurcode van het nieuwe appartement",
   Note: "Notitie",
   "Encrypted name and contents": "Versleutelde naam en inhoud",
-  "The same drive, twice. Only one side holds the key.": "Dezelfde drive, twee keer. Maar één kant heeft de sleutel.",
+  "The same drive, twice. Only one side holds the key.":
+    "Dezelfde drive, twee keer. Maar één kant heeft de sleutel.",
   "Security model": "Beveiligingsmodel",
   "How Coffer keeps your data unreadable.": "Hoe Coffer je gegevens onleesbaar houdt.",
   "Coffer is built so that someone who takes over the server, with its database and disks, still can't read your files, their names or your notes. Here is how, and where that protection stops.":
@@ -30,7 +31,8 @@ const messages: Messages = {
   "Passwords add a second factor": "Wachtwoorden voegen een tweede factor toe",
   "Password-protected links mix an Argon2id-stretched password (64 MiB, 3 passes) into the key derivation. Someone who intercepts the link still can't open it, and wrong guesses are rate limited and never burn a view.":
     "Links met een wachtwoord mengen een met Argon2id opgerekt wachtwoord (64 MiB, 3 rondes) in de sleutelafleiding. Wie de link onderschept, kan hem nog steeds niet openen, en foute pogingen zijn begrensd en kosten nooit een weergave.",
-  "Your account password never leaves your device": "Je accountwachtwoord verlaat je apparaat nooit",
+  "Your account password never leaves your device":
+    "Je accountwachtwoord verlaat je apparaat nooit",
   "Signing in stretches your password with Argon2id locally and splits the result: an authentication key (which the server peppers and hashes) and a key-encryption key that unwraps your random master key. The server never learns your password or your master key. Changing your password only re-seals the master key.":
     "Bij het inloggen wordt je wachtwoord lokaal opgerekt met Argon2id en wordt het resultaat gesplitst: een authenticatiesleutel (waar de server een geheim aan toevoegt voordat hij de hash bewaart) en een sleutel die je willekeurige hoofdsleutel uitpakt. De server komt je wachtwoord en je hoofdsleutel nooit te weten. Je wachtwoord wijzigen verzegelt alleen de hoofdsleutel opnieuw.",
   "Recovery without a back door": "Herstel zonder achterdeur",
@@ -39,9 +41,10 @@ const messages: Messages = {
   "Hardened server": "Geharde server",
   "Strict Content-Security-Policy with hashed inline scripts, no third-party requests, HttpOnly SameSite=Strict session cookies, CSRF headers, no-referrer policy, rate limits on sign-in and link access, and a janitor that deletes expired and burned data every minute.":
     "Strikte Content-Security-Policy met gehashte inline scripts, geen verzoeken naar derden, sessiecookies met HttpOnly en SameSite=Strict, CSRF-headers, no-referrer-beleid, begrenzing van inlogpogingen en linktoegang, en een opruimproces dat elke minuut verlopen en vernietigde gegevens verwijdert.",
-  "Upload links can add files, and nothing else": "Uploadlinks kunnen bestanden toevoegen, en verder niets",
+  "Upload links can add files, and nothing else":
+    "Uploadlinks kunnen bestanden toevoegen, en verder niets",
   "A file request has its own key pair. The uploader's browser encrypts each file under a fresh key and seals that key to the request's public key (ECDH on P-256, then AES-256-GCM), so only the request's owner can open what arrives. The link cannot list, read or delete anything, not even what it sent, and the server holds the private key only in a form sealed by your master key.":
     "Een bestandsverzoek heeft een eigen sleutelpaar. De browser van de uploader versleutelt elk bestand met een nieuwe sleutel en verzegelt die sleutel voor de publieke sleutel van het verzoek (ECDH op P-256, daarna AES-256-GCM), zodat alleen de eigenaar van het verzoek kan openen wat binnenkomt. De link kan niets opsommen, lezen of verwijderen, zelfs niet wat erdoor is verstuurd, en de server heeft de privésleutel alleen in een vorm die met jouw hoofdsleutel is verzegeld.",
-}
+};
 
-export default messages
+export default messages;

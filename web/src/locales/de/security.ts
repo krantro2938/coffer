@@ -1,4 +1,4 @@
-import type { Messages } from "../types"
+import type { Messages } from "../types";
 
 /** The security page. */
 const messages: Messages = {
@@ -9,7 +9,8 @@ const messages: Messages = {
   "Door code for the new flat": "Türcode für die neue Wohnung",
   Note: "Notiz",
   "Encrypted name and contents": "Verschlüsselter Name und Inhalt",
-  "The same drive, twice. Only one side holds the key.": "Derselbe Drive, zweimal. Nur eine Seite hat den Schlüssel.",
+  "The same drive, twice. Only one side holds the key.":
+    "Derselbe Drive, zweimal. Nur eine Seite hat den Schlüssel.",
   "Security model": "Sicherheitsmodell",
   "How Coffer keeps your data unreadable.": "Wie Coffer Ihre Daten unlesbar hält.",
   "Coffer is built so that someone who takes over the server, with its database and disks, still can't read your files, their names or your notes. Here is how, and where that protection stops.":
@@ -39,9 +40,10 @@ const messages: Messages = {
   "Hardened server": "Gehärteter Server",
   "Strict Content-Security-Policy with hashed inline scripts, no third-party requests, HttpOnly SameSite=Strict session cookies, CSRF headers, no-referrer policy, rate limits on sign-in and link access, and a janitor that deletes expired and burned data every minute.":
     "Strikte Content-Security-Policy mit gehashten Inline-Skripten, keine Anfragen an Dritte, Sitzungscookies mit HttpOnly und SameSite=Strict, CSRF-Header, No-Referrer-Richtlinie, Ratenbegrenzung für Anmeldung und Link-Zugriff sowie ein Aufräumdienst, der abgelaufene und vernichtete Daten jede Minute löscht.",
-  "Upload links can add files, and nothing else": "Upload-Links können Dateien hinzufügen, sonst nichts",
+  "Upload links can add files, and nothing else":
+    "Upload-Links können Dateien hinzufügen, sonst nichts",
   "A file request has its own key pair. The uploader's browser encrypts each file under a fresh key and seals that key to the request's public key (ECDH on P-256, then AES-256-GCM), so only the request's owner can open what arrives. The link cannot list, read or delete anything, not even what it sent, and the server holds the private key only in a form sealed by your master key.":
     "Eine Dateianfrage hat ein eigenes Schlüsselpaar. Der Browser des Absenders verschlüsselt jede Datei mit einem neuen Schlüssel und versiegelt diesen für den öffentlichen Schlüssel der Anfrage (ECDH auf P-256, dann AES-256-GCM), sodass nur der Besitzer der Anfrage öffnen kann, was ankommt. Der Link kann nichts auflisten, lesen oder löschen, nicht einmal das selbst Gesendete, und der Server hält den privaten Schlüssel nur in einer von Ihrem Hauptschlüssel versiegelten Form.",
-}
+};
 
-export default messages
+export default messages;

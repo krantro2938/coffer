@@ -1,4 +1,4 @@
-import type { Messages } from "../types"
+import type { Messages } from "../types";
 
 /** Plans and payment, reports and invitations. */
 const messages: Messages = {
@@ -15,7 +15,8 @@ const messages: Messages = {
   "Harassment or private information": "Травля или чужие личные данные",
   "Something else": "Другое",
   "What did you find?": "Что вы обнаружили?",
-  "Your email, if we may ask you more (optional)": "Ваша почта, если можно уточнить детали (необязательно)",
+  "Your email, if we may ask you more (optional)":
+    "Ваша почта, если можно уточнить детали (необязательно)",
   "Let the reviewer open this link": "Разрешить проверяющему открыть ссылку",
   "Sends the link's key with your report. Without it we can only act on your description.":
     "Вместе с жалобой уйдёт ключ ссылки. Без него мы можем опираться только на ваше описание.",
@@ -44,7 +45,8 @@ const messages: Messages = {
   "Choose the size of your drive": "Выберите размер диска",
   "Your account is ready. Pick a plan to open your drive; you can change or cancel it at any time.":
     "Аккаунт готов. Выберите тариф, чтобы открыть диск, — сменить или отменить его можно в любой момент.",
-  "Plans are unavailable right now. Please try again shortly.": "Тарифы сейчас недоступны. Попробуйте чуть позже.",
+  "Plans are unavailable right now. Please try again shortly.":
+    "Тарифы сейчас недоступны. Попробуйте чуть позже.",
   "Confirming your payment…": "Подтверждаем оплату…",
   "This takes a few seconds.": "Это займёт несколько секунд.",
   "Your drive is ready": "Диск готов",
@@ -55,7 +57,8 @@ const messages: Messages = {
   "Free to start. Plans from {price} a month when you need more space.":
     "Начать можно бесплатно. Тарифы от {price} в месяц, если понадобится больше места.",
   Plan: "Тариф",
-  "Change the size of your drive, update your card or cancel.": "Смените размер диска, обновите карту или отмените подписку.",
+  "Change the size of your drive, update your card or cancel.":
+    "Смените размер диска, обновите карту или отмените подписку.",
   "Manage billing": "Управление оплатой",
   Active: "Активен",
   "Renews on {date}": "Продлится {date}",
@@ -72,7 +75,8 @@ const messages: Messages = {
   "Payments stay away from your files": "Платежи отделены от ваших файлов",
   "A drive is paid for through Paddle, on a bare checkout page kept apart from the app. Paddle learns the email and card you type there and nothing else: no keys, no file names, no contents. The app itself still makes no third-party requests, and storage is rented from a provider that only ever holds ciphertext.":
     "Диск оплачивается через Paddle на отдельной странице, изолированной от приложения. Paddle узнаёт только почту и карту, которые вы там вводите: ни ключей, ни имён файлов, ни содержимого. Само приложение по-прежнему не делает сторонних запросов, а место арендуется у провайдера, у которого лежит только шифртекст.",
-  "Start free. Pay when you need more room.": "Начните бесплатно. Платите, когда понадобится больше места.",
+  "Start free. Pay when you need more room":
+    "Начните бесплатно. Платите, когда понадобится больше места",
   "The free account is yours to keep, with nothing deleted. Pay only when you need more room.":
     "Бесплатный аккаунт остаётся с вами навсегда, ничего не удаляется. Платите, только когда понадобится больше места.",
   Free: "Бесплатно",
@@ -114,6 +118,6 @@ const messages: Messages = {
   "Coming soon": "Скоро",
   "Paid plans are not on sale yet. Until they are, every drive is a free drive.":
     "Платные тарифы пока не продаются. До тех пор каждый диск бесплатный.",
-}
+};
 
-export default messages
+export default messages;

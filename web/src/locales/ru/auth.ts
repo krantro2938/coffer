@@ -1,8 +1,9 @@
-import type { Messages } from "../types"
+import type { Messages } from "../types";
 
 /** Signing up, signing in, recovery and the welcome. */
 const messages: Messages = {
-  "Your password is the only key. We never see it.": "Ваш пароль — единственный ключ. Мы его никогда не видим.",
+  "Your password is the only key. We never see it.":
+    "Ваш пароль — единственный ключ. Мы его никогда не видим.",
   "Every file, every name, every folder.": "Каждый файл, каждое имя, каждая папка.",
   "Too short": "Слишком короткий",
   Weak: "Слабый",
@@ -27,13 +28,15 @@ const messages: Messages = {
   "Store it in a password manager or print it. It won't be shown again.":
     "Сохраните его в менеджере паролей или распечатайте. Больше он показан не будет.",
   "I've saved it — open my drive": "Ключ сохранён — открыть диск",
-  "Just an email and a password. No verification, no tracking.": "Только почта и пароль. Без подтверждений и слежки.",
+  "Just an email and a password. No verification, no tracking.":
+    "Только почта и пароль. Без подтверждений и слежки.",
   "Registration is closed on this server.": "Регистрация на этом сервере закрыта.",
   "Confirm password": "Повторите пароль",
   "Generating keys…": "Создание ключей…",
   "Create drive": "Создать диск",
   "Already have one?": "Уже есть диск?",
-  "Password reset — all other devices were signed out": "Пароль сброшен — на всех других устройствах выполнен выход",
+  "Password reset — all other devices were signed out":
+    "Пароль сброшен — на всех других устройствах выполнен выход",
   "Reset with recovery key": "Сброс по ключу восстановления",
   "Your recovery key unlocks your master key, which we re-seal with a new password. Your files stay intact.":
     "Ключ восстановления открывает ваш мастер-ключ, который мы заново защищаем новым паролем. Файлы остаются нетронутыми.",
@@ -51,7 +54,8 @@ const messages: Messages = {
   "Just an email and a password. No tracking.": "Только почта и пароль. Никакой слежки.",
   "I've saved it": "Я сохранил ключ",
   "Check your inbox": "Проверьте почту",
-  "We sent a six-digit code to {email}. It works for 10 minutes.": "Мы отправили шестизначный код на {email}. Он действует 10 минут.",
+  "We sent a six-digit code to {email}. It works for 10 minutes.":
+    "Мы отправили шестизначный код на {email}. Он действует 10 минут.",
   "Six-digit code": "Шестизначный код",
   "Confirm email": "Подтвердить почту",
   "Send a new code": "Отправить новый код",
@@ -72,11 +76,14 @@ const messages: Messages = {
   "Open my drive": "Открыть диск",
   "Sealed before it left your hands.": "Запечатано ещё у вас в руках.",
   "Your key was made on this device.": "Ключ создан на этом устройстве.",
-  "256 random bits. It has never left this browser unsealed.": "256 случайных бит. Он ни разу не покидал этот браузер незапечатанным.",
+  "256 random bits. It has never left this browser unsealed.":
+    "256 случайных бит. Он ни разу не покидал этот браузер незапечатанным.",
   "Your password seals it.": "Его запечатывает ваш пароль.",
-  "Stretched here with Argon2id. We never receive the password.": "Он растягивается здесь через Argon2id. Сам пароль мы не получаем.",
+  "Stretched here with Argon2id. We never receive the password.":
+    "Он растягивается здесь через Argon2id. Сам пароль мы не получаем.",
   "Your recovery key is the only spare.": "Ключ восстановления — единственный запасной.",
-  "We hold no copy and no back door, so keep it safe.": "У нас нет ни копии, ни чёрного хода — берегите его.",
+  "We hold no copy and no back door, so keep it safe.":
+    "У нас нет ни копии, ни чёрного хода — берегите его.",
   "This is all we hold of your key:": "Вот всё, что есть у нас от вашего ключа:",
   "Setting the combination…": "Набираем комбинацию…",
   "Your private drive is ready.": "Личный диск готов.",
@@ -90,7 +97,8 @@ const messages: Messages = {
   "To share": "Для отправки",
   "Your drive is read-only and its links are paused: you can still download and delete, but not add.":
     "Диск доступен только для чтения, ссылки приостановлены: скачивать и удалять можно, добавлять — нет.",
-  "Unless you renew, your files are deleted on {date}.": "Если не продлить тариф, {date} файлы будут удалены.",
+  "Unless you renew, your files are deleted on {date}.":
+    "Если не продлить тариф, {date} файлы будут удалены.",
   Terms: "Условия",
   Refunds: "Возврат средств",
   Privacy: "Конфиденциальность",
@@ -101,8 +109,9 @@ const messages: Messages = {
   "privacy policy": "политику конфиденциальности",
   "Your password stays on your device": "Ваш пароль остаётся на вашем устройстве",
   "It unlocks the key that protects your files": "Он открывает ключ, который защищает ваши файлы",
-  "Our server only stores what it can't read": "Наш сервер хранит только то, что не может прочитать",
+  "Our server only stores what it can't read":
+    "Наш сервер хранит только то, что не может прочитать",
   "Free, with {size} for your files.": "Бесплатно, {size} для ваших файлов.",
-}
+};
 
-export default messages
+export default messages;

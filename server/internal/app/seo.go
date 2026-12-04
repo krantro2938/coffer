@@ -87,7 +87,7 @@ const noscriptHome = `<noscript><main style="max-width:40rem;margin:3rem auto;pa
 <h2>Send files</h2>
 <p>Drop files or paste a note and get a link. Whoever opens it needs no account and installs nothing. Links can expire, burn after a number of views, carry a password, and be revoked.</p>
 <h2>Keep a drive</h2>
-<p>Encrypted folders and notes, and a list of every link you have shared. Start free with 300 MB; paid plans from 100 GB. Servers in Germany, encrypted files stored in the EU.</p>
+<p>Encrypted folders and notes, and a list of every link you have shared. Start free with 300 MB; paid plans from 100 GB. Servers in Russia, files kept only in encrypted form.</p>
 <h2>Open source</h2>
 <p>Coffer is free software under the AGPL and runs as a single container. <a href="https://github.com/krantro2938/coffer">Source on GitHub</a>. Read the <a href="/security">security model</a>, the <a href="/terms">terms</a>, the <a href="/privacy">privacy policy</a> and the <a href="/dpa">data processing agreement</a>.</p>
 <p>Coffer needs JavaScript to encrypt and decrypt in your browser.</p>

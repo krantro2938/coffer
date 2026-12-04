@@ -1,4 +1,4 @@
-import type { Messages } from "../types"
+import type { Messages } from "../types";
 
 /** Words used everywhere, the site header and footer, and the app's frame. */
 const messages: Messages = {
@@ -59,7 +59,8 @@ const messages: Messages = {
   "Open source": "Открытый код",
   "Error 404": "Ошибка 404",
   "Nothing to see here.": "Здесь ничего нет.",
-  "Which, for an encrypted drive, is kind of the point.": "Что для зашифрованного диска, в общем-то, и есть цель.",
+  "Which, for an encrypted drive, is kind of the point.":
+    "Что для зашифрованного диска, в общем-то, и есть цель.",
   "Back home": "На главную",
   "Shared links": "Мои ссылки",
   Settings: "Настройки",
@@ -102,6 +103,6 @@ const messages: Messages = {
   "Sign out everywhere else?": "Выйти на всех остальных устройствах?",
   "Every other browser signed in to this account is signed out. Enter your password to confirm.":
     "Все остальные браузеры, где выполнен вход в этот аккаунт, выйдут из него. Введите пароль для подтверждения.",
-}
+};
 
-export default messages
+export default messages;

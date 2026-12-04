@@ -1,4 +1,4 @@
-import type { Messages } from "../types"
+import type { Messages } from "../types";
 
 /** Words used everywhere, the site header and footer, and the app's frame. */
 const messages: Messages = {
@@ -59,7 +59,8 @@ const messages: Messages = {
   "Open source": "Código abierto",
   "Error 404": "Error 404",
   "Nothing to see here.": "Aquí no hay nada que ver.",
-  "Which, for an encrypted drive, is kind of the point.": "Que, tratándose de una unidad cifrada, es justo la idea.",
+  "Which, for an encrypted drive, is kind of the point.":
+    "Que, tratándose de una unidad cifrada, es justo la idea.",
   "Back home": "Volver al inicio",
   "Shared links": "Enlaces compartidos",
   Settings: "Ajustes",
@@ -102,6 +103,6 @@ const messages: Messages = {
   "Sign out everywhere else?": "¿Cerrar sesión en todos los demás sitios?",
   "Every other browser signed in to this account is signed out. Enter your password to confirm.":
     "Se cerrará la sesión en todos los demás navegadores con esta cuenta. Introduce tu contraseña para confirmar.",
-}
+};
 
-export default messages
+export default messages;
