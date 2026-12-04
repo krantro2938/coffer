@@ -39,9 +39,6 @@ const messages: Messages = {
   "Hardened server": "Защищённый сервер",
   "Strict Content-Security-Policy with hashed inline scripts, no third-party requests, HttpOnly SameSite=Strict session cookies, CSRF headers, no-referrer policy, rate limits on sign-in and link access, and a janitor that deletes expired and burned data every minute.":
     "Строгая Content-Security-Policy с хешами встроенных скриптов, никаких сторонних запросов, сессионные cookie HttpOnly SameSite=Strict, защита от CSRF, политика no-referrer, ограничение частоты входа и открытия ссылок, а также фоновая очистка, которая каждую минуту удаляет истёкшие и сожжённые данные.",
-  "One honest caveat:": "Честная оговорка:",
-  "end-to-end encryption in a web app relies on the server delivering honest JavaScript. Self-host Coffer, pin your image version and serve it over HTTPS.":
-    "сквозное шифрование в веб-приложении полагается на то, что сервер отдаёт честный JavaScript. Разверните Coffer у себя, зафиксируйте версию образа и работайте по HTTPS.",
   "Upload links can add files, and nothing else": "Ссылки для загрузки позволяют добавлять файлы, и больше ничего",
   "A file request has its own key pair. The uploader's browser encrypts each file under a fresh key and seals that key to the request's public key (ECDH on P-256, then AES-256-GCM), so only the request's owner can open what arrives. The link cannot list, read or delete anything, not even what it sent, and the server holds the private key only in a form sealed by your master key.":
     "У запроса файлов своя пара ключей. Браузер отправителя шифрует каждый файл новым ключом и запечатывает этот ключ открытым ключом запроса (ECDH на P-256, затем AES-256-GCM), поэтому открыть полученное может только владелец запроса. По ссылке нельзя ни посмотреть список, ни прочитать, ни удалить что-либо, даже отправленное самим отправителем, а закрытый ключ хранится на сервере только запечатанным вашим мастер-ключом.",

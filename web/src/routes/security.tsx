@@ -4,7 +4,6 @@ import {
   FileLockIcon,
   FolderLockIcon,
   InboxIcon,
-  InfoIcon,
   KeyRoundIcon,
   LifeBuoyIcon,
   Link2Icon,
@@ -171,15 +170,6 @@ function Security() {
             </li>
           ))}
         </ol>
-        <p className="mt-10 flex gap-3 rounded-[1.75rem] bg-secondary p-5 text-sm text-secondary-foreground">
-          <InfoIcon className="mt-0.5 size-4 shrink-0" />
-          <span>
-            <strong className="font-medium">{t("One honest caveat:")}</strong>{" "}
-            {t(
-              "end-to-end encryption in a web app relies on the server delivering honest JavaScript. Self-host Coffer, pin your image version and serve it over HTTPS."
-            )}
-          </span>
-        </p>
       </main>
       <SiteFooter />
     </div>

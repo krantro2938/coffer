@@ -38,9 +38,6 @@ const messages: Messages = {
   "Hardened server": "加固的服务器",
   "Strict Content-Security-Policy with hashed inline scripts, no third-party requests, HttpOnly SameSite=Strict session cookies, CSRF headers, no-referrer policy, rate limits on sign-in and link access, and a janitor that deletes expired and burned data every minute.":
     "严格的内容安全策略（内联脚本按哈希放行），不向第三方发起请求，会话 Cookie 设置 HttpOnly 和 SameSite=Strict，CSRF 请求头，no-referrer 策略，登录和链接访问的频率限制，以及每分钟清理过期和已焚毁数据的清理程序。",
-  "One honest caveat:": "一个坦诚的提醒：",
-  "end-to-end encryption in a web app relies on the server delivering honest JavaScript. Self-host Coffer, pin your image version and serve it over HTTPS.":
-    "网页应用中的端到端加密依赖于服务器提供诚实的 JavaScript。请自行部署 Coffer，固定镜像版本，并通过 HTTPS 提供服务。",
   "Upload links can add files, and nothing else": "上传链接只能添加文件，别无他用",
   "A file request has its own key pair. The uploader's browser encrypts each file under a fresh key and seals that key to the request's public key (ECDH on P-256, then AES-256-GCM), so only the request's owner can open what arrives. The link cannot list, read or delete anything, not even what it sent, and the server holds the private key only in a form sealed by your master key.":
     "每个文件请求都有自己的密钥对。上传者的浏览器用全新的密钥加密每个文件，再把该密钥封给请求的公钥（P-256 上的 ECDH，然后是 AES-256-GCM），因此只有请求的所有者能打开收到的内容。这个链接无法列出、读取或删除任何东西，连它自己发送的内容也不行；服务器保存的私钥只是由你的主密钥封存后的形式。",
