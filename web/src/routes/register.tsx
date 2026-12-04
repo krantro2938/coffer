@@ -38,11 +38,7 @@ function Register() {
   const { register, me } = useSession()
   const { t } = useI18n()
   const navigate = useNavigate()
-  const { data: config } = useQuery({
-    queryKey: ["config"],
-    queryFn: getConfig,
-    staleTime: Infinity,
-  })
+  const { data: config } = useQuery({ queryKey: ["config"], queryFn: getConfig, staleTime: Infinity })
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [confirm, setConfirm] = useState("")
@@ -184,9 +180,7 @@ function Register() {
             ) : null
           ) : config?.plans?.length && config.plansOpen !== false ? (
             <p className="mt-2 text-sm text-muted-foreground">
-              {t("Free to start. Plans from {price} a month when you need more space.", {
-                price: formatPrice(config.plans[0]),
-              })}
+              {t("Free to start. Plans from {price} a month when you need more space.", { price: formatPrice(config.plans[0]) })}
             </p>
           ) : config?.freeQuota ? (
             <p className="mt-2 text-sm text-muted-foreground">

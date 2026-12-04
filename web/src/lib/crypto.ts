@@ -283,11 +283,7 @@ export async function openChunk(key: CryptoKey, index: number, last: boolean, da
 export const SHARE_SECRET_BYTES = 10 // 80 bits → 16 base32 characters
 
 /** `wrapRaw` is the wrap key's bytes, which a link's owner keeps (sealed) to re-wrap for it later. */
-export type ShareKeys = {
-  wrap: CryptoKey
-  access: Uint8Array<ArrayBuffer>
-  wrapRaw: Uint8Array<ArrayBuffer>
-}
+export type ShareKeys = { wrap: CryptoKey; access: Uint8Array<ArrayBuffer>; wrapRaw: Uint8Array<ArrayBuffer> }
 
 export async function shareKeys(secret: Uint8Array<ArrayBuffer>, passwordKey?: Uint8Array<ArrayBuffer>): Promise<ShareKeys> {
   const ikm = passwordKey ? concat(secret, passwordKey) : secret

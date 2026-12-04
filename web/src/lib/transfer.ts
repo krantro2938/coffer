@@ -73,12 +73,7 @@ export async function storeItem(opts: {
   const id = randomId(26)
   const fileKey = randomBytes(32)
   const keys = await itemKeys(fileKey)
-  const meta: ItemMeta = {
-    name: opts.name,
-    type: opts.type || "application/octet-stream",
-    size: opts.blob.size,
-    v: 1,
-  }
+  const meta: ItemMeta = { name: opts.name, type: opts.type || "application/octet-stream", size: opts.blob.size, v: 1 }
   if (opts.metaFolderId) meta.folderId = opts.metaFolderId
   if (opts.digest) meta.digest = opts.digest
   if (opts.request?.from) meta.from = opts.request.from
@@ -190,13 +185,7 @@ export type ShareOptions = {
   shortLink?: boolean
 }
 
-export type CreatedShare = {
-  id: string
-  secret: string
-  url: string
-  short: boolean
-  expiresAt: number | null
-}
+export type CreatedShare = { id: string; secret: string; url: string; short: boolean; expiresAt: number | null }
 
 /** Creates a share link. The secret lives only in the URL fragment, never on the server. */
 export async function createShare(
@@ -233,13 +222,7 @@ export async function createShare(
     headers: auth.manageToken ? { "X-Manage-Token": auth.manageToken } : {},
   })
   const short = !!opts.shortLink
-  return {
-    id: res.id,
-    secret,
-    url: shareUrl(res.id, short ? null : secret),
-    short,
-    expiresAt: res.expiresAt,
-  }
+  return { id: res.id, secret, url: shareUrl(res.id, short ? null : secret), short, expiresAt: res.expiresAt }
 }
 
 export function shareUrl(id: string, secret: string | null) {
@@ -262,11 +245,7 @@ export async function downloadDecrypted(opts: {
   signal?: AbortSignal
 }) {
   const { content } = await itemKeys(opts.fileKey)
-  const res = await fetch(opts.url, {
-    headers: opts.headers,
-    credentials: "same-origin",
-    signal: opts.signal,
-  })
+  const res = await fetch(opts.url, { headers: opts.headers, credentials: "same-origin", signal: opts.signal })
   if (!res.ok || !res.body) {
     let msg = "Download failed"
     try {
@@ -315,11 +294,7 @@ export async function downloadToBlob(opts: Omit<Parameters<typeof downloadDecryp
 }
 
 type SavePicker = (o: { suggestedName: string }) => Promise<{
-  createWritable(): Promise<{
-    write(d: Uint8Array): Promise<void>
-    close(): Promise<void>
-    abort(): Promise<void>
-  }>
+  createWritable(): Promise<{ write(d: Uint8Array): Promise<void>; close(): Promise<void>; abort(): Promise<void> }>
 }>
 
 /**

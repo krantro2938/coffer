@@ -242,9 +242,7 @@ function NavItem({
       aria-label={label}
       // The icon sits in the same place whatever the width: only the label and the pill change.
       className="group flex h-11 items-center gap-[1.125rem] overflow-hidden rounded-2xl px-[0.6875rem] text-sm text-muted-foreground transition-colors hover:bg-foreground/[0.04] hover:text-foreground"
-      activeProps={{
-        className: "bg-foreground/[0.07] !text-foreground font-medium hover:bg-foreground/[0.07]",
-      }}
+      activeProps={{ className: "bg-foreground/[0.07] !text-foreground font-medium hover:bg-foreground/[0.07]" }}
     >
       {/* Quiet until it is the page you are on or the one under the pointer. */}
       <Icon className="size-6 opacity-60 grayscale transition-[opacity,filter] duration-200 group-hover:opacity-100 group-hover:grayscale-0 group-data-[status=active]:opacity-100 group-data-[status=active]:grayscale-0" />

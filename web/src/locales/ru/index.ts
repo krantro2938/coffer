@@ -19,17 +19,7 @@ const locale: Locale = {
     if (b >= 2 && b <= 4) return 1
     return 2
   },
-  messages: {
-    ...common,
-    ...landing,
-    ...share,
-    ...auth,
-    ...drive,
-    ...security,
-    ...requests,
-    ...billing,
-    ...errors,
-  },
+  messages: { ...common, ...landing, ...share, ...auth, ...drive, ...security, ...requests, ...billing, ...errors },
 }
 
 export default locale

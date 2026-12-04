@@ -11,12 +11,7 @@ export class ApiError extends Error {
   }
 }
 
-type Opts = {
-  method?: string
-  body?: unknown
-  headers?: Record<string, string>
-  signal?: AbortSignal
-}
+type Opts = { method?: string; body?: unknown; headers?: Record<string, string>; signal?: AbortSignal }
 
 export async function api<T = unknown>(path: string, opts: Opts = {}): Promise<T> {
   const headers: Record<string, string> = { "X-Coffer": "1", ...opts.headers }
@@ -106,13 +101,7 @@ export type Billing = {
   /** Storage granted by an admin at no charge, until `until` if set. */
   comp?: { quota: number; until?: number }
   /** A personal price an admin has set for this account. */
-  offer?: {
-    amount: number
-    currency: string
-    interval: Interval
-    trialDays: number
-    quota: number
-  }
+  offer?: { amount: number; currency: string; interval: Interval; trialDays: number; quota: number }
 }
 
 export type Me = {
@@ -223,14 +212,7 @@ export type DriveData = {
  * `secret` is only present for short links, where the id alone opens the share.
  * `limited` means opening it uses up one of a set number of views.
  */
-export type ShareInfo = {
-  id: string
-  hasPassword: boolean
-  limited?: boolean
-  pwSalt?: string
-  pwKdf?: KdfParams
-  secret?: string
-}
+export type ShareInfo = { id: string; hasPassword: boolean; limited?: boolean; pwSalt?: string; pwKdf?: KdfParams; secret?: string }
 
 export type ShareOpen = {
   itemId: string

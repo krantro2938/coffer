@@ -66,9 +66,7 @@ export async function pruneDrops(drops: Drop[]): Promise<Drop[]> {
   const checked = await Promise.all(
     drops.map(async (d) => {
       try {
-        const s = await api<{ active: boolean }>(`/api/items/${d.itemId}/status`, {
-          headers: { "X-Manage-Token": d.manageToken },
-        })
+        const s = await api<{ active: boolean }>(`/api/items/${d.itemId}/status`, { headers: { "X-Manage-Token": d.manageToken } })
         return s.active
       } catch (e) {
         // Only forget a share the server says is gone; keep it through network trouble.
@@ -81,10 +79,7 @@ export async function pruneDrops(drops: Drop[]): Promise<Drop[]> {
 
 export async function revokeDrop(d: Drop) {
   try {
-    await api(`/api/items/${d.itemId}`, {
-      method: "DELETE",
-      headers: { "X-Manage-Token": d.manageToken },
-    })
+    await api(`/api/items/${d.itemId}`, { method: "DELETE", headers: { "X-Manage-Token": d.manageToken } })
   } catch (e) {
     if (!(e instanceof ApiError && e.status === 404)) throw e
   }

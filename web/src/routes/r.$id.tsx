@@ -87,11 +87,7 @@ function RequestPage() {
         file,
         state: tooBig ? "failed" : "queued",
         progress: 0,
-        error: tooBig
-          ? t("Larger than the {size} this link takes per file", {
-              size: formatBytes(req.maxFileSize),
-            })
-          : undefined,
+        error: tooBig ? t("Larger than the {size} this link takes per file", { size: formatBytes(req.maxFileSize) }) : undefined,
       } as Entry
     })
     setEntries((list) => [...list, ...fresh])
@@ -341,10 +337,7 @@ function GoneCard({ why, message, sent }: { why: Gone; message?: string; sent: n
       title: t("This upload link is incomplete"),
       body: t("The part after the # is its key, and it is missing or damaged. Copy the whole link and open it again."),
     },
-    error: {
-      title: t("This page couldn't load"),
-      body: message ?? t("Check your connection and try again."),
-    },
+    error: { title: t("This page couldn't load"), body: message ?? t("Check your connection and try again.") },
   }
   return (
     <div className="grid gap-4 p-6 text-center sm:p-8">

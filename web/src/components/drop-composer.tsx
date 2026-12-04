@@ -32,11 +32,7 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
   const { status, masterKey, me } = useSession()
   const qc = useQueryClient()
   const { t, tn } = useI18n()
-  const { data: config } = useQuery({
-    queryKey: ["config"],
-    queryFn: getConfig,
-    staleTime: Infinity,
-  })
+  const { data: config } = useQuery({ queryKey: ["config"], queryFn: getConfig, staleTime: Infinity })
   // With a usable drive, shares are saved to it. Everyone else gets a quick
   // share: no account, a few small files, gone when it expires.
   const toDrive = status === "unlocked" && !!masterKey && canWrite(me)
@@ -101,11 +97,7 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
     if (limit && next.reduce((n, f) => n + f.size, 0) > limit) {
       toast.error(t("That's more than {size}", { size: formatBytes(limit) }), {
         description:
-          toDrive || !config
-            ? undefined
-            : t("A drive takes files up to {size} each.", {
-                size: formatBytes(config.maxFileSize),
-              }),
+          toDrive || !config ? undefined : t("A drive takes files up to {size} each.", { size: formatBytes(config.maxFileSize) }),
       })
       return
     }
@@ -126,12 +118,7 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
       toast.error(t("Enter a password or turn the password option off"))
       return
     }
-    const uploading = (p: number) =>
-      setPhase({
-        step: "working",
-        label: p < 1 ? "Encrypting & uploading" : "Sealing link",
-        progress: p,
-      })
+    const uploading = (p: number) => setPhase({ step: "working", label: p < 1 ? "Encrypting & uploading" : "Sealing link", progress: p })
     try {
       setPhase({ step: "working", label: "Encrypting & uploading", progress: 0 })
       let share: CreatedShare
@@ -159,11 +146,7 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
           expiresIn: toDrive ? undefined : (o.expiresIn ?? 86400),
           onProgress: uploading,
         })
-        setPhase({
-          step: "working",
-          label: o.password ? "Deriving password key" : "Sealing link",
-          progress: 1,
-        })
+        setPhase({ step: "working", label: o.password ? "Deriving password key" : "Sealing link", progress: 1 })
         share = await createShare(stored.id, stored.fileKey, o, {
           manageToken: stored.manageToken,
           masterKey: toDrive ? masterKey : null,
@@ -317,16 +300,7 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
                       </Button>
                       <span className="truncate pr-1.5 text-xs text-muted-foreground tabular-nums">
                         {t("{count} of {max} files", { count: files.length, max: maxFiles })}
-                        {limit ? (
-                          <>
-                            {" "}
-                            ·{" "}
-                            {t("{used} of {total}", {
-                              used: formatBytes(total),
-                              total: formatBytes(limit),
-                            })}
-                          </>
-                        ) : null}
+                        {limit ? <> · {t("{used} of {total}", { used: formatBytes(total), total: formatBytes(limit) })}</> : null}
                       </span>
                     </div>
                   )}
@@ -351,19 +325,10 @@ export function DropComposer({ onFilesAdded }: { onFilesAdded?: () => void } = {
                     </span>
                     <span className="mt-1 block text-sm text-muted-foreground">
                       {maxFiles > 1
-                        ? t("Up to {n} files · {size} in total", {
-                            n: maxFiles,
-                            size: limit ? formatBytes(limit) : "…",
-                          })
+                        ? t("Up to {n} files · {size} in total", { n: maxFiles, size: limit ? formatBytes(limit) : "…" })
                         : t("Up to {size}", { size: limit ? formatBytes(limit) : "…" })}
                       {!toDrive && config && config.maxFileSize > config.anonMaxShareSize && (
-                        <>
-                          {" "}
-                          ·{" "}
-                          {t("{size} per file with a drive", {
-                            size: formatBytes(config.maxFileSize),
-                          })}
-                        </>
+                        <> · {t("{size} per file with a drive", { size: formatBytes(config.maxFileSize) })}</>
                       )}
                     </span>
                   </span>

@@ -153,12 +153,7 @@ const statusStyle: Record<RequestStatus, string> = {
   closed: "bg-muted text-muted-foreground",
 }
 
-const statusLabel: Record<RequestStatus, string> = {
-  open: "Taking files",
-  full: "Full",
-  expired: "Expired",
-  closed: "Closed",
-}
+const statusLabel: Record<RequestStatus, string> = { open: "Taking files", full: "Full", expired: "Expired", closed: "Closed" }
 
 function RequestCard({ request: r }: { request: DRequest }) {
   const { t, tn } = useI18n()

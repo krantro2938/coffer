@@ -152,10 +152,7 @@ function StorageCard({ usage }: { usage: { used: number; quota: number } }) {
         <div className="mt-3.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm text-muted-foreground">
           <p className="flex items-center gap-2">
             <span className="tabular-nums">
-              {t("{used} of {total}", {
-                used: formatBytes(usage.used),
-                total: formatBytes(usage.quota),
-              })}
+              {t("{used} of {total}", { used: formatBytes(usage.used), total: formatBytes(usage.quota) })}
             </span>
             <span className="rounded-full border bg-muted/60 px-2 py-0.5 text-xs font-medium text-foreground tabular-nums">{pct}%</span>
           </p>
@@ -175,12 +172,7 @@ function StorageCard({ usage }: { usage: { used: number; quota: number } }) {
 
 const TABS = ["account", "security", "billing", "appearance"] as const
 type Tab = (typeof TABS)[number]
-const TAB_LABELS: Record<Tab, string> = {
-  account: "Account",
-  security: "Security",
-  billing: "Billing",
-  appearance: "Appearance",
-}
+const TAB_LABELS: Record<Tab, string> = { account: "Account", security: "Security", billing: "Billing", appearance: "Appearance" }
 
 function SettingsPage() {
   const { me, lock, logout } = useSession()
@@ -532,23 +524,14 @@ function describeAgent(ua: string): string {
   return [browser, os].filter(Boolean).join(" · ")
 }
 
-type SessionRow = {
-  id: string
-  userAgent: string
-  createdAt: number
-  lastSeen: number
-  current: boolean
-}
+type SessionRow = { id: string; userAgent: string; createdAt: number; lastSeen: number; current: boolean }
 
 function Sessions() {
   const { t } = useI18n()
   const qc = useQueryClient()
   const [busy, setBusy] = useState<string | null>(null)
   const [confirming, setConfirming] = useState(false)
-  const { data: sessions, isLoading } = useQuery({
-    queryKey: ["sessions"],
-    queryFn: () => api<SessionRow[]>("/api/auth/sessions"),
-  })
+  const { data: sessions, isLoading } = useQuery({ queryKey: ["sessions"], queryFn: () => api<SessionRow[]>("/api/auth/sessions") })
 
   const run = async (key: string, fn: () => Promise<unknown>, done: string) => {
     setBusy(key)
@@ -704,10 +687,7 @@ function PlanSettings() {
     if (!target) return ""
     if (preview === null) return t("Working out the price…")
     if (preview === "failed") return t("We couldn't work out the price just now. Paddle will show it before charging.")
-    const next = {
-      rate: rate(target.plan, target.interval),
-      date: preview.nextBilledAt ? shortDate(preview.nextBilledAt) : "",
-    }
+    const next = { rate: rate(target.plan, target.interval), date: preview.nextBilledAt ? shortDate(preview.nextBilledAt) : "" }
     const amount = formatAmount(preview.amount, preview.currency)
     if (preview.action === "charge")
       return t(
@@ -777,9 +757,7 @@ function PlanSettings() {
                 : billing.status === "canceled"
                   ? t("Ended.")
                   : billing.cancelAt
-                    ? t("Cancelled. Your drive stays open until {date}.", {
-                        date: shortDate(billing.cancelAt),
-                      })
+                    ? t("Cancelled. Your drive stays open until {date}.", { date: shortDate(billing.cancelAt) })
                     : billing.periodEnd
                       ? currentPrice !== null
                         ? t("Next charge of {price} on {date}", {

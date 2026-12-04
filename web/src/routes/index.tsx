@@ -180,8 +180,7 @@ function HowItWorks() {
           className="bg-forest text-forest-foreground lg:mt-12 [&_.step-body]:text-forest-foreground/70"
         >
           <div className="rounded-2xl bg-white/10 px-3.5 py-2.5 text-sm break-all">
-            {SITE_HOST}/r/k7m3xq2
-            <span className="rounded bg-lime/25 px-1 text-lime">#h4c9w2pz8rtf</span>
+            {SITE_HOST}/r/k7m3xq2<span className="rounded bg-lime/25 px-1 text-lime">#h4c9w2pz8rtf</span>
           </div>
         </StepCard>
         <StepCard
@@ -359,25 +358,9 @@ function DriveCta() {
 function DrivePreview() {
   const { t } = useI18n()
   const rows = [
-    {
-      name: t("Tax documents"),
-      meta: t("Folder · 12 items"),
-      tone: "bg-secondary text-secondary-foreground",
-      icon: FolderLockIcon,
-    },
-    {
-      name: t("passport-scan.jpg"),
-      meta: t("1.8 MB · 2 links"),
-      tone: "bg-coral-soft text-coral",
-      icon: LockKeyholeIcon,
-      active: true,
-    },
-    {
-      name: t("Rental application"),
-      meta: t("Note · burned"),
-      tone: "bg-lavender-soft text-accent-foreground",
-      icon: KeyRoundIcon,
-    },
+    { name: t("Tax documents"), meta: t("Folder · 12 items"), tone: "bg-secondary text-secondary-foreground", icon: FolderLockIcon },
+    { name: t("passport-scan.jpg"), meta: t("1.8 MB · 2 links"), tone: "bg-coral-soft text-coral", icon: LockKeyholeIcon, active: true },
+    { name: t("Rental application"), meta: t("Note · burned"), tone: "bg-lavender-soft text-accent-foreground", icon: KeyRoundIcon },
   ]
   return (
     <div aria-hidden className="relative sm:pr-8 sm:pb-9">
@@ -385,10 +368,7 @@ function DrivePreview() {
         <div className="flex items-center justify-between px-2 py-2">
           <span className="font-medium">{t("My drive")}</span>
           <span className="rounded-full bg-secondary px-2.5 py-1 text-xs text-secondary-foreground">
-            {t("{used} of {total}", {
-              used: formatBytes(2.1 * 1024 ** 3),
-              total: formatBytes(100 * 1024 ** 3),
-            })}
+            {t("{used} of {total}", { used: formatBytes(2.1 * 1024 ** 3), total: formatBytes(100 * 1024 ** 3) })}
           </span>
         </div>
         <ul className="mt-1 grid gap-1">

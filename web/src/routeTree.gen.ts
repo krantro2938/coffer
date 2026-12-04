@@ -8,409 +8,409 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from "./routes/__root";
-import { Route as IndexRouteImport } from "./routes/index";
-import { Route as AppRouteImport } from "./routes/_app";
-import { Route as AdminRouteImport } from "./routes/admin";
-import { Route as DpaRouteImport } from "./routes/dpa";
-import { Route as LoginRouteImport } from "./routes/login";
-import { Route as PrivacyRouteImport } from "./routes/privacy";
-import { Route as ReceiveRouteImport } from "./routes/receive";
-import { Route as RecoverRouteImport } from "./routes/recover";
-import { Route as RegisterRouteImport } from "./routes/register";
-import { Route as SecurityRouteImport } from "./routes/security";
-import { Route as TermsRouteImport } from "./routes/terms";
-import { Route as WelcomeRouteImport } from "./routes/welcome";
-import { Route as AppDriveRouteImport } from "./routes/_app.drive";
-import { Route as AppLinksRouteImport } from "./routes/_app.links";
-import { Route as AppRequestsRouteImport } from "./routes/_app.requests";
-import { Route as AppSettingsRouteImport } from "./routes/_app.settings";
-import { Route as AppShareRouteImport } from "./routes/_app.share";
-import { Route as RIdRouteImport } from "./routes/r.$id";
-import { Route as SIdRouteImport } from "./routes/s.$id";
+import { Route as rootRouteImport } from './routes/__root'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppRouteImport } from './routes/_app'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as DpaRouteImport } from './routes/dpa'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ReceiveRouteImport } from './routes/receive'
+import { Route as RecoverRouteImport } from './routes/recover'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as SecurityRouteImport } from './routes/security'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as WelcomeRouteImport } from './routes/welcome'
+import { Route as AppDriveRouteImport } from './routes/_app.drive'
+import { Route as AppLinksRouteImport } from './routes/_app.links'
+import { Route as AppRequestsRouteImport } from './routes/_app.requests'
+import { Route as AppSettingsRouteImport } from './routes/_app.settings'
+import { Route as AppShareRouteImport } from './routes/_app.share'
+import { Route as RIdRouteImport } from './routes/r.$id'
+import { Route as SIdRouteImport } from './routes/s.$id'
 
 const IndexRoute = IndexRouteImport.update({
-  id: "/",
-  path: "/",
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
-} as any);
+} as any)
 const AppRoute = AppRouteImport.update({
-  id: "/_app",
+  id: '/_app',
   getParentRoute: () => rootRouteImport,
-} as any);
+} as any)
 const AdminRoute = AdminRouteImport.update({
-  id: "/admin",
-  path: "/admin",
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
-} as any);
+} as any)
 const DpaRoute = DpaRouteImport.update({
-  id: "/dpa",
-  path: "/dpa",
+  id: '/dpa',
+  path: '/dpa',
   getParentRoute: () => rootRouteImport,
-} as any);
+} as any)
 const LoginRoute = LoginRouteImport.update({
-  id: "/login",
-  path: "/login",
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
-} as any);
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
-  id: "/privacy",
-  path: "/privacy",
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
-} as any);
+} as any)
 const ReceiveRoute = ReceiveRouteImport.update({
-  id: "/receive",
-  path: "/receive",
+  id: '/receive',
+  path: '/receive',
   getParentRoute: () => rootRouteImport,
-} as any);
+} as any)
 const RecoverRoute = RecoverRouteImport.update({
-  id: "/recover",
-  path: "/recover",
+  id: '/recover',
+  path: '/recover',
   getParentRoute: () => rootRouteImport,
-} as any);
+} as any)
 const RegisterRoute = RegisterRouteImport.update({
-  id: "/register",
-  path: "/register",
+  id: '/register',
+  path: '/register',
   getParentRoute: () => rootRouteImport,
-} as any);
+} as any)
 const SecurityRoute = SecurityRouteImport.update({
-  id: "/security",
-  path: "/security",
+  id: '/security',
+  path: '/security',
   getParentRoute: () => rootRouteImport,
-} as any);
+} as any)
 const TermsRoute = TermsRouteImport.update({
-  id: "/terms",
-  path: "/terms",
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
-} as any);
+} as any)
 const WelcomeRoute = WelcomeRouteImport.update({
-  id: "/welcome",
-  path: "/welcome",
+  id: '/welcome',
+  path: '/welcome',
   getParentRoute: () => rootRouteImport,
-} as any);
+} as any)
 const AppDriveRoute = AppDriveRouteImport.update({
-  id: "/drive",
-  path: "/drive",
+  id: '/drive',
+  path: '/drive',
   getParentRoute: () => AppRoute,
-} as any);
+} as any)
 const AppLinksRoute = AppLinksRouteImport.update({
-  id: "/links",
-  path: "/links",
+  id: '/links',
+  path: '/links',
   getParentRoute: () => AppRoute,
-} as any);
+} as any)
 const AppRequestsRoute = AppRequestsRouteImport.update({
-  id: "/requests",
-  path: "/requests",
+  id: '/requests',
+  path: '/requests',
   getParentRoute: () => AppRoute,
-} as any);
+} as any)
 const AppSettingsRoute = AppSettingsRouteImport.update({
-  id: "/settings",
-  path: "/settings",
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => AppRoute,
-} as any);
+} as any)
 const AppShareRoute = AppShareRouteImport.update({
-  id: "/share",
-  path: "/share",
+  id: '/share',
+  path: '/share',
   getParentRoute: () => AppRoute,
-} as any);
+} as any)
 const RIdRoute = RIdRouteImport.update({
-  id: "/r/$id",
-  path: "/r/$id",
+  id: '/r/$id',
+  path: '/r/$id',
   getParentRoute: () => rootRouteImport,
-} as any);
+} as any)
 const SIdRoute = SIdRouteImport.update({
-  id: "/s/$id",
-  path: "/s/$id",
+  id: '/s/$id',
+  path: '/s/$id',
   getParentRoute: () => rootRouteImport,
-} as any);
+} as any)
 
 export interface FileRoutesByFullPath {
-  "/": typeof IndexRoute;
-  "/admin": typeof AdminRoute;
-  "/dpa": typeof DpaRoute;
-  "/login": typeof LoginRoute;
-  "/privacy": typeof PrivacyRoute;
-  "/receive": typeof ReceiveRoute;
-  "/recover": typeof RecoverRoute;
-  "/register": typeof RegisterRoute;
-  "/security": typeof SecurityRoute;
-  "/terms": typeof TermsRoute;
-  "/welcome": typeof WelcomeRoute;
-  "/drive": typeof AppDriveRoute;
-  "/links": typeof AppLinksRoute;
-  "/requests": typeof AppRequestsRoute;
-  "/settings": typeof AppSettingsRoute;
-  "/share": typeof AppShareRoute;
-  "/r/$id": typeof RIdRoute;
-  "/s/$id": typeof SIdRoute;
+  '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/dpa': typeof DpaRoute
+  '/login': typeof LoginRoute
+  '/privacy': typeof PrivacyRoute
+  '/receive': typeof ReceiveRoute
+  '/recover': typeof RecoverRoute
+  '/register': typeof RegisterRoute
+  '/security': typeof SecurityRoute
+  '/terms': typeof TermsRoute
+  '/welcome': typeof WelcomeRoute
+  '/drive': typeof AppDriveRoute
+  '/links': typeof AppLinksRoute
+  '/requests': typeof AppRequestsRoute
+  '/settings': typeof AppSettingsRoute
+  '/share': typeof AppShareRoute
+  '/r/$id': typeof RIdRoute
+  '/s/$id': typeof SIdRoute
 }
 export interface FileRoutesByTo {
-  "/": typeof IndexRoute;
-  "/admin": typeof AdminRoute;
-  "/dpa": typeof DpaRoute;
-  "/login": typeof LoginRoute;
-  "/privacy": typeof PrivacyRoute;
-  "/receive": typeof ReceiveRoute;
-  "/recover": typeof RecoverRoute;
-  "/register": typeof RegisterRoute;
-  "/security": typeof SecurityRoute;
-  "/terms": typeof TermsRoute;
-  "/welcome": typeof WelcomeRoute;
-  "/drive": typeof AppDriveRoute;
-  "/links": typeof AppLinksRoute;
-  "/requests": typeof AppRequestsRoute;
-  "/settings": typeof AppSettingsRoute;
-  "/share": typeof AppShareRoute;
-  "/r/$id": typeof RIdRoute;
-  "/s/$id": typeof SIdRoute;
+  '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/dpa': typeof DpaRoute
+  '/login': typeof LoginRoute
+  '/privacy': typeof PrivacyRoute
+  '/receive': typeof ReceiveRoute
+  '/recover': typeof RecoverRoute
+  '/register': typeof RegisterRoute
+  '/security': typeof SecurityRoute
+  '/terms': typeof TermsRoute
+  '/welcome': typeof WelcomeRoute
+  '/drive': typeof AppDriveRoute
+  '/links': typeof AppLinksRoute
+  '/requests': typeof AppRequestsRoute
+  '/settings': typeof AppSettingsRoute
+  '/share': typeof AppShareRoute
+  '/r/$id': typeof RIdRoute
+  '/s/$id': typeof SIdRoute
 }
 export interface FileRoutesById {
-  __root__: typeof rootRouteImport;
-  "/": typeof IndexRoute;
-  "/_app": typeof AppRouteWithChildren;
-  "/admin": typeof AdminRoute;
-  "/dpa": typeof DpaRoute;
-  "/login": typeof LoginRoute;
-  "/privacy": typeof PrivacyRoute;
-  "/receive": typeof ReceiveRoute;
-  "/recover": typeof RecoverRoute;
-  "/register": typeof RegisterRoute;
-  "/security": typeof SecurityRoute;
-  "/terms": typeof TermsRoute;
-  "/welcome": typeof WelcomeRoute;
-  "/_app/drive": typeof AppDriveRoute;
-  "/_app/links": typeof AppLinksRoute;
-  "/_app/requests": typeof AppRequestsRoute;
-  "/_app/settings": typeof AppSettingsRoute;
-  "/_app/share": typeof AppShareRoute;
-  "/r/$id": typeof RIdRoute;
-  "/s/$id": typeof SIdRoute;
+  __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
+  '/_app': typeof AppRouteWithChildren
+  '/admin': typeof AdminRoute
+  '/dpa': typeof DpaRoute
+  '/login': typeof LoginRoute
+  '/privacy': typeof PrivacyRoute
+  '/receive': typeof ReceiveRoute
+  '/recover': typeof RecoverRoute
+  '/register': typeof RegisterRoute
+  '/security': typeof SecurityRoute
+  '/terms': typeof TermsRoute
+  '/welcome': typeof WelcomeRoute
+  '/_app/drive': typeof AppDriveRoute
+  '/_app/links': typeof AppLinksRoute
+  '/_app/requests': typeof AppRequestsRoute
+  '/_app/settings': typeof AppSettingsRoute
+  '/_app/share': typeof AppShareRoute
+  '/r/$id': typeof RIdRoute
+  '/s/$id': typeof SIdRoute
 }
 export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath;
+  fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | "/"
-    | "/admin"
-    | "/dpa"
-    | "/login"
-    | "/privacy"
-    | "/receive"
-    | "/recover"
-    | "/register"
-    | "/security"
-    | "/terms"
-    | "/welcome"
-    | "/drive"
-    | "/links"
-    | "/requests"
-    | "/settings"
-    | "/share"
-    | "/r/$id"
-    | "/s/$id";
-  fileRoutesByTo: FileRoutesByTo;
+    | '/'
+    | '/admin'
+    | '/dpa'
+    | '/login'
+    | '/privacy'
+    | '/receive'
+    | '/recover'
+    | '/register'
+    | '/security'
+    | '/terms'
+    | '/welcome'
+    | '/drive'
+    | '/links'
+    | '/requests'
+    | '/settings'
+    | '/share'
+    | '/r/$id'
+    | '/s/$id'
+  fileRoutesByTo: FileRoutesByTo
   to:
-    | "/"
-    | "/admin"
-    | "/dpa"
-    | "/login"
-    | "/privacy"
-    | "/receive"
-    | "/recover"
-    | "/register"
-    | "/security"
-    | "/terms"
-    | "/welcome"
-    | "/drive"
-    | "/links"
-    | "/requests"
-    | "/settings"
-    | "/share"
-    | "/r/$id"
-    | "/s/$id";
+    | '/'
+    | '/admin'
+    | '/dpa'
+    | '/login'
+    | '/privacy'
+    | '/receive'
+    | '/recover'
+    | '/register'
+    | '/security'
+    | '/terms'
+    | '/welcome'
+    | '/drive'
+    | '/links'
+    | '/requests'
+    | '/settings'
+    | '/share'
+    | '/r/$id'
+    | '/s/$id'
   id:
-    | "__root__"
-    | "/"
-    | "/_app"
-    | "/admin"
-    | "/dpa"
-    | "/login"
-    | "/privacy"
-    | "/receive"
-    | "/recover"
-    | "/register"
-    | "/security"
-    | "/terms"
-    | "/welcome"
-    | "/_app/drive"
-    | "/_app/links"
-    | "/_app/requests"
-    | "/_app/settings"
-    | "/_app/share"
-    | "/r/$id"
-    | "/s/$id";
-  fileRoutesById: FileRoutesById;
+    | '__root__'
+    | '/'
+    | '/_app'
+    | '/admin'
+    | '/dpa'
+    | '/login'
+    | '/privacy'
+    | '/receive'
+    | '/recover'
+    | '/register'
+    | '/security'
+    | '/terms'
+    | '/welcome'
+    | '/_app/drive'
+    | '/_app/links'
+    | '/_app/requests'
+    | '/_app/settings'
+    | '/_app/share'
+    | '/r/$id'
+    | '/s/$id'
+  fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute;
-  AppRoute: typeof AppRouteWithChildren;
-  AdminRoute: typeof AdminRoute;
-  DpaRoute: typeof DpaRoute;
-  LoginRoute: typeof LoginRoute;
-  PrivacyRoute: typeof PrivacyRoute;
-  ReceiveRoute: typeof ReceiveRoute;
-  RecoverRoute: typeof RecoverRoute;
-  RegisterRoute: typeof RegisterRoute;
-  SecurityRoute: typeof SecurityRoute;
-  TermsRoute: typeof TermsRoute;
-  WelcomeRoute: typeof WelcomeRoute;
-  RIdRoute: typeof RIdRoute;
-  SIdRoute: typeof SIdRoute;
+  IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
+  AdminRoute: typeof AdminRoute
+  DpaRoute: typeof DpaRoute
+  LoginRoute: typeof LoginRoute
+  PrivacyRoute: typeof PrivacyRoute
+  ReceiveRoute: typeof ReceiveRoute
+  RecoverRoute: typeof RecoverRoute
+  RegisterRoute: typeof RegisterRoute
+  SecurityRoute: typeof SecurityRoute
+  TermsRoute: typeof TermsRoute
+  WelcomeRoute: typeof WelcomeRoute
+  RIdRoute: typeof RIdRoute
+  SIdRoute: typeof SIdRoute
 }
 
-declare module "@tanstack/react-router" {
+declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    "/": {
-      id: "/";
-      path: "/";
-      fullPath: "/";
-      preLoaderRoute: typeof IndexRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    "/_app": {
-      id: "/_app";
-      path: "";
-      fullPath: "/";
-      preLoaderRoute: typeof AppRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    "/admin": {
-      id: "/admin";
-      path: "/admin";
-      fullPath: "/admin";
-      preLoaderRoute: typeof AdminRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    "/dpa": {
-      id: "/dpa";
-      path: "/dpa";
-      fullPath: "/dpa";
-      preLoaderRoute: typeof DpaRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    "/login": {
-      id: "/login";
-      path: "/login";
-      fullPath: "/login";
-      preLoaderRoute: typeof LoginRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    "/privacy": {
-      id: "/privacy";
-      path: "/privacy";
-      fullPath: "/privacy";
-      preLoaderRoute: typeof PrivacyRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    "/receive": {
-      id: "/receive";
-      path: "/receive";
-      fullPath: "/receive";
-      preLoaderRoute: typeof ReceiveRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    "/recover": {
-      id: "/recover";
-      path: "/recover";
-      fullPath: "/recover";
-      preLoaderRoute: typeof RecoverRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    "/register": {
-      id: "/register";
-      path: "/register";
-      fullPath: "/register";
-      preLoaderRoute: typeof RegisterRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    "/security": {
-      id: "/security";
-      path: "/security";
-      fullPath: "/security";
-      preLoaderRoute: typeof SecurityRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    "/terms": {
-      id: "/terms";
-      path: "/terms";
-      fullPath: "/terms";
-      preLoaderRoute: typeof TermsRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    "/welcome": {
-      id: "/welcome";
-      path: "/welcome";
-      fullPath: "/welcome";
-      preLoaderRoute: typeof WelcomeRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    "/_app/drive": {
-      id: "/_app/drive";
-      path: "/drive";
-      fullPath: "/drive";
-      preLoaderRoute: typeof AppDriveRouteImport;
-      parentRoute: typeof AppRoute;
-    };
-    "/_app/links": {
-      id: "/_app/links";
-      path: "/links";
-      fullPath: "/links";
-      preLoaderRoute: typeof AppLinksRouteImport;
-      parentRoute: typeof AppRoute;
-    };
-    "/_app/requests": {
-      id: "/_app/requests";
-      path: "/requests";
-      fullPath: "/requests";
-      preLoaderRoute: typeof AppRequestsRouteImport;
-      parentRoute: typeof AppRoute;
-    };
-    "/_app/settings": {
-      id: "/_app/settings";
-      path: "/settings";
-      fullPath: "/settings";
-      preLoaderRoute: typeof AppSettingsRouteImport;
-      parentRoute: typeof AppRoute;
-    };
-    "/_app/share": {
-      id: "/_app/share";
-      path: "/share";
-      fullPath: "/share";
-      preLoaderRoute: typeof AppShareRouteImport;
-      parentRoute: typeof AppRoute;
-    };
-    "/r/$id": {
-      id: "/r/$id";
-      path: "/r/$id";
-      fullPath: "/r/$id";
-      preLoaderRoute: typeof RIdRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    "/s/$id": {
-      id: "/s/$id";
-      path: "/s/$id";
-      fullPath: "/s/$id";
-      preLoaderRoute: typeof SIdRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dpa': {
+      id: '/dpa'
+      path: '/dpa'
+      fullPath: '/dpa'
+      preLoaderRoute: typeof DpaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/receive': {
+      id: '/receive'
+      path: '/receive'
+      fullPath: '/receive'
+      preLoaderRoute: typeof ReceiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recover': {
+      id: '/recover'
+      path: '/recover'
+      fullPath: '/recover'
+      preLoaderRoute: typeof RecoverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/security': {
+      id: '/security'
+      path: '/security'
+      fullPath: '/security'
+      preLoaderRoute: typeof SecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/welcome': {
+      id: '/welcome'
+      path: '/welcome'
+      fullPath: '/welcome'
+      preLoaderRoute: typeof WelcomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app/drive': {
+      id: '/_app/drive'
+      path: '/drive'
+      fullPath: '/drive'
+      preLoaderRoute: typeof AppDriveRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/links': {
+      id: '/_app/links'
+      path: '/links'
+      fullPath: '/links'
+      preLoaderRoute: typeof AppLinksRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/requests': {
+      id: '/_app/requests'
+      path: '/requests'
+      fullPath: '/requests'
+      preLoaderRoute: typeof AppRequestsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/settings': {
+      id: '/_app/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof AppSettingsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/share': {
+      id: '/_app/share'
+      path: '/share'
+      fullPath: '/share'
+      preLoaderRoute: typeof AppShareRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/r/$id': {
+      id: '/r/$id'
+      path: '/r/$id'
+      fullPath: '/r/$id'
+      preLoaderRoute: typeof RIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/s/$id': {
+      id: '/s/$id'
+      path: '/s/$id'
+      fullPath: '/s/$id'
+      preLoaderRoute: typeof SIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 interface AppRouteChildren {
-  AppDriveRoute: typeof AppDriveRoute;
-  AppLinksRoute: typeof AppLinksRoute;
-  AppRequestsRoute: typeof AppRequestsRoute;
-  AppSettingsRoute: typeof AppSettingsRoute;
-  AppShareRoute: typeof AppShareRoute;
+  AppDriveRoute: typeof AppDriveRoute
+  AppLinksRoute: typeof AppLinksRoute
+  AppRequestsRoute: typeof AppRequestsRoute
+  AppSettingsRoute: typeof AppSettingsRoute
+  AppShareRoute: typeof AppShareRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -419,9 +419,9 @@ const AppRouteChildren: AppRouteChildren = {
   AppRequestsRoute: AppRequestsRoute,
   AppSettingsRoute: AppSettingsRoute,
   AppShareRoute: AppShareRoute,
-};
+}
 
-const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren);
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -438,16 +438,16 @@ const rootRouteChildren: RootRouteChildren = {
   WelcomeRoute: WelcomeRoute,
   RIdRoute: RIdRoute,
   SIdRoute: SIdRoute,
-};
+}
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>();
+  ._addFileTypes<FileRouteTypes>()
 
-import type { getRouter } from "./router.tsx";
-import type { createStart } from "@tanstack/react-start";
-declare module "@tanstack/react-start" {
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
   interface Register {
-    ssr: true;
-    router: Awaited<ReturnType<typeof getRouter>>;
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
   }
 }

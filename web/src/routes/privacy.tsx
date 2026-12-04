@@ -6,10 +6,7 @@ export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
       { title: "Privacy policy — Coffer" },
-      {
-        name: "description",
-        content: "What Coffer knows about you, what it cannot know, and who else is involved.",
-      },
+      { name: "description", content: "What Coffer knows about you, what it cannot know, and who else is involved." },
     ],
   }),
   component: Privacy,

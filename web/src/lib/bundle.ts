@@ -75,12 +75,7 @@ async function manifestDigest(name: string, files: BundleFile[]): Promise<string
 }
 
 async function storeManifest(folder: DFolder, files: BundleFile[], masterKey: CryptoKey, upload?: LinkUpload) {
-  const manifest: Manifest = {
-    v: 1,
-    name: folder.name,
-    createdAt: Math.floor(Date.now() / 1000),
-    files,
-  }
+  const manifest: Manifest = { v: 1, name: folder.name, createdAt: Math.floor(Date.now() / 1000), files }
   if (upload) manifest.upload = upload
   return storeItem({
     kind: "bundle",
@@ -109,10 +104,7 @@ export async function shareFolder(
   if (files.length === 0 && !canAdd) throw new Error(t("This folder has no files to share yet"))
   const request = canAdd ? await linkRequest(masterKey, folder.id, folder.name) : null
   const stored = await storeManifest(folder, files, masterKey, request?.upload)
-  const share = await createShare(stored.id, stored.fileKey, opts, {
-    masterKey,
-    itemIds: files.map((f) => f.id),
-  })
+  const share = await createShare(stored.id, stored.fileKey, opts, { masterKey, itemIds: files.map((f) => f.id) })
   if (request) {
     try {
       await request.attach(share.id, opts.expiresIn ?? null)
@@ -143,14 +135,7 @@ export async function linkWrapKey(share: DShare, masterKey: CryptoKey): Promise<
 }
 
 /** A folder link whose manifest no longer shows what is in the folder. */
-export type StaleLink = {
-  key: string
-  bundle: DItem
-  folder: DFolder
-  files: BundleFile[]
-  shares: DShare[]
-  upload?: LinkUpload
-}
+export type StaleLink = { key: string; bundle: DItem; folder: DFolder; files: BundleFile[]; shares: DShare[]; upload?: LinkUpload }
 
 export async function staleFolderLinks(drive: Drive): Promise<StaleLink[]> {
   const folders = new Map(drive.folders.map((f) => [f.id, f]))
@@ -166,11 +151,7 @@ export async function staleFolderLinks(drive: Drive): Promise<StaleLink[]> {
     const request = drive.requests.find((r) => r.shareId && shares.some((s) => s.id === r.shareId))
     const upload =
       request?.access && request.publicKey
-        ? {
-            requestId: request.id,
-            access: toB64(request.access),
-            publicKey: toB64(request.publicKey),
-          }
+        ? { requestId: request.id, access: toB64(request.access), publicKey: toB64(request.publicKey) }
         : undefined
     out.push({ key: `${bundle.id}:${digest}`, bundle, folder, files, shares, upload })
   }
@@ -249,12 +230,7 @@ export async function shareFiles(
       })
       stored.fileKey.fill(0)
     }
-    const manifest: Manifest = {
-      v: 1,
-      name: t("Shared files"),
-      createdAt: Math.floor(Date.now() / 1000),
-      files: entries,
-    }
+    const manifest: Manifest = { v: 1, name: t("Shared files"), createdAt: Math.floor(Date.now() / 1000), files: entries }
     const bundle = await storeItem({
       kind: "bundle",
       name: manifest.name,
@@ -262,19 +238,12 @@ export async function shareFiles(
       blob: new Blob([JSON.stringify(manifest)], { type: "application/json" }),
       manageToken: token,
     })
-    const share = await createShare(bundle.id, bundle.fileKey, opts, {
-      manageToken: token,
-      itemIds: entries.map((e) => e.id),
-    })
+    const share = await createShare(bundle.id, bundle.fileKey, opts, { manageToken: token, itemIds: entries.map((e) => e.id) })
     bundle.fileKey.fill(0)
     return { share, itemId: bundle.id, manageToken: token!, expiresAt: bundle.expiresAt! }
   } catch (e) {
     // Don't leave a half-built share behind; deleting one file removes them all.
-    if (first && token)
-      void api(`/api/items/${first}`, {
-        method: "DELETE",
-        headers: { "X-Manage-Token": token },
-      }).catch(() => {})
+    if (first && token) void api(`/api/items/${first}`, { method: "DELETE", headers: { "X-Manage-Token": token } }).catch(() => {})
     throw e
   }
 }
@@ -292,11 +261,7 @@ export function fileBlobOpts(shareId: string, ticket: string, f: BundleFile) {
   }
 }
 
-type Writable = {
-  write(d: Uint8Array): Promise<void>
-  close(): Promise<void>
-  abort(): Promise<void>
-}
+type Writable = { write(d: Uint8Array): Promise<void>; close(): Promise<void>; abort(): Promise<void> }
 type SavePicker = (o: { suggestedName: string }) => Promise<{ createWritable(): Promise<Writable> }>
 
 /**

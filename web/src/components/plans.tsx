@@ -80,11 +80,7 @@ export function PlanGrid({
           className="mx-auto h-12 w-full max-w-sm text-base"
           tabs={[
             { value: "month", label: t("Monthly") },
-            {
-              value: "year",
-              label: t("Yearly"),
-              badge: free >= 2 ? t("{n} months free", { n: free }) : undefined,
-            },
+            { value: "year", label: t("Yearly"), badge: free >= 2 ? t("{n} months free", { n: free }) : undefined },
           ]}
         />
       )}
@@ -210,9 +206,7 @@ export function OfferCard({ offer, busy, onPick }: { offer: NonNullable<Billing[
         </p>
         {offer.trialDays > 0 && (
           <p className="mt-1 text-sm text-forest-foreground/70">
-            {t("Free for the first {n} days. Cancel before then and you pay nothing.", {
-              n: offer.trialDays,
-            })}
+            {t("Free for the first {n} days. Cancel before then and you pay nothing.", { n: offer.trialDays })}
           </p>
         )}
       </div>

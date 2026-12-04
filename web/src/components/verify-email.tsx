@@ -58,9 +58,7 @@ export function VerifyEmail({ onDone }: { onDone?: () => void }) {
       <div>
         <h1 className="text-3xl font-medium">{t("Check your inbox")}</h1>
         <p className="mt-2 text-sm text-pretty text-muted-foreground">
-          {t("We sent a six-digit code to {email}. It works for 10 minutes.", {
-            email: me?.email ?? "",
-          })}
+          {t("We sent a six-digit code to {email}. It works for 10 minutes.", { email: me?.email ?? "" })}
         </p>
       </div>
       <Input

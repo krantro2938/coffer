@@ -90,12 +90,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
 
   if (!lang) return null
   // Fresh function identities per language make every consumer re-render on a switch.
-  const value = {
-    lang,
-    setLang,
-    t: (en: string, vars?: Vars) => t(en, vars),
-    tn: (...a: Parameters<typeof tn>) => tn(...a),
-  }
+  const value = { lang, setLang, t: (en: string, vars?: Vars) => t(en, vars), tn: (...a: Parameters<typeof tn>) => tn(...a) }
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
 }
 

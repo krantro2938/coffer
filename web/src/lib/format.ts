@@ -10,11 +10,7 @@ export function formatBytes(n: number): string {
     i++
   }
   const digits = v >= 100 || Number.isInteger(v) ? 0 : 1
-  const num = v.toLocaleString(currentLang(), {
-    minimumFractionDigits: digits,
-    maximumFractionDigits: digits,
-    useGrouping: false,
-  })
+  const num = v.toLocaleString(currentLang(), { minimumFractionDigits: digits, maximumFractionDigits: digits, useGrouping: false })
   return `${num} ${units[i]}`
 }
 
@@ -55,11 +51,7 @@ export function noteStamp(date = new Date()): string {
 }
 
 export function shortDate(unixSeconds: number): string {
-  return new Date(unixSeconds * 1000).toLocaleDateString(currentLang(), {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  })
+  return new Date(unixSeconds * 1000).toLocaleDateString(currentLang(), { month: "short", day: "numeric", year: "numeric" })
 }
 
 export const EXPIRY_OPTIONS = [

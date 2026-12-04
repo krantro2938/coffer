@@ -46,9 +46,7 @@ function Receive() {
   const go = () => {
     const p = parse(id, key)
     if (!p) {
-      toast.error(t("That code doesn't look right"), {
-        description: t("Codes look like k7m3xq2 followed by the key."),
-      })
+      toast.error(t("That code doesn't look right"), { description: t("Codes look like k7m3xq2 followed by the key.") })
       return
     }
     // Navigate with the key in the fragment so it never hits the server.

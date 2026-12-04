@@ -3,10 +3,7 @@ import { useEffect, useReducer } from "react"
 // The browser offers installation once (beforeinstallprompt) and only if someone is listening
 // early, so the offer is caught here at startup and shared by the card and the menus.
 
-type InstallEvent = Event & {
-  prompt: () => Promise<void>
-  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>
-}
+type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> }
 
 let offer: InstallEvent | null = null
 let installed = false

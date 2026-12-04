@@ -66,10 +66,7 @@ export async function downloadItem(item: DItem) {
   try {
     await saveDecrypted({
       ...itemBlobOpts(item),
-      onProgress: (p) =>
-        toast.loading(`${tr("Decrypting {name}…", { name: item.name })} ${Math.round(p * 100)}%`, {
-          id,
-        }),
+      onProgress: (p) => toast.loading(`${tr("Decrypting {name}…", { name: item.name })} ${Math.round(p * 100)}%`, { id }),
     })
     toast.success(tr("Download ready"), { id })
   } catch (e) {
@@ -402,10 +399,7 @@ export function PreviewDialog({
     let url: string | undefined
     let cancelled = false
     setState({ progress: 0 })
-    downloadToBlob({
-      ...itemBlobOpts(item),
-      onProgress: (p) => !cancelled && setState({ progress: p }),
-    })
+    downloadToBlob({ ...itemBlobOpts(item), onProgress: (p) => !cancelled && setState({ progress: p }) })
       .then(async (blob) => {
         if (cancelled) return
         if (item.kind === "text" || item.type.startsWith("text/") || item.type === "application/json") {
@@ -488,11 +482,7 @@ export type ShareTarget = { type: "item"; item: DItem } | { type: "folder"; fold
 
 const LINK_ROLES = [
   { label: "Can view", hint: "Open and download what is in the folder", value: 0 },
-  {
-    label: "Can view and add files",
-    hint: "Also upload into the folder; everyone with the link sees it",
-    value: 1,
-  },
+  { label: "Can view and add files", hint: "Also upload into the folder; everyone with the link sees it", value: 1 },
 ] as const
 
 export function ShareDialog({

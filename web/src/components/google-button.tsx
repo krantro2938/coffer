@@ -9,11 +9,7 @@ import { useI18n } from "@/lib/i18n"
  */
 export function GoogleButton() {
   const { t } = useI18n()
-  const { data: config } = useQuery({
-    queryKey: ["config"],
-    queryFn: getConfig,
-    staleTime: Infinity,
-  })
+  const { data: config } = useQuery({ queryKey: ["config"], queryFn: getConfig, staleTime: Infinity })
   if (!config?.google) return null
   return (
     <>

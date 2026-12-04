@@ -88,28 +88,9 @@ const payments = {
 
 /** The same few things twice: as their owner sees them, and as the server holds them. */
 const views = [
-  {
-    kind: "file",
-    type: "application/pdf",
-    name: "passport.pdf",
-    sub: "2.4 MB",
-    id: "itm_7Qk2vX9",
-    noise: "9f3a0c71e4b8d25a6f1c",
-  },
-  {
-    kind: "folder",
-    name: "Taxes 2024",
-    sub: "12 files",
-    id: "fld_m3R8tZp",
-    noise: "c41d7e0b9a2f86e35d10",
-  },
-  {
-    kind: "text",
-    name: "Door code for the new flat",
-    sub: "Note",
-    id: "itm_Wd5nH2c",
-    noise: "07be92f4c1a6d83e5b7f",
-  },
+  { kind: "file", type: "application/pdf", name: "passport.pdf", sub: "2.4 MB", id: "itm_7Qk2vX9", noise: "9f3a0c71e4b8d25a6f1c" },
+  { kind: "folder", name: "Taxes 2024", sub: "12 files", id: "fld_m3R8tZp", noise: "c41d7e0b9a2f86e35d10" },
+  { kind: "text", name: "Door code for the new flat", sub: "Note", id: "itm_Wd5nH2c", noise: "07be92f4c1a6d83e5b7f" },
 ] as const
 
 function Security() {

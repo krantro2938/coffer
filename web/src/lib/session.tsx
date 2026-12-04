@@ -128,9 +128,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
 
   const login = useCallback(
     async (email: string, password: string, remember: boolean) => {
-      const params = await api<{ salt: string; kdf: KdfParams }>("/api/auth/params", {
-        body: { email },
-      })
+      const params = await api<{ salt: string; kdf: KdfParams }>("/api/auth/params", { body: { email } })
       const keys = await accountKeys(password, fromB64(params.salt), params.kdf)
       const m = await api<Me>("/api/auth/login", { body: { email, authKey: toB64(keys.authKey) } })
       const raw = await unwrapMasterKeyRaw(keys.kek, fromB64(m.wrappedMasterKey))

@@ -34,9 +34,7 @@ export function useDriveSync() {
         for (const item of data.items) {
           if (!item.sealed || !item.fileKey || skip.current.has(item.id)) continue
           try {
-            await api(`/api/items/${item.id}/adopt`, {
-              body: { wrappedKey: toB64(await wrapFileKey(masterKey, item.fileKey, item.id)) },
-            })
+            await api(`/api/items/${item.id}/adopt`, { body: { wrappedKey: toB64(await wrapFileKey(masterKey, item.fileKey, item.id)) } })
             changed = true
           } catch {
             skip.current.add(item.id)

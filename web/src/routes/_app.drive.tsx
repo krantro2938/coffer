@@ -64,13 +64,7 @@ export const Route = createFileRoute("/_app/drive")({
   component: DrivePage,
 })
 
-type Upload = {
-  key: string
-  name: string
-  progress: number
-  state: "queued" | "uploading" | "done" | "error"
-  error?: string
-}
+type Upload = { key: string; name: string; progress: number; state: "queued" | "uploading" | "done" | "error"; error?: string }
 
 type Dialog =
   | { t: "newFolder" }
@@ -166,12 +160,7 @@ function DrivePage() {
   const enqueue = async (files: File[]) => {
     if (!masterKey || files.length === 0) return
     const config = await getConfig()
-    const batch: Upload[] = files.map((f, i) => ({
-      key: `${Date.now()}-${i}-${f.name}`,
-      name: f.name,
-      progress: 0,
-      state: "queued",
-    }))
+    const batch: Upload[] = files.map((f, i) => ({ key: `${Date.now()}-${i}-${f.name}`, name: f.name, progress: 0, state: "queued" }))
     setUploads((u) => [...u.filter((x) => x.state !== "done"), ...batch])
     const patch = (key: string, p: Partial<Upload>) => setUploads((u) => u.map((x) => (x.key === key ? { ...x, ...p } : x)))
 
@@ -179,10 +168,7 @@ function DrivePage() {
       const key = batch[i].key
       uploadChain.current = uploadChain.current.then(async () => {
         if (file.size > config.maxFileSize) {
-          patch(key, {
-            state: "error",
-            error: t("Larger than {size}", { size: formatBytes(config.maxFileSize) }),
-          })
+          patch(key, { state: "error", error: t("Larger than {size}", { size: formatBytes(config.maxFileSize) }) })
           return
         }
         patch(key, { state: "uploading" })
@@ -208,16 +194,11 @@ function DrivePage() {
   // ------------------------------------------------------------ mutations
 
   const createFolder = async (name: string) => {
-    await api("/api/folders", {
-      body: { parentId: folderId ?? undefined, encName: toB64(await sealName(masterKey!, name)) },
-    })
+    await api("/api/folders", { body: { parentId: folderId ?? undefined, encName: toB64(await sealName(masterKey!, name)) } })
     await refresh()
   }
   const renameFolder = (f: DFolder) => async (name: string) => {
-    await api(`/api/folders/${f.id}`, {
-      method: "PATCH",
-      body: { encName: toB64(await sealName(masterKey!, name)) },
-    })
+    await api(`/api/folders/${f.id}`, { method: "PATCH", body: { encName: toB64(await sealName(masterKey!, name)) } })
     await refresh()
   }
   const renameItem = (i: DItem) => async (name: string) => {
@@ -338,10 +319,7 @@ function DrivePage() {
             usage && (
               <div className="flex items-center gap-3">
                 <p className="eyebrow tabular-nums">
-                  {t("{used} of {total}", {
-                    used: formatBytes(usage.used),
-                    total: formatBytes(usage.quota),
-                  })}
+                  {t("{used} of {total}", { used: formatBytes(usage.used), total: formatBytes(usage.quota) })}
                 </p>
                 <Progress value={usage.quota ? Math.min(100, (usage.used / usage.quota) * 100) : 0} className="h-1.5 w-28" />
               </div>

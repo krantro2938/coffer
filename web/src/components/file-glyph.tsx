@@ -4,13 +4,7 @@ import { cn } from "@/lib/utils"
 
 type Look = { fill: string; fold: string; mark: ReactNode }
 
-const line = {
-  stroke: "#fff",
-  strokeWidth: 1.7,
-  strokeLinecap: "round",
-  strokeLinejoin: "round",
-  fill: "none",
-} as const
+const line = { stroke: "#fff", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round", fill: "none" } as const
 
 function label(text: string) {
   const size = text.length > 3 ? 7.2 : text.length > 2 ? 8 : 9
@@ -32,11 +26,7 @@ const looks = {
   archive: { fill: "#78716C", fold: "#A8A29E", mark: label("ZIP") },
   markdown: { fill: "#334155", fold: "#64748B", mark: label("MD") },
   json: { fill: "#F59E0B", fold: "#FBBF24", mark: label("{ }") },
-  code: {
-    fill: "#334155",
-    fold: "#64748B",
-    mark: <path d="m15 19-4 4 4 4m7-8 4 4-4 4" {...line} />,
-  },
+  code: { fill: "#334155", fold: "#64748B", mark: <path d="m15 19-4 4 4 4m7-8 4 4-4 4" {...line} /> },
   image: {
     fill: "#8B5CF6",
     fold: "#A78BFA",
@@ -53,11 +43,7 @@ const looks = {
     fold: "#FB7185",
     mark: <path d="M15 18.2v9.6a.8.8 0 0 0 1.2.7l8-4.8a.8.8 0 0 0 0-1.4l-8-4.8a.8.8 0 0 0-1.2.7Z" fill="#fff" />,
   },
-  audio: {
-    fill: "#0891B2",
-    fold: "#22D3EE",
-    mark: <path d="M10.5 21.5v3M14.5 18.5v9M18.5 20.5v5M22.5 17.5v11M26.5 21.5v3" {...line} />,
-  },
+  audio: { fill: "#0891B2", fold: "#22D3EE", mark: <path d="M10.5 21.5v3M14.5 18.5v9M18.5 20.5v5M22.5 17.5v11M26.5 21.5v3" {...line} /> },
   note: { fill: "#1F4D36", fold: "#4B7F63", mark: lines },
   text: { fill: "#64748B", fold: "#94A3B8", mark: lines },
   generic: { fill: "#A1A1AA", fold: "#D4D4D8", mark: lines },

@@ -39,9 +39,7 @@ export function ReportLink({ id, secret }: { id: string; secret: string }) {
     if (reason < 0) return toast.error(t("Choose what is wrong with this link"))
     setBusy(true)
     try {
-      await api(`/api/s/${id}/report`, {
-        body: { reason: REASONS[reason], details, contact, secret: share ? secret : "" },
-      })
+      await api(`/api/s/${id}/report`, { body: { reason: REASONS[reason], details, contact, secret: share ? secret : "" } })
       toast.success(t("Report sent. Thank you."))
       setOpen(false)
       setDetails("")

@@ -25,15 +25,7 @@ export function ShareResult({
   const [qr, setQr] = useState(false)
   const code = share.short ? share.id : `${share.id} ${formatSecret(share.secret)}`
   const svg = useMemo(
-    () =>
-      qr
-        ? renderSVG(share.url, {
-            border: 1,
-            pixelSize: 6,
-            whiteColor: "#ffffff",
-            blackColor: "#13201a",
-          })
-        : "",
+    () => (qr ? renderSVG(share.url, { border: 1, pixelSize: 6, whiteColor: "#ffffff", blackColor: "#13201a" }) : ""),
     [qr, share.url]
   )
   const canShare = typeof navigator !== "undefined" && "share" in navigator

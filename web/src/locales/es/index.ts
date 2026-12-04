@@ -12,17 +12,7 @@ import errors from "./errors"
 /** Spanish. Plural entries hold: one | other. */
 const locale: Locale = {
   plural: (n) => (n === 1 ? 0 : 1),
-  messages: {
-    ...common,
-    ...landing,
-    ...share,
-    ...auth,
-    ...drive,
-    ...security,
-    ...requests,
-    ...billing,
-    ...errors,
-  },
+  messages: { ...common, ...landing, ...share, ...auth, ...drive, ...security, ...requests, ...billing, ...errors },
 }
 
 export default locale

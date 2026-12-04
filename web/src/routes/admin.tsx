@@ -66,19 +66,8 @@ type Day = {
   filesReceived: number
   sharesOpened: number
 }
-type Overview = Record<string, number> & {
-  billing: boolean
-  byPlan: Record<string, number>
-  daily: Day[]
-}
-type Invite = Terms & {
-  id: string
-  email: string
-  createdAt: number
-  expiresAt: number
-  usedAt?: number
-  note: string
-}
+type Overview = Record<string, number> & { billing: boolean; byPlan: Record<string, number>; daily: Day[] }
+type Invite = Terms & { id: string; email: string; createdAt: number; expiresAt: number; usedAt?: number; note: string }
 type TrialRequest = { email: string; lang: string; createdAt: number; invitedAt: number | null }
 type Waiter = { email: string; lang: string; createdAt: number }
 type Report = {
@@ -274,10 +263,7 @@ function OverviewTab({ go }: { go: (tab: string) => void }) {
 /** Addresses left on the home page to hear when the paid plans open. */
 function WaitlistSection() {
   const { copy } = useCopy()
-  const { data } = useQuery({
-    queryKey: ["admin", "waitlist"],
-    queryFn: () => api<Waiter[]>("/api/admin/waitlist"),
-  })
+  const { data } = useQuery({ queryKey: ["admin", "waitlist"], queryFn: () => api<Waiter[]>("/api/admin/waitlist") })
   if (!data) return null
   return (
     <section>
@@ -420,12 +406,7 @@ function toTerms(s: TermsState): Terms {
   if (s.kind === "offer") {
     return {
       compQuota: null,
-      offer: {
-        cents: Math.round(Number(s.price) * 100),
-        interval: s.interval,
-        trialDays: Number(s.trialDays) || 0,
-        quota,
-      },
+      offer: { cents: Math.round(Number(s.price) * 100), interval: s.interval, trialDays: Number(s.trialDays) || 0, quota },
     }
   }
   return { compQuota: null, offer: null }
@@ -544,10 +525,7 @@ function TermsFields({ value, onChange, billing }: { value: TermsState; onChange
 }
 
 function useBilling() {
-  const { data } = useQuery({
-    queryKey: ["admin", "overview"],
-    queryFn: () => api<Overview>("/api/admin/overview"),
-  })
+  const { data } = useQuery({ queryKey: ["admin", "overview"], queryFn: () => api<Overview>("/api/admin/overview") })
   return !!data?.billing
 }
 
@@ -669,11 +647,7 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
 function UserDialog({ id, onClose }: { id: string | null; onClose: () => void }) {
   const qc = useQueryClient()
   const billing = useBilling()
-  const { data: u } = useQuery({
-    queryKey: ["admin", "user", id],
-    queryFn: () => api<User>(`/api/admin/users/${id}`),
-    enabled: !!id,
-  })
+  const { data: u } = useQuery({ queryKey: ["admin", "user", id], queryFn: () => api<User>(`/api/admin/users/${id}`), enabled: !!id })
   const [terms, setTerms] = useState<TermsState | null>(null)
   const [reason, setReason] = useState("")
   const [note, setNote] = useState("")
@@ -850,25 +824,16 @@ function InvitesTab() {
   const qc = useQueryClient()
   const billing = useBilling()
   const { copy } = useCopy()
-  const { data } = useQuery({
-    queryKey: ["admin", "invites"],
-    queryFn: () => api<Invite[]>("/api/admin/invites"),
-  })
+  const { data } = useQuery({ queryKey: ["admin", "invites"], queryFn: () => api<Invite[]>("/api/admin/invites") })
   const [email, setEmail] = useState("")
   const [note, setNote] = useState("")
   const [terms, setTerms] = useState<TermsState>(termsFrom({ compQuota: 100 * GB }))
   const [made, setMade] = useState<{ link: string; emailed: boolean; email: string } | null>(null)
-  const trials = useQuery({
-    queryKey: ["admin", "trials"],
-    queryFn: () => api<TrialRequest[]>("/api/admin/trials"),
-  })
+  const trials = useQuery({ queryKey: ["admin", "trials"], queryFn: () => api<TrialRequest[]>("/api/admin/trials") })
   const waiting = (trials.data ?? []).filter((r) => !r.invitedAt)
 
   const create = useMutation({
-    mutationFn: () =>
-      api<{ link: string; emailed: boolean }>("/api/admin/invites", {
-        body: { email, note, ...toTerms(terms) },
-      }),
+    mutationFn: () => api<{ link: string; emailed: boolean }>("/api/admin/invites", { body: { email, note, ...toTerms(terms) } }),
     onSuccess: (res) => {
       setMade({ ...res, email })
       setEmail("")
@@ -1008,10 +973,7 @@ const reasonLabels: Record<string, string> = {
 function ReportsTab() {
   const qc = useQueryClient()
   const [status, setStatus] = useState("open")
-  const { data } = useQuery({
-    queryKey: ["admin", "reports", status],
-    queryFn: () => api<Report[]>(`/api/admin/reports?status=${status}`),
-  })
+  const { data } = useQuery({ queryKey: ["admin", "reports", status], queryFn: () => api<Report[]>(`/api/admin/reports?status=${status}`) })
   const resolve = useMutation({
     mutationFn: ({ id, action }: { id: string; action: string }) => api(`/api/admin/reports/${id}`, { body: { action } }),
     onSuccess: () => {

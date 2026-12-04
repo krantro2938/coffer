@@ -95,10 +95,7 @@ function SharePage() {
   const decrypt = async (info: ShareInfo, key: string, pw: string, quiet = false) => {
     const secretBytes = b32decode(key)
     if (!secretBytes || secretBytes.length !== SHARE_SECRET_BYTES || normalizeCode(key).length !== 16) {
-      if (!quiet)
-        toast.error(t("That key doesn't look right"), {
-          description: t("It should be 16 characters, like h4c9-w2pz-8rtf-6mxn."),
-        })
+      if (!quiet) toast.error(t("That key doesn't look right"), { description: t("It should be 16 characters, like h4c9-w2pz-8rtf-6mxn.") })
       return
     }
     if (info.hasPassword && !pw) {
@@ -109,9 +106,7 @@ function SharePage() {
       setWorking(info.hasPassword ? t("Deriving key from password") : t("Unlocking"))
       const pwKey = info.hasPassword ? await stretch(pw, fromB64(info.pwSalt!), info.pwKdf!) : undefined
       const keys = await shareKeys(secretBytes, pwKey)
-      const open = await api<ShareOpen>(`/api/s/${encodeURIComponent(id)}/open`, {
-        body: { access: toB64(keys.access) },
-      })
+      const open = await api<ShareOpen>(`/api/s/${encodeURIComponent(id)}/open`, { body: { access: toB64(keys.access) } })
       const fileKey = await unwrapShareKey(keys, fromB64(open.wrappedKey), open.itemId)
       const meta = await openMeta(await itemKeys(fileKey), fromB64(open.encMeta), open.itemId)
       // The key has done its job; keep it out of history and screenshots.
@@ -442,9 +437,7 @@ function FolderView({ id, data, manifest: listed }: { id: string; data: Opened; 
 
   const loadAdded = useCallback(async () => {
     try {
-      const rows = await api<AddedItem[]>(`/api/s/${id}/added`, {
-        headers: { "X-Ticket": open.ticket },
-      })
+      const rows = await api<AddedItem[]>(`/api/s/${id}/added`, { headers: { "X-Ticket": open.ticket } })
       const files = await Promise.all(
         rows.map(async (row): Promise<BundleFile | null> => {
           try {
@@ -494,12 +487,7 @@ function FolderView({ id, data, manifest: listed }: { id: string; data: Opened; 
           name: file.name,
           type: file.type,
           blob: file,
-          request: {
-            id: upload.requestId,
-            access: fromB64(upload.access),
-            publicKey: fromB64(upload.publicKey),
-            linkWrap: data.wrap,
-          },
+          request: { id: upload.requestId, access: fromB64(upload.access), publicKey: fromB64(upload.publicKey), linkWrap: data.wrap },
           onProgress: (p) => setAdding({ name: file.name, progress: p }),
         })
         sent++

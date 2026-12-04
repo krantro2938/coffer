@@ -12,17 +12,7 @@ import errors from "./errors"
 /** Chinese (Simplified). Plural entries hold: a single form. */
 const locale: Locale = {
   plural: () => 0,
-  messages: {
-    ...common,
-    ...landing,
-    ...share,
-    ...auth,
-    ...drive,
-    ...security,
-    ...requests,
-    ...billing,
-    ...errors,
-  },
+  messages: { ...common, ...landing, ...share, ...auth, ...drive, ...security, ...requests, ...billing, ...errors },
 }
 
 export default locale

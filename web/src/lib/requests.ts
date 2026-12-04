@@ -74,16 +74,7 @@ export async function decryptRequest(mk: CryptoKey, row: RequestRow): Promise<DR
       broken: false,
     }
   } catch {
-    return {
-      ...row,
-      title: "Unreadable request",
-      note: "",
-      url: null,
-      publicKey: null,
-      privateKey: null,
-      access: null,
-      broken: true,
-    }
+    return { ...row, title: "Unreadable request", note: "", url: null, publicKey: null, privateKey: null, access: null, broken: true }
   }
 }
 
@@ -158,15 +149,9 @@ export type LinkUpload = { requestId: string; access: string; publicKey: string 
  */
 export async function linkRequest(masterKey: CryptoKey, folderId: string, folderName: string) {
   const m = await requestMaterial(masterKey, folderName, "")
-  const upload: LinkUpload = {
-    requestId: m.id,
-    access: toB64(m.access),
-    publicKey: toB64(m.publicKey),
-  }
+  const upload: LinkUpload = { requestId: m.id, access: toB64(m.access), publicKey: toB64(m.publicKey) }
   const attach = (shareId: string, expiresIn: number | null) =>
-    api("/api/requests", {
-      body: { ...m.stored, folderId, shareId, expiresIn: expiresIn ?? undefined },
-    })
+    api("/api/requests", { body: { ...m.stored, folderId, shareId, expiresIn: expiresIn ?? undefined } })
   return { upload, attach }
 }
 
@@ -231,13 +216,7 @@ export function uploadToRequest(
     name: file.name,
     type: file.type,
     blob: file,
-    request: {
-      id: req.id,
-      access: req.access,
-      publicKey: req.publicKey,
-      from: sender.from,
-      note: sender.note,
-    },
+    request: { id: req.id, access: req.access, publicKey: req.publicKey, from: sender.from, note: sender.note },
     onProgress,
     signal,
   })

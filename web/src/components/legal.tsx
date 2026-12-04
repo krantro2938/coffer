@@ -46,9 +46,7 @@ function Doc({ which }: { which: "terms" | "privacy" | "dpa" }) {
   useEffect(() => {
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView()
   }, [])
-  const date = new Date(`${LEGAL_UPDATED}T12:00:00Z`).toLocaleDateString(lang, {
-    dateStyle: "long",
-  })
+  const date = new Date(`${LEGAL_UPDATED}T12:00:00Z`).toLocaleDateString(lang, { dateStyle: "long" })
   return (
     <main lang={lang} className="mx-auto w-full max-w-3xl flex-1 px-4 py-16 sm:px-6">
       <h1 className="text-4xl font-medium text-balance sm:text-5xl">{doc.title}</h1>
